@@ -1,0 +1,81 @@
+# VC Proje Taslağı
+
+Ekibin yeni projelere başlarken kullandığı taslak. İçinde üç şey var: ortak standart, proje türleri için yol
+gösterici kılavuzlar ve çalışan bir başlangıç projesi.
+
+Projeler kişisel ya da geliştirme bilgisayarlarında bu taslaktan kurulur ve geliştirilir. Kurulan proje kurum
+şablonuyla (kt-scaffold) aynı klasör yapısında ve aynı teknolojiyle gelişir. Şablonun denetim katmanını ise
+taşımaz; bu sayede geliştirme hızlı ve ucuz kalır. Proje olgunlaşınca geliştiren kişinin GitHub hesabında yeni
+bir depoya yüklenir ve kurum şablonuna entegre edilir. Ardından şablonun denetimlerinden geçer ve kurum
+ortamında gerçek veriyle çalışır. Taslağın kendisi kurum ortamına gitmez.
+
+> **Claude için:** Bu depoyu bir kullanıcı için indirdiysen ya da klonladıysan `KURULUM.md` dosyasını oku ve
+> adımlarını uygula. Klasörde `.taslak-gelistirme` dosyası varsa burası bakım kopyasıdır; `CLAUDE.md`
+> dosyasına uy.
+
+## Yeni proje kurmak
+
+Terminal ya da GitHub bilmeniz gerekmez.
+
+1. Bilgisayarınızda proje için **boş bir klasör** oluşturun.
+2. Ekipten aldığınız kurulum dosyasını (`CLAUDE.md`) bu klasörün içine koyun. Dosya bu depoda
+   [`paylasim/CLAUDE.md`](paylasim/CLAUDE.md) adıyla durur; GitHub'da dosyayı açıp indirme düğmesiyle
+   alabilirsiniz.
+3. Claude masaüstü uygulamasını açın:
+   1. **Code** sekmesine geçin.
+   2. Modelinizi seçin.
+   3. Yeni oturum açın ve klasör olarak bu klasörü seçin.
+4. Claude'a şunu yazın: **Dosyaları incele ve kurulumu başlat**
+
+Gerisini Claude yürütür:
+- **Bilgisayarı hazırlar.** Eksik program varsa söyler ve sizin onayınızla kurar.
+- **Projeyi tanımak için sorular sorar.** Sorular teknik değildir. Bilmediğiniz ya da önemsemediğiniz soruyu
+  "sen karar ver" diyerek Claude'a bırakabilirsiniz.
+- **Projeyi kurar ve açar.** Proje, açtığınız klasöre kurulur ve tarayıcıda gösterilir. Yönetici hesabını siz
+  kendi pencerenizde oluşturursunuz; parolanızı Claude'a yazmazsınız.
+- **Sonunda sorar:** "Kurulum aşamasını tamamlandı olarak işaretleyeyim mi?"
+
+Kurulum yarıda kalırsa, örneğin bir programın kurulumundan sonra bilgisayar yeniden başlarsa, aynı klasörü
+Claude'da yeniden açıp "devam et" yazmanız yeterli.
+
+Kurulum dosyası projenizi bu depodaki en güncel taslaktan kurar. Bu yüzden elinizdeki dosya eski olsa da işe
+yarar.
+
+## Gerekenler
+
+- Claude masaüstü uygulaması.
+- Windows, macOS ya da Linux. Üçü de resmî olarak desteklenir.
+- Docker, Python 3.10 ya da üstü ve Git. Eksik olanları Claude kurulum sırasında bulur ve sizin onayınızla
+  kurar.
+- Diskte en az 10 GB boş yer.
+
+GitHub'a erişemeyenler için taslağın zip'i ekibin Drive klasöründe durur. Bu zip'i kurulum dosyasıyla aynı
+klasöre koymanız yeterli; Claude onu kullanır.
+
+## Klasörde ne var
+
+| Klasör ya da dosya | İçerik |
+|---|---|
+| `KURULUM.md` | Claude'un yeni proje kurarken izlediği adımlar |
+| `paylasim/CLAUDE.md` | Arkadaşlarla paylaşılan kurulum dosyası |
+| `standart/` | Ekip standardı: ilkeler, çalışma yöntemi, teknoloji, tasarım, metin, kalite, veri, entegrasyon |
+| `kategoriler/` | Dört proje türünün yol gösterici kılavuzu ve onlardan nasıl yararlanılacağı |
+| `iskelet/` | Yeni projeye kopyalanan başlangıç: şablonun uygulama çekirdeği, tasarım seti, `vc.py`, asistan yönergeleri |
+| `araclar/` | `yeni_proje.py` iskeletten yeni proje kurar; `yayin.py` taslağı yayına hazırlar |
+| `ACIK-KARARLAR.md` | Verilen ve henüz verilmemiş kararlar, tamamlanmamış işler |
+| `SURUM` | Taslağın sürümü; kurulan her projeye yazılır |
+
+## Önce bunları okuyun
+
+1. [standart/01-ilkeler.md](standart/01-ilkeler.md): on ilke, tek sayfa.
+2. [kategoriler/README.md](kategoriler/README.md): dört proje türü ve kılavuzlardan nasıl yararlanıldığı.
+3. [standart/04-tasarim.md](standart/04-tasarim.md): ekranların ortak dili.
+4. [ACIK-KARARLAR.md](ACIK-KARARLAR.md): sizden beklenen kararlar.
+
+## Taslağın kaynağı
+
+- **Uygulama çekirdeği** kurum şablonunun 0.4.0 sürümünün ürettiği boş projeden alındı. Giriş, roller, sağlık
+  denetimi, veritabanı geçişi ve testler buradan gelir. Şablon ilerlediğinde çekirdek yenilenir; nasıl
+  yapılacağı [CLAUDE.md](CLAUDE.md) içinde yazılı.
+- **Standart ve tasarım** ilk projemizden (nakit işlemler panosu) çıkarıldı. Kaynakları ürün sahibinin
+  kararları, şablona geçişte öğrenilenler ve beğenilen görünüm.

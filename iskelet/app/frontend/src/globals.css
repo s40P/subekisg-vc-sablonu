@@ -1,0 +1,6 @@
+/* Biçimin tek girişi. Sıra önemlidir: önce belirteçler, sonra temel, sonra ortak parçalar.
+   Sayfaya özel biçim gerekiyorsa önce ortak parçayı genişletmeyi deneyin; kalıcı değer belirteç olarak eklenir. */
+@import "./tasarim/renk.css";
+@import "./tasarim/olcu.css";
+@import "./tasarim/temel.css";
+@import "./tasarim/bilesen.css";

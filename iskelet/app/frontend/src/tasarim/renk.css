@@ -1,0 +1,59 @@
+/* Renkler: kurumsal görünüm (saman kağıdı zemin, koyu yeşil kimlik).
+   Renk ailesi değişecekse yalnız bu dosya değişir; bileşenler renk adı değil belirteç adı kullanır.
+   Kurallar: yeşil arayüzündür (menü, seçili öğe, ana düğme); veri serileri --s1…--s8 ile çizilir.
+   Her renk zemine en az 3:1, yazı renkleri en az 4,5:1 karşıtlık taşır. */
+:root {
+  color-scheme: light;
+
+  /* Zemin ve yüzey */
+  --page: #f2ede2;
+  --surface: #fbf8f1;
+  --surface-2: #efe9dc;
+
+  /* Yazı */
+  --ink: #1c2a22;
+  --ink-2: #4a594f;
+  --muted: #6f776b;
+
+  /* Çizgi */
+  --border: rgba(28, 42, 34, 0.1);
+  --border-strong: #cbc2ad;
+  --grid: #e6dfcf;
+  --axis: #cbc2ad;
+  --hover: rgba(28, 42, 34, 0.045);
+
+  /* Kimlik */
+  --accent: #1f5c40;
+  --accent-hover: #184a33;
+  --accent-soft: #e0eadf;
+  --accent-ink: #fbf8f1;
+
+  /* Kenar çubuğu */
+  --kenar-bg: #1d3a2c;
+  --kenar-ink: #ece5d3;
+  --kenar-muted: #9db1a3;
+  --kenar-hover: rgba(236, 229, 211, 0.07);
+  --kenar-aktif: #f2ede2;
+  --kenar-aktif-ink: #1d3a2c;
+
+  /* Anlam: metin ve durum */
+  --good-text: #1f7a45;
+  --bad-text: #b0412f;
+  --st-good: #2e8b4e;
+  --st-warning: #b9860b;
+  --st-serious: #c96a36;
+  --st-critical: #c4423a;
+  --st-good-soft: #e1eddc;
+  --st-warning-soft: #f3e8c8;
+  --st-serious-soft: #f4dfcf;
+  --st-critical-soft: #f3d9d3;
+  --st-warning-text: #7a5600;
+  --st-serious-text: #8f431b;
+
+  /* Veri: kategorik seriler, artı / eksi, sıralı rampa */
+  --s1: #147a4d; --s2: #4e7096; --s3: #0e9b8b; --s4: #6656c6;
+  --s5: #c94255; --s6: #a0612f; --s7: #3f4a45; --s8: #a8478f;
+  --pos: #147a4d; --neg: #c4493c; --neutral: #ebe5d7;
+  --seq-1: #dcebdf; --seq-2: #b9d8c2; --seq-3: #8fc0a0; --seq-4: #62a379;
+  --seq-5: #3d8559; --seq-6: #246a43; --seq-7: #0f4a2c;
+}

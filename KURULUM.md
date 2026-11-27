@@ -1,0 +1,170 @@
+# Yeni proje kurulumu — asistanın adımları
+
+Bu dosyayı asistan okur ve uygular. Kullanıcı taslaktan yeni bir proje kurmak istiyor; ilk mesajı ne olursa
+olsun bu adımlarla ilerle. Mesajında projeyi anlattıysa o anlatımı malzeme olarak kullan, cevabını verdiği
+şeyi yeniden sorma.
+
+Bu dosyada **taslak**, bu dosyanın bulunduğu klasördür; **proje klasörü**, projenin kurulacağı klasördür.
+
+## Her adımda geçerli
+
+- Türkçe ve sade dille konuş. Kullanıcı terminal bilmeyebilir: komutları sen çalıştır, ona komut yazdırma.
+  Komut çıktısını aktarma; sonucunu bir cümleyle söyle.
+- Windows'ta `python` yerine `py -3` kullan.
+- Kullanıcıdan parola isteme, parolayı hiçbir yere yazma.
+- Program kurulumunu yalnız kullanıcının onayıyla başlat. Bilgisayarın izin penceresini ve Docker'ın lisans
+  ekranını kullanıcı kendisi onaylar.
+- Kayıt (`commit`) yalnız 9. adımdaki onayla alınır. GitHub'a gönderme (`push`) kurulumun parçası değildir.
+- **Kesintiye hazır ol.** Proje kurulana kadar (5. adım) öğrendiklerini proje klasöründeki `.vc-kurulum.md`
+  dosyasına yaz. Her adımın sonunda dosyadaki "Son tamamlanan adım" satırını güncelle. Bilgisayar yeniden
+  başlarsa ya da oturum kapanırsa sonraki oturum bu dosyadan devam eder.
+
+```markdown
+# Kurulum notları (geçici)
+Son tamamlanan adım: <numara ve ad>
+## Sicil
+## Görüşme kararları
+## Bekleyen (kurulan program, yeniden başlatma vb.)
+```
+
+## 0. Nerede olduğunu anla
+
+- **Proje klasöründe `.vc-kurulum.md` varsa** kurulum yarıda kalmış demektir. Dosyayı oku, kullanıcıya bir
+  cümleyle nerede kalındığını söyle ve sıradaki adımdan devam et.
+- **Oturum proje klasöründe açıldıysa** taslak `.vc-taslak` klasöründedir. Proje bu klasörün kendisine
+  kurulur. Normal yol budur.
+- **Oturum taslağın kendi klasöründe açıldıysa** proje taslağın içine kurulamaz. Projeyi taslağın yanında,
+  proje adıyla açılacak yeni bir klasöre kurarsın; bunu kullanıcıya 5. adımda söyle.
+- **Taslakta `.taslak-gelistirme` dosyası varsa** burası taslağın bakım kopyasıdır. Kullanıcı proje kurmak
+  istediğini açıkça söylemediyse kurulumu başlatma.
+
+## 1. Karşıla
+
+Kullanıcıya üç dört cümleyle ne olacağını söyle:
+- önce bilgisayarı hazırlayacaksın;
+- sonra projeyi tanımak için sorular soracaksın; sorular teknik değil ve istediğini sana bırakabilir;
+- en sonda projeyi kurup açacaksın.
+
+## 2. Bilgisayarı hazırla
+
+İşletim sistemini kendin anla; kullanıcıya sorma.
+
+1. Python 3.10 ya da üstü var mı bak (`py -3 --version` ya da `python3 --version`). Yoksa kurulumu öner:
+   - **Windows:** `winget install --id Python.Python.3.12 -e`.
+   - **macOS:** python.org'daki kurulum dosyasını kullanıcı indirip açar.
+   - **Linux:** kullanıcı kendi terminalinde `sudo apt install python3` çalıştırır.
+2. `python <taslak>/iskelet/vc.py hazirlik` çalıştır. Eksik programları tek mesajda say ve hepsi için bir kez
+   onay iste.
+3. Onay gelince kurulumu başlat.
+   - Uzun süren kurulumu (Docker) arka planda çalıştır ve beklerken 3. ve 4. adıma geç.
+   - Kurulum yeniden başlatma isterse önce `.vc-kurulum.md` dosyasını güncelle. Sonra kullanıcıya şunu söyle:
+     bilgisayar açılınca aynı klasörü Claude'da açıp "devam et" yazması yeterli.
+4. Proje açılmadan önce (7. adım) `hazirlik` komutunu yeniden çalıştır ve temiz geçtiğini gör.
+
+## 3. Sicil
+
+Sicil projenin kimliğidir. Şu alanları kullanıcının anlatımından doldur, yalnız eksik olanları tek mesajda sor:
+
+| Alan | Ne yazılır |
+|---|---|
+| Ürün adı | Ekranda görünen ad. Kullanıcının bir adı yoksa 5. adımda önerirsin. |
+| Kısa açıklama | Tek cümle. |
+| Ne yapacak | Birkaç cümle: kim kullanacak, ne işe yarayacak. |
+| Ürün sahibi | Projenin kararlarını veren ve gereksinim belgelerini onaylayan kişi. |
+| Geliştiren | Projeyi geliştiren kişi; çoğunlukla kullanıcının kendisi. |
+
+İşletim sistemini, tarihi ve taslak sürümünü kurulum aracı kendisi yazar. Sicili `.vc-kurulum.md` dosyasına not et.
+
+## 4. Görüşme
+
+Görüşmeyi `<taslak>/.claude/skills/vc-yeni-proje/gorusme.md` dosyasındaki yönteme göre yürüt. Her turun
+kararlarını kısa satırlarla `.vc-kurulum.md` dosyasına ekle. Sonda yazdığın özete sicili de ekle ve kullanıcıya
+onaylat. Onay gelmeden 5. adıma geçme.
+
+## 5. Adları onaylat ve kur
+
+Aşağıdakileri görüşmeden türet ve tek mesajda onaylat. Kullanıcı teknik biçimi bilmek zorunda değil.
+
+- **Ürün adı**: ekranda görünen ad ("Kredi İzleme Panosu").
+- **Kısa ad**: küçük harf, rakam, kısa çizgi; Türkçe karakter yok ("kredi-izleme").
+- **Ana iş alanı**: küçük harf, kısa çizgi ("kredi-analizi").
+- **Ayar ön eki**: büyük harf, alt çizgiyle biter ("KREDI_").
+- **Amaç**: sicildeki kısa açıklama.
+- **Kategori anahtarları**: `rapor`, `dashboard`, `surec`, `operasyon`. Birden çoğu virgülle verilir. Hiçbiri
+  uymuyorsa `serbest`.
+
+```text
+python <taslak>/araclar/yeni_proje.py --hedef "<proje klasörü>" --ad "<ürün adı>" --kisa-ad <kısa-ad> --alan <alan> --on-ek <ÖNEK_> --kategori <anahtar[,anahtar]> --amac "<amaç>"
+```
+
+Proje klasöründe kurulumun kendi dosyalarından başka bir şey varsa araç durur. O zaman kullanıcıya ne
+bulunduğunu söyle ve ne yapılacağını sor. Kurulumdan sonra bu klasördeki `CLAUDE.md` projenin kendi yönergesi
+olur.
+
+## 6. Görüşmeyi projeye yaz
+
+Her bilgi tek bir yerde durur; aynı şeyi iki dosyaya yazma.
+
+1. **`docs/sicil.md`**: "Ne yapacak", "Ürün sahibi" ve "Geliştiren" satırlarını doldur.
+2. **`docs/kilavuz/kategori.md`**: "Bu projeye özgü yerleşim" bölümüne hangi ekranın hangi kılavuzdan
+   yararlanacağını yaz. Kılavuzlarda karşılığı olmayan ekranların nasıl kurulacağını da ekle.
+3. **`docs/kararlar.md`**:
+   - "Proje" tablosu (kategori satırını araç yazar);
+   - istenmeyenler "Kapsam dışı" tablosuna;
+   - görünüm, cihaz, dil, giriş biçimi, dışarı alma, bildirim ve tarih "Diğer kararlar" tablosuna.
+
+   Kullanıcının sana bıraktığı kararların yanına "(asistanın önerisi)" yaz.
+4. **`specs/<alan>/DOMAIN.md`**: `specs/TEMPLATE-DOMAIN.md` başlıklarıyla yaz:
+   - amaç ve başarı ölçüsü;
+   - kullanıcı grupları;
+   - işin kendi terimleri;
+   - her zaman doğru kalması gereken kurallar;
+   - tutulan bilgiler;
+   - bağlanılacak sistemler.
+
+   "Status: Yalnız bağlam" satırını ve yer tutucu metni kaldır.
+5. **`specs/<alan>/roadmap.md`**: ilk sürüm yeteneklerini sırayla yaz; PRD sütunu `—`, durum `Planlandı`.
+   Sonraki sürüme kalanlar en altta, durumu `Sonraki sürüm`.
+
+Sonra sicilin kurulum listesindeki ilk iki maddeyi işaretle ve `.vc-kurulum.md` dosyasını sil. Bilgiler artık
+proje belgelerinde.
+
+## 7. Projeyi aç
+
+Proje klasöründe `python vc.py ac --tarayici` çalıştır. İlk açılış birkaç dakika sürer; bu arada kullanıcıya ne
+olduğunu söyle. Kullanıcı ekranı tarayıcıda gördüğünü söyleyince sicilde "Proje açıldı" maddesini işaretle.
+
+## 8. Yönetici hesabı
+
+Hesabı kullanıcı kendi penceresinde oluşturur; parola sohbete yazılmaz. Pencereyi onun için aç:
+
+| Sistem | Pencereyi açan komut |
+|---|---|
+| Windows | `cmd /c start "" Yonetici-Olustur.bat` |
+| macOS | `open Yonetici-Olustur.command` |
+| Linux | Açma; kullanıcıya proje klasöründe `./Yonetici-Olustur.sh` dosyasını çalıştırmasını söyle. |
+
+Kullanıcı hesabı oluşturup giriş yaptığını söyleyince sicilde son maddeyi işaretle.
+
+## 9. Kurulumu tamamla
+
+Listenin hepsi işaretliyse kullanıcıya tam olarak şunu sor: **"Kurulum aşamasını tamamlandı olarak
+işaretleyeyim mi?"**
+
+Evet derse:
+1. `docs/sicil.md` dosyasında Kurulum satırının "Tamamlandı" hücresine ve Geliştirme satırının "Başladı"
+   hücresine bugünün tarihini yaz (gg.aa.yyyy).
+2. Proje klasöründeki `.vc-taslak` klasörünü sil.
+3. Git'te ad ve e-posta tanımlı değilse yalnız bu proje için tanımla:
+   - ad: sicildeki "Geliştiren";
+   - e-posta: `<kısa-ad>@gelistirme.local`.
+4. `git status` ile kayda girecek dosyalara bak. Gizli değer içeren bir dosya görürsen durup sor. Sonra
+   "Proje kuruldu" mesajıyla ilk kaydı al.
+
+Hayır derse neyin eksik olduğunu sor ve tamamla.
+
+## 10. Yeni oturuma geçir
+
+Kullanıcıya şunu söyle: Claude'un projenin kurallarını ve komutlarını yüklemesi için Claude masaüstü
+uygulamasında **aynı klasörde yeni bir oturum** açmalı. Orada yol haritasındaki ilk yetenekle başlanır; yeni
+oturumda "ilk özellikle başlayalım" demesi yeterli.

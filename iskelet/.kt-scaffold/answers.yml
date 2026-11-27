@@ -1,0 +1,17 @@
+project_intent: VC ornek proje amaci
+project_id: project-00000000000000000000000000000000
+primary_domain: ornek-alan
+product_name: VC Ornek Proje
+product_slug: vc-ornek
+application_mode: separated-web
+backend_profile: python-fastapi
+persistence_profile: sqlalchemy-alembic
+env_prefix: VCORNEK_
+api_prefix: /api
+tenant_header: x-tenant-id
+locales:
+- tr
+observability: false
+agent_clients:
+- claude-code
+generator_version: 0.4.0

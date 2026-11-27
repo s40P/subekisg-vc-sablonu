@@ -1,0 +1,12 @@
+node_modules/
+dist/
+__pycache__/
+.venv/
+*.tsbuildinfo
+iskelet/app/infra/.data/
+iskelet/app/infra/.env
+.DS_Store
+# Bakım kopyasının işareti ve şablon ekibine giden notlar: depoya girmez
+.taslak-gelistirme
+_notlar/
+*.zip

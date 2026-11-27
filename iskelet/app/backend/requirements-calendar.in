@@ -1,0 +1,4 @@
+# Exchange calendar dependency authority (technology-profile.yml#calendar_sync).
+# Inactive by default: an accepted PRD activates it by adding "-r requirements-calendar.in" to
+# requirements.in. Recompile requirements-calendar.txt after changing this file.
+exchangelib==5.6.0

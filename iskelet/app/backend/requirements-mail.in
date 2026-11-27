@@ -1,0 +1,4 @@
+# Corporate mail dependency authority (technology-profile.yml#corporate_mail).
+# Inactive by default: an accepted PRD activates it by adding "-r requirements-mail.in" to
+# requirements.in. Recompile requirements-mail.txt after changing this file.
+aiosmtplib==5.1.3

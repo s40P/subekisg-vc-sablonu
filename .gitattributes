@@ -1,0 +1,2 @@
+# Bütün metin dosyaları depoda ve çekilen kopyada LF satır sonuyla durur (Windows, macOS, Linux aynı)
+* text=auto eol=lf

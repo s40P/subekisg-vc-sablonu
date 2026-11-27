@@ -1,0 +1,4 @@
+# Corporate directory (LDAP) dependency authority (technology-profile.yml#corporate_directory).
+# Inactive by default: an accepted PRD activates it by adding "-r requirements-ldap.in" to
+# requirements.in. Recompile requirements-ldap.txt after changing this file.
+ldap3==2.9.1
