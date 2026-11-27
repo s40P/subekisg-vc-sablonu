@@ -19,7 +19,8 @@ KOK_ICERIK = {".claude", ".git", ".gitattributes", ".gitignore", ".taslak-gelist
               "KURULUM.md", "README.md", "SURUM", "araclar", "iskelet", "kategoriler", "paylasim", "standart"}
 ARTIK = {"node_modules", "dist", "__pycache__", ".venv", ".data", ".pytest_cache", ".mypy_cache", ".ruff_cache",
          "test-results", "playwright-report", "coverage"}
-BASLATICI_ON_EKI = ("Projeyi-Ac.", "Projeyi-Kapat.", "Yonetici-Olustur.")
+PROJEYE_GIDEN = {"iskelet", "standart", "kategoriler", "araclar"}  # kurulumda projeye kopyalanan ya da onu kuran
+BASLATICI_ON_EKI =("Projeyi-Ac.", "Projeyi-Kapat.", "Yonetici-Olustur.")
 
 
 def git(*arguman: str) -> subprocess.CompletedProcess[str]:
@@ -61,10 +62,13 @@ def denetle() -> int:
             uyarilar.append("Kayda alınmamış değişiklik var; gönderilen yalnız kayıttaki hâldir.")
         uzak = git("show", "origin/main:SURUM")
         if uzak.returncode == 0:
-            degisen = git("diff", "--name-only", "origin/main", "HEAD").stdout.split()
+            # Kurulan projelere giden kısımlar değiştiyse sürüm artmalı; yalnız belge ya da kurulum adımı
+            # değiştiyse artış gerekmez
+            degisen = [d for d in git("diff", "--name-only", "origin/main", "HEAD").stdout.split()
+                       if d.split("/")[0] in PROJEYE_GIDEN]
             if degisen and _surum_sirasi(surum()) <= _surum_sirasi(uzak.stdout):
-                hatalar.append(f"GitHub'daki sürümden sonra {len(degisen)} dosya değişti ama SURUM artırılmadı "
-                               f"({surum()}).")
+                hatalar.append(f"GitHub'daki sürümden sonra projelere giden {len(degisen)} dosya değişti ama SURUM "
+                               f"artırılmadı ({surum()}).")
     for u in uyarilar:
         print(f"! {u}")
     for h in hatalar:

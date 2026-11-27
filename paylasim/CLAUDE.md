@@ -21,7 +21,9 @@ varsay; komutları sen çalıştır.
 
    Zip'in içinde tek bir üst klasör vardır; onun içeriği `.vc-taslak` klasörüne açılır. Drive zip'i için de
    aynı yol geçerlidir. Sisteme göre dikkat:
-   - **Windows:** `curl.exe` yaz; PowerShell'de `curl` başka bir komuttur. Zip'i
+   - **Windows:** `curl.exe` yaz; PowerShell'de `curl` başka bir komuttur. `curl.exe` sertifika iptal
+     denetimi hatası verirse (`CRYPT_E_REVOCATION_OFFLINE`) PowerShell'in
+     `Invoke-WebRequest -Uri <adres> -OutFile .vc-taslak.zip -UseBasicParsing` komutunu kullan. Zip'i
      `C:\Windows\System32\tar.exe` ile aç; Git Bash'teki `tar` zip açamaz.
    - **macOS:** `curl` ve `tar` olduğu gibi çalışır.
    - **Linux:** `tar` zip açamaz. Zip'i `unzip` ya da `python3 -m zipfile -e` ile geçici bir klasöre aç, üst
