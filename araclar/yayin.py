@@ -19,7 +19,8 @@ KOK_ICERIK = {".claude", ".git", ".gitattributes", ".gitignore", ".taslak-gelist
               "KURULUM.md", "README.md", "SURUM", "araclar", "iskelet", "kategoriler", "paylasim", "standart"}
 ARTIK = {"node_modules", "dist", "__pycache__", ".venv", ".data", ".pytest_cache", ".mypy_cache", ".ruff_cache",
          "test-results", "playwright-report", "coverage"}
-PROJEYE_GIDEN = {"iskelet", "standart", "kategoriler", "araclar"}  # kurulumda projeye kopyalanan ya da onu kuran
+# Kurulumda projeye kopyalanan ya da projeyi kuran kısımlar
+PROJEYE_GIDEN = ("iskelet/", "standart/", "kategoriler/", "araclar/yeni_proje.py")
 BASLATICI_ON_EKI =("Projeyi-Ac.", "Projeyi-Kapat.", "Yonetici-Olustur.")
 
 
@@ -65,7 +66,7 @@ def denetle() -> int:
             # Kurulan projelere giden kısımlar değiştiyse sürüm artmalı; yalnız belge ya da kurulum adımı
             # değiştiyse artış gerekmez
             degisen = [d for d in git("diff", "--name-only", "origin/main", "HEAD").stdout.split()
-                       if d.split("/")[0] in PROJEYE_GIDEN]
+                       if d.startswith(PROJEYE_GIDEN)]
             if degisen and _surum_sirasi(surum()) <= _surum_sirasi(uzak.stdout):
                 hatalar.append(f"GitHub'daki sürümden sonra projelere giden {len(degisen)} dosya değişti ama SURUM "
                                f"artırılmadı ({surum()}).")
