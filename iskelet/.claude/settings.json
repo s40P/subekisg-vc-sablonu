@@ -47,7 +47,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "for p in python python3 py; do \"$p\" -c '' 2>/dev/null && exec \"$p\" \"$CLAUDE_PROJECT_DIR/.claude/hooks/vc-duzenleme.py\"; done; echo 'vc kancası: Python bulunamadı' >&2; exit 1",
+            "command": "for p in python python3 py; do \"$p\" -c 'import sys; sys.exit(sys.version_info < (3, 10))' 2>/dev/null && exec \"$p\" \"$CLAUDE_PROJECT_DIR/.claude/hooks/vc-duzenleme.py\"; done; echo 'vc kancası: Python 3.10 ya da üstü bulunamadı' >&2; exit 1",
             "timeout": 15
           }
         ]
@@ -59,7 +59,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "for p in python python3 py; do \"$p\" -c '' 2>/dev/null && exec \"$p\" \"$CLAUDE_PROJECT_DIR/.claude/hooks/vc-oturum.py\"; done; echo 'vc kancası: Python bulunamadı' >&2; exit 1",
+            "command": "for p in python python3 py; do \"$p\" -c 'import sys; sys.exit(sys.version_info < (3, 10))' 2>/dev/null && exec \"$p\" \"$CLAUDE_PROJECT_DIR/.claude/hooks/vc-oturum.py\"; done; echo 'vc kancası: Python 3.10 ya da üstü bulunamadı' >&2; exit 1",
             "timeout": 20
           }
         ]
