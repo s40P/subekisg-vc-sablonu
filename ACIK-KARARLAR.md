@@ -21,7 +21,7 @@ kapandığında buradan silinir ve sonucu ilgili belgeye işlenir.
 | Kullanıcılar | Terminal ve GitHub bilmeyen kişiler de kullanır: Claude masaüstü uygulaması, çift tıklanan dosyalar ve `vc.py hazirlik` bunun içindir. |
 | Proje görüşmesi | Kurulumdan önce asistan projeye özel, teknik olmayan sorular sorar; kullanıcının bıraktığı kararları kendisi verir ve işaretler. |
 | Asistan | Yalnız Claude Code. |
-| Çalıştırma | Docker ile tek yol; kullanıcıdan gizlenir. `vc.py` Docker kapalıysa kendisi açar, iletilerde Docker terimleri kullanılmaz. Docker'sız ya da SQLite'lı yerel çalışma yok: çekirdek PostgreSQL ister ve kurum şablonu Docker ile çalışır. |
+| Çalıştırma | Docker ile tek yol; kullanıcıdan gizlenir. `vc.py` Docker kapalıysa kendisi açar, iletilerde Docker terimleri kullanılmaz. Docker'sız ya da SQLite'lı yerel çalışma yok: çekirdek PostgreSQL ister ve kurum şablonu Docker ile çalışır. Taslak yalnız kurum şablonuyla uyumlu bir geliştirme ortamı hazırlar; kurum şemasına bağlı kalındıkça Docker Desktop lisansı ayrıca ele alınmaz. |
 | Yerel giriş | Geliştirme bilgisayarında herkesin bildiği sabit bir hesap (`yonetici` / `yerel-gelistirme-parolasi`) kendiliğinden kurulur ve giriş ekranında gösterilir; kullanıcı hesap uydurmaz. Gerçek hesaplar ve parola kuralları canlı ortamda kurum şablonuyla gelir. |
 | Kayıt düzeni | İş paketi başına bir kayıt; görsel deneme ayrı kayıt. |
 | Geliştirme verisi | Proje başında karar verilir; varsayılan uydurma veridir. Kişisel veri bulunması karara etki etmez ve ayrıca denetlenmez. |
@@ -49,9 +49,6 @@ kapandığında buradan silinir ve sonucu ilgili belgeye işlenir.
    ekip standardı (ve şablona geçişteki bulgular) sayfalı liste ister. `vc.py yeni alan` şablonla aynı kalsın
    diye değiştirilmedi; sayfalama projede eklenir ve üretici bunu "Sıradaki adımlar"da söyler. Şablonu
    yöneten ekibe sorulmalı.
-9. **Docker Desktop lisansı.** Docker Desktop büyük kurumlarda ve kamu kurumlarında ücretli abonelik isteyebilir.
-   Kurumun durumu netleşmeli. Abonelik gerekiyorsa ücretsiz Rancher Desktop aynı dosyalarla çalışır; `vc.py`
-   içindeki kurulum ve açma adımları ona göre uyarlanır.
 
 ## Yayından önce yapılacaklar
 
