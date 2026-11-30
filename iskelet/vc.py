@@ -3,11 +3,12 @@
 
     python vc.py hazirlik         bilgisayar projeyi açmaya hazır mı: eksik programı, kapalı Docker'ı, dolu portu söyler;
                                   çift tıklanan dosyaları bu bilgisayarın sistemine göre yazar
-    python vc.py ac [--tarayici]  projeyi Docker'da açar (ilk seferde kalıpları derler), veritabanını günceller
+    python vc.py ac [--tarayici]  projeyi açar (Docker kapalıysa onu da açar; ilk seferde kalıpları derler), veritabanını günceller,
+                                  yerel geliştirme hesabını (yonetici / yerel-gelistirme-parolasi) kurar
     python vc.py kapat            projeyi durdurur (veri kalır)
     python vc.py durum            çalışan parçaları listeler
     python vc.py kayit [parca]    çalışma kayıtlarını izler (backend, frontend, postgres, nginx)
-    python vc.py yonetici         ilk yönetici hesabını oluşturur ya da parolasını yeniler
+    python vc.py yonetici         yerel hesaptan ayrı bir yönetici hesabı oluşturur ya da parolasını yeniler
     python vc.py sema uret <ad>   modellerdeki değişiklikten veritabanı geçişi üretir
     python vc.py sema uygula      bekleyen geçişleri yerel veritabanına uygular
     python vc.py sema durum       veritabanının hangi geçişte olduğunu gösterir
@@ -23,8 +24,8 @@
     python vc.py paketle          projeyi paylaşmak için zip yapar (gizli değerler ve büyük klasörler dışarıda)
     python vc.py wsl [hazirla|tasi]   Windows'ta entegrasyon için WSL'i hazırlar ve projeyi oraya taşır
 
-Terminal kullanmayanlar için proje klasöründe çift tıklanan dosyalar vardır: Projeyi-Ac, Projeyi-Kapat,
-Yonetici-Olustur (Windows'ta .bat, macOS'ta .command, Linux'ta .sh). Git'e girmezler; her bilgisayarda
+Terminal kullanmayanlar için proje klasöründe çift tıklanan dosyalar vardır: Projeyi-Ac, Projeyi-Kapat
+(Windows'ta .bat, macOS'ta .command, Linux'ta .sh). Git'e girmezler; her bilgisayarda
 "python vc.py hazirlik" o bilgisayarın sistemine göre yazar.
 Windows'ta "python" yerine "py" yazılabilir. Yalnız Python'un kendi kütüphanesini kullanır; kurulum gerekmez.
 Kurum şablonuna entegrasyondan sonra aynı işleri şablonun scripts/ klasöründeki betikler yapar; yerel gizli
@@ -136,7 +137,7 @@ def gizli_degerler() -> dict[str, str]:
         if yerel_ayar(ad):  # kullanıcı kendi değerini verdiyse ona dokunulmaz
             continue
         if not dosya.exists() or dosya.stat().st_size == 0:
-            dosya.write_text(uret(), encoding="ascii", newline="\n")
+            dosya.write_bytes(uret().encode("ascii"))  # her sistemde LF
             os.chmod(dosya, 0o600)
         degerler[ad] = dosya.read_text(encoding="ascii").strip("\n") if ad != "JWT_PRIVATE_KEY" else dosya.read_text(encoding="ascii")
     return degerler
@@ -149,10 +150,11 @@ _docker = {"hazir": False}
 
 def compose(*arguman: str, girdi: bytes | None = None, yakala: bool = False, sessiz: bool = False) -> subprocess.CompletedProcess[bytes]:
     if not shutil.which("docker"):
-        raise Hata("Docker bulunamadı. Docker Desktop'ı kurumsal uygulama kataloğundan kurun ve açın.")
-    if not _docker["hazir"]:  # süreç başına bir kez denetlenir
-        if subprocess.run(["docker", "info"], capture_output=True).returncode != 0:
-            raise Hata("Docker çalışmıyor. Docker Desktop'ı açın, hazır olmasını bekleyin ve komutu yeniden çalıştırın.")
+        raise Hata("Projeyi çalıştıran yardımcı program (Docker) kurulu değil. Claude'a \"eksik programları kur\" "
+                   "deyin ya da Projeyi-Ac dosyasına çift tıklayın.")
+    if not _docker["hazir"]:  # süreç başına bir kez denetlenir; kapalıysa kullanıcıya iş bırakmadan açılır
+        if not (_docker_acik() or _docker_baslat()):
+            raise Hata(_docker_kapali_nedeni())
         _docker["hazir"] = True
     komut =["docker", "compose", "--project-directory", str(ALTYAPI), "-p", proje_adi(),
              "-f", str(ALTYAPI / "docker-compose.local.yml"), *arguman]
@@ -279,12 +281,24 @@ def _docker_kapali_nedeni() -> str:
     if WSL_ICINDE:
         return f"Docker bu WSL dağıtımında çalışmıyor. {_kurulum('docker')}."
     if sistem() != "linux":
-        return "Docker Desktop açılamadı. Elle açın; simgesi 'running' olunca yeniden deneyin."
+        return ("Projeyi çalıştıran yardımcı program (Docker Desktop) açılamadı. Başlat menüsünden ya da "
+                "Uygulamalar'dan Docker Desktop'ı açın; ilk açılışta lisans ekranını onaylayın, hesap açmanız "
+                "gerekmez (\"Skip\" deyin). Sonra yeniden deneyin.")
     hata = subprocess.run(["docker", "info"], capture_output=True, text=True).stderr.lower()
     if "permission denied" in hata:
         return ("Kullanıcınızın Docker'ı kullanma izni yok: sudo usermod -aG docker $USER, sonra oturumu "
                 "kapatıp açın.")
-    return "Docker çalışmıyor: sudo systemctl enable --now docker"
+    return ("Projeyi çalıştıran yardımcı program (Docker) kapalı. Açmak için kendi terminalinizde şunu çalıştırın: "
+            "sudo systemctl enable --now docker")
+
+
+def _eklenti_eksik(eklentiler: list[str]) -> str:
+    """Kalıplar Docker Compose ve Buildx eklentisiyle derlenir; Linux'un kendi Docker paketi ikisini de getirmeyebilir."""
+    adlar = " ve ".join(e.capitalize() for e in eklentiler)
+    if sistem() != "linux" or WSL_ICINDE:
+        return f"Docker'ın {adlar} eklentisi yok; Docker Desktop'ı güncelleyin."
+    return (f"Docker'ın {adlar} eklentisi yok. Kurmak için: sudo apt install docker-compose-v2 docker-buildx "
+            "(Docker'ın kendi deposundan kurulduysa: docker-compose-plugin docker-buildx-plugin)")
 
 
 def _docker_baslat() -> bool:
@@ -299,7 +313,7 @@ def _docker_baslat() -> bool:
             return False
     else:  # Linux'ta Docker bir sistem hizmetidir; açmak yönetici parolası ister
         return False
-    yaz("  Docker Desktop açılıyor (iki dakikaya kadar sürebilir)...")
+    yaz("  Projeyi çalıştıran yardımcı program (Docker Desktop) açılıyor; iki dakikaya kadar sürebilir...")
     bitis = time.monotonic() + 120
     while time.monotonic() < bitis:
         if _docker_acik():
@@ -352,11 +366,13 @@ def hazirlik() -> None:
     else:
         eksik.append(f"Git kurulu değil. Kurmak için: {_kurulum('git')}")
     if not shutil.which("docker"):
-        eksik.append(f"Docker kurulu değil. Kurmak için: {_kurulum('docker')}")
+        eksik.append(f"Projeyi çalıştıran yardımcı program (Docker) kurulu değil. Kurmak için: {_kurulum('docker')}")
     elif _docker_acik() or _docker_baslat():
-        yaz("✓ Docker açık")
-        if subprocess.run(["docker", "compose", "version"], capture_output=True).returncode != 0:
-            eksik.append("Docker çok eski (Docker Compose yok); güncelleyin.")
+        yaz("✓ Projeyi çalıştıran yardımcı program (Docker) açık")
+        eklenti_yok = [ad for ad in ("compose", "buildx")
+                       if subprocess.run(["docker", ad, "version"], capture_output=True).returncode != 0]
+        if eklenti_yok:
+            eksik.append(_eklenti_eksik(eklenti_yok))
         elif not TASLAKTA:
             _port_hazirla()
     else:
@@ -375,18 +391,38 @@ def hazirlik() -> None:
 def ac(secenek: str = "") -> None:
     if secenek not in ("", "--tarayici"):
         raise Hata("Kullanım: python vc.py ac [--tarayici]")
-    yaz("Proje Docker'da açılıyor (ilk seferde kalıplar derlenir, birkaç dakika sürebilir)...")
-    adim("Kalıplar hazır, parçalar açıldı", compose("up", "-d", "--build", sessiz=True))
+    yaz("Proje açılıyor (ilk açılış birkaç dakika sürer, sonrakiler hızlıdır)...")
+    adim("Uygulamanın açılışı", compose("up", "-d", "--build", sessiz=True))
     bekle(lambda: parcada("backend", "alembic upgrade head", sessiz=True).returncode == 0, 120, "Veritabanı")
     bekle(lambda: hazir_mi("/readiness"), 120, "Sunucu")
-    yaz(f"\nHazır: {adres()}\nİlk giriş için bir yönetici hesabı gerekir: Yonetici-Olustur dosyası ya da "
-        "python vc.py yonetici")
+    _yerel_yonetici()
+    yaz(f"\nHazır: {adres()}\nGiriş: kullanıcı adı {YEREL_YONETICI[0]}, parola {YEREL_YONETICI[1]} "
+        "(yalnız bu bilgisayardaki deneme hesabı)")
     if secenek == "--tarayici":
         webbrowser.open(adres())
 
 
+# Yerel geliştirme hesabı. Gizli değildir: yalnız bu bilgisayarda, geliştirme ortamında (docker-compose.local.yml)
+# çalışan veritabanında kurulur; canlı ortam kurum şablonuyla kendi hesaplarını kurar. Giriş ekranı aynı değeri
+# app/frontend/src/lib/yerelHesap.ts dosyasından gösterir; biri değişirse öteki de değişir. Parola kurum şablonunun
+# kuralına uyar: en az 15 karakter, kullanıcı adını ve e-postanın @ öncesini içermez.
+YEREL_YONETICI = ("yonetici", "yerel-gelistirme-parolasi")
+PAROLA_KURALI = "Parola en az 15 karakter olmalı ve kullanıcı adını içermemeli (örneğin dört kelimelik bir cümle)."
+
+
+def _yerel_yonetici() -> None:
+    """Yerel hesabı her açılışta kurar ya da parolasını bilinen değere döndürür."""
+    kullanici, parola = YEREL_YONETICI
+    sonuc = compose("exec", "-T", "backend", "python", "-m", "app.scripts.create_super_admin",
+                    "--username", kullanici, "--email", f"{kullanici}@example.invalid", "--password-stdin",
+                    girdi=(parola + "\n").encode(), sessiz=True)
+    adim("Yerel geliştirme hesabı hazır", sonuc)
+
+
 def yonetici() -> None:
     on_ek = yanit("env_prefix")
+    yaz(f"Projeye girmek için ayrı hesap gerekmez: {YEREL_YONETICI[0]} / {YEREL_YONETICI[1]}.\n"
+        f"Bu komut ayrı bir yönetici hesabı içindir. {PAROLA_KURALI}")
     # Otomatik denemeler adı ve parolayı ortamdan verebilir (<ÖNEK>SUPER_ADMIN_USER / _PASS); yoksa sorulur
     kullanici = os.environ.get(f"{on_ek}SUPER_ADMIN_USER") or input("Yönetici kullanıcı adı: ").strip()
     parola = os.environ.get(f"{on_ek}SUPER_ADMIN_PASS") or getpass.getpass("Parola (yazarken görünmez): ")
@@ -394,7 +430,7 @@ def yonetici() -> None:
         raise Hata("Kullanıcı adı ve parola boş olamaz.")
     sonuc = compose("exec", "-T", "-e", f"{on_ek}BOOTSTRAP_SUPER_ADMIN_USERNAME={kullanici}", "backend",
                     "python", "-m", "app.scripts.create_super_admin", "--password-stdin", girdi=(parola + "\n").encode())
-    adim("Yönetici hesabı hazır" if sonuc.returncode == 0 else "Yönetici hesabı oluşturulamadı (parola kuralına bakın)", sonuc)
+    adim("Yönetici hesabı hazır" if sonuc.returncode == 0 else f"Yönetici hesabı oluşturulamadı. {PAROLA_KURALI}", sonuc)
 
 
 def sema(islem: str = "durum", ad: str = "degisiklik") -> None:
@@ -503,7 +539,7 @@ def sifirla() -> None:
     yaz(f"Bu işlem '{ad}' projesinin YEREL veritabanını ve içindeki bütün veriyi kalıcı olarak siler.")
     if input(f"Onaylamak için proje adını yazın ({ad}): ").strip() != ad:
         raise Hata("Vazgeçildi; hiçbir şey silinmedi.")
-    calistir("down", "-v")
+    adim("Proje durduruldu", compose("down", "-v", sessiz=True))
     yaz("Yerel veritabanı silindi. Yeniden başlamak için: python vc.py ac")
 
 
@@ -513,8 +549,6 @@ BASLATICILAR = {  # ad: (açıklama, sırayla çalışan vc.py komutları; biri 
     "Projeyi-Ac": ("Projeyi açar: önce bilgisayarı denetler, sonra uygulamayı başlatıp tarayıcıda açar.",
                    [["hazirlik"], ["ac", "--tarayici"]]),
     "Projeyi-Kapat": ("Projeyi durdurur; veri silinmez.", [["kapat"]]),
-    "Yonetici-Olustur": ("İlk yönetici hesabını oluşturur ya da parolasını yeniler. Parola yazılırken görünmez.",
-                         [["yonetici"]]),
 }
 UZANTI = {"windows": ".bat", "mac": ".command", "linux": ".sh"}
 SURUM_DENETIMI = "import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)"
@@ -629,14 +663,14 @@ def paketle() -> None:
     SON_PAKET.write_text(time.strftime("%Y-%m-%d %H:%M") + "\n", encoding="utf-8")  # oturum notu yedeği hatırlatır
     yaz(f"✓ {sayi} dosya paketlendi: {hedef} ({hedef.stat().st_size / 1e6:.1f} MB)")
     yaz("Pakette gizli değerler (app/infra/.data, .env) ve yerel veritabanı yok. Alan kişi zip'i açıp kendi sistemine "
-        "ait Projeyi-Ac dosyasına çift tıklar; yönetici hesabını yeniden oluşturur. Proje geçmişi (.git) pakettedir.")
+        "ait Projeyi-Ac dosyasına çift tıklar; yerel geliştirme hesabıyla girer. Proje geçmişi (.git) pakettedir.")
 
 
 KOMUTLAR = {
     "hazirlik": hazirlik,
     "paketle": paketle,
     "ac": ac,
-    "kapat": lambda: calistir("down"),
+    "kapat": lambda: adim("Proje durduruldu (veri yerinde duruyor)", compose("down", sessiz=True)),
     "durum": lambda: calistir("ps"),
     # Terminalde canlı izler; asistan gibi terminal dışından çağrılınca son satırları verip biter
     "kayit": lambda *parca: calistir("logs", *(["-f"] if sys.stdout.isatty() else []), "--tail", "100", *parca),
@@ -683,6 +717,9 @@ def _yeni(arguman: list[str]) -> None:
 def main() -> int:
     for akis in (sys.stdout, sys.stderr):
         akis.reconfigure(encoding="utf-8")  # type: ignore[union-attr]
+    if sys.version_info < (3, 10):  # macOS'un hazır gelen python3'ü 3.9'dur; komutlar onunla yarıda kalır
+        yaz(f"Python {platform.python_version()} eski; 3.10 ya da üstü gerekir.\n" + "\n".join(PYTHON_YOK[sistem()]))
+        return 1
     if len(sys.argv) < 2 or sys.argv[1] not in KOMUTLAR:
         yaz(__doc__ or "")
         return 0 if len(sys.argv) < 2 else 2

@@ -23,8 +23,8 @@ Entegrasyon ürün sahibi istediğinde ayrı bir adımdır (`/vc-entegrasyon`).
 - **Kayıt (`commit`), gönderme (`push`) ve dal değiştirme yalnız istenince.** İş paketi başına bir kayıt;
   görsel deneme ayrı kayıt. Mesaj Türkçe.
 - **Kalıcı silme onay ister.** `python vc.py sifirla` ve veri silen her işlem için hedefi söyleyip sor.
-- **Kullanıcı terminal bilmeyebilir.** Komutları sen çalıştır; ona komut yazdırma. Parolayı yineleme, forma
-  yazma: yönetici hesabını kullanıcı `Yonetici-Olustur` dosyasına çift tıklayarak oluşturur.
+- **Kullanıcı terminal bilmeyebilir.** Komutları sen çalıştır; ona komut yazdırma. Giriş için yerel
+  geliştirme hesabı `yonetici` / `yerel-gelistirme-parolasi` kullanılır; gizli değildir. Başka parolayı yineleme.
 - **"Bitti" kanıtla söylenir.** Çalıştırdığın denetimi ve gördüğün sonucu yaz; çalıştıramadığını açıkça söyle.
 
 ## Komutlar

@@ -14,9 +14,12 @@ Bu dosyada **taslak**, bu dosyanın bulunduğu klasördür; **proje klasörü**,
 - Türkçe ve sade dille konuş. Kullanıcı terminal bilmeyebilir: komutları sen çalıştır, ona komut yazdırma.
   Komut çıktısını aktarma; sonucunu bir cümleyle söyle.
 - Windows'ta `python` yerine `py -3` kullan.
-- Kullanıcıdan parola isteme, parolayı hiçbir yere yazma.
+- Kullanıcıdan parola isteme. Yerel geliştirme hesabı (`yonetici` / `yerel-gelistirme-parolasi`) gizli değildir;
+  onu söyleyebilir ve giriş formuna yazabilirsin. Başka parolayı hiçbir yere yazma.
 - Program kurulumunu yalnız kullanıcının onayıyla başlat. Bilgisayarın izin penceresini ve Docker'ın lisans
-  ekranını kullanıcı kendisi onaylar.
+  ekranını kullanıcı kendisi onaylar. Docker'ı kullanıcıya "projeyi arka planda çalıştıran yardımcı program"
+  diye anlat; kalıp, parça, konteyner gibi terimleri kullanma. Docker Desktop ilk açılışta hesap açmayı
+  önerirse kullanıcıya hesap gerekmediğini, "Skip" diyebileceğini söyle.
 - Kayıt (`commit`) yalnız 9. adımdaki onayla alınır. GitHub'a gönderme (`push`) kurulumun parçası değildir.
 - **Kesintiye hazır ol.** Proje kurulana kadar (5. adım) öğrendiklerini proje klasöründeki `.vc-kurulum.md`
   dosyasına yaz; kullanıcının anlatımını kısaltmadan koy. Her adımın sonunda dosyadaki "Son tamamlanan adım" satırını güncelle. Bilgisayar yeniden
@@ -145,17 +148,14 @@ Proje klasöründe `python vc.py ac --tarayici` komutunu arka planda çalıştı
 projenin izin listesi bu biçimi tanır, `py -3` her seferinde izin sorar). İlk açılış dakikalar sürer ve komutun
 süre sınırını aşabilir; bitmesini beklerken kullanıcıya ne olduğunu söyle. Kullanıcı ekranı tarayıcıda gördüğünü söyleyince sicilde "Proje açıldı" maddesini işaretle.
 
-## 8. Yönetici hesabı
+## 8. İlk giriş
 
-Hesabı kullanıcı kendi penceresinde oluşturur; parola sohbete yazılmaz. Pencereyi onun için aç:
+`python vc.py ac` yerel geliştirme hesabını kendiliğinden kurar; kullanıcının hesap ya da parola bulması
+gerekmez. Kullanıcıya giriş ekranındaki "Bilgileri doldur" düğmesine basıp "Giriş yap" demesini söyle (kullanıcı
+adı `yonetici`, parola `yerel-gelistirme-parolasi`). Bu hesap yalnız onun bilgisayarındadır; canlı ortamda
+gerçek hesaplar kurum şablonuyla kurulur.
 
-| Sistem | Pencereyi açan komut |
-|---|---|
-| Windows | `cmd /c start "" Yonetici-Olustur.bat` |
-| macOS | `open Yonetici-Olustur.command` |
-| Linux | Açma; kullanıcıya proje klasöründe `./Yonetici-Olustur.sh` dosyasını çalıştırmasını söyle. |
-
-Kullanıcı hesabı oluşturup giriş yaptığını söyleyince sicilde son maddeyi işaretle.
+Kullanıcı giriş yaptığını söyleyince sicilde son maddeyi işaretle.
 
 ## 9. Kurulumu tamamla
 
