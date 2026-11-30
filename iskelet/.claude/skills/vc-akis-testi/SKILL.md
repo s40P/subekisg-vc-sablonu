@@ -40,11 +40,19 @@ geçişte eksik sayılır. Senaryoyu teslimde, akış henüz akılda tazeyken ya
   istek sayfa dışından gönderilir (`page.request`), örnekteki gibi.
 - Kısa ve sıralı tut: bir akış, bir dosya; bekleme süresi yazma, `waitForURL` ve `waitFor` kullan.
 
-## 4. Dene ve bildir
+## 4. Çalıştır ve bildir
 
 - Her dosyada `node --check <dosya>` çalıştır.
-- Akışın kendisini aynı oturumda gerçek tarayıcıda baştan sona yürüt (kullanıcı tarayıcıda giriş yapar;
-  parolayı isteme). Senaryodaki adımlar ve metinler orada gördüğünle aynı olmalı.
-- Senaryonun tamamı yönetici parolası gerektirdiği için şablonun kalite kapısında ve kurum ortamında çalışır.
-  Kullanıcıya bunu, yazılan senaryoları ve tarayıcıda yürütülen akışları ayrı ayrı söyle; çalışmayanı
-  "çalıştı" diye yazma.
+- Senaryoları yerel geliştirme hesabıyla çalıştır. Hesabın adı ve parolası `vc.py` içindeki `YEREL_YONETICI`
+  satırındadır; gizli değildir ve yalnız bu bilgisayardaki veritabanında bulunur. Uygulama açık olmalıdır
+  (`python vc.py ac`). `e2e` klasöründe:
+  1. `npm ci`; tarayıcı ilk kez gerekiyorsa `npx playwright install chromium` (bir kez, birkaç dakika).
+  2. `APP_E2E_BASE=<projenin adresi> APP_E2E_SUPER_ADMIN_USER=<ad> APP_E2E_SUPER_ADMIN_PASS=<parola> npm run <alan>`
+     (Windows'ta ortam değerlerini PowerShell'de `$env:AD="..."` ile ver).
+- Paket Node.js 22 ister (`e2e/.nvmrc`); başka sürümde `npm ci` durur. Node.js 22 yoksa ya da indirme
+  engelleniyorsa senaryoları çalıştırmadan bırak: akışı aynı oturumda gerçek tarayıcıda baştan sona yürüt ve
+  kullanıcıya senaryoların şablonun kalite kapısında çalışacağını söyle. Node'u sormadan kurma.
+- Bir senaryo kalırsa önce uygulamada mı yoksa senaryoda mı hata olduğunu ayır. Uygulama hatasını `/vc-hata`
+  ile düzelt. Testi zayıflatma.
+- Kullanıcıya şunu söyle: hangi akışlar yazıldı, kaç senaryo çalıştırıldı ve kaçı geçti, hangisi
+  çalıştırılamadı ve neden. `e2e/node_modules` ve `e2e/test-results` Git'e girmez.
