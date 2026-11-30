@@ -44,6 +44,9 @@ Davranış değişiyorsa mevcut belge güncellenir ve yeniden onaylanır; yeni b
   dosyalardan (`Projeyi-Ac`, `Projeyi-Kapat`) kullanır. Komutları asistan çalıştırır; kullanıcıya terminal
   komutu yazdırılmaz. Giriş için hazır yerel geliştirme hesabı vardır
   ([07-veri-ve-guvenlik.md](07-veri-ve-guvenlik.md)).
+- **Docker görünmez kalır.** Kullanıcıya Docker'ı yalnız "projeyi arka planda çalıştıran yardımcı program"
+  olarak anlat; kalıp, parça, konteyner, compose gibi terimleri kullanma. Docker kapalıysa `vc.py` onu
+  kendiliğinden açar; açamazsa söylediği adımı kullanıcıya aktar.
 - **Eksik program.** `python vc.py hazirlik` eksik programı ve kurulum yolunu söyler. Asistan kurulumu yalnız
   kullanıcının açık onayıyla başlatır (Windows'ta `winget`); bilgisayarın izin penceresini kullanıcı onaylar.
   Linux'ta yönetici parolası isteyen komutu kullanıcı kendi terminalinde çalıştırır.

@@ -17,7 +17,8 @@ Giriş için hazır bir yerel geliştirme hesabı vardır: kullanıcı adı `yon
 `yerel-gelistirme-parolasi`. Giriş ekranındaki "Bilgileri doldur" düğmesi bunları doldurur. Hesap yalnız bu
 bilgisayardadır; canlı ortamda gerçek hesaplar kurulur.
 
-İlk açılış birkaç dakika sürer; sonrakiler hızlıdır. Docker Desktop kapalıysa `Projeyi-Ac` onu açar. 8080 portu
+İlk açılış birkaç dakika sürer; sonrakiler hızlıdır. Projeyi arka planda Docker Desktop çalıştırır; kapalıysa proje
+komutları onu kendiliğinden açar, sizin bir şey yapmanız gerekmez. 8080 portu
 başka bir uygulamadaysa boş bir portu kendisi seçer ve adresi yazar.
 
 macOS'ta dosya ilk kez açılırken uyarı çıkarsa dosyaya sağ tıklayıp "Aç" deyin. Linux'ta dosyayı terminalde
