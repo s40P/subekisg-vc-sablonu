@@ -22,7 +22,8 @@ Bu klasör bir proje değil, ekibin yeni projelere başlarken kullandığı tasl
 
 **Yeni proje kurmak:** `KURULUM.md` (ya da `/vc-yeni-proje`). Proje bu klasörün içine kurulmaz. Kullanıcılar
 kurulumu boş bir klasöre koydukları `paylasim/CLAUDE.md` dosyasıyla başlatır; o dosya kısa kalır, adımlar
-`KURULUM.md` içinde durur.
+`KURULUM.md` içinde durur. Oturum bu klasörde açıldıysa kurulum, `KURULUM.md` 0. adımda anlatıldığı gibi proje
+klasöründe açılan yeni oturuma taşınır.
 
 **Taslağı güncellemek:** aşağıdaki kurallarla.
 

@@ -26,3 +26,5 @@ app/infra/.data/
 **/playwright-report
 **/test-results
 **/*.log
+# Kurulum sırasında proje klasöründe duran taslak kopyası
+.vc-taslak/

@@ -1,4 +1,6 @@
 .DS_Store
+Thumbs.db
+desktop.ini
 .env
 .env.*
 !.env.example
@@ -9,13 +11,14 @@ __pycache__/
 .ruff_cache/
 node_modules/
 *.tsbuildinfo
-.DS_Store
 dist/
 coverage/
 playwright-report/
 test-results/
 *.log
 app/infra/.data/
+# Claude'un kişisel izin ayarı: her geliştiricinin kendi bilgisayarında kalır
+.claude/settings.local.json
 .kt-scaffold/evidence.json
 # Çift tıklanan dosyalar her bilgisayarda o sisteme göre üretilir (python vc.py hazirlik)
 /Projeyi-Ac.*
@@ -24,6 +27,7 @@ app/infra/.data/
 # Kurulum sırasında kullanılan geçici dosyalar
 /.vc-taslak/
 /.vc-kurulum.md
+/.vc-taslak.zip
 /vc-proje-taslagi*.zip
 /subekisg-vc-sablonu*.zip
 # Entegrasyon için WSL'e taşınmış kopyanın işareti

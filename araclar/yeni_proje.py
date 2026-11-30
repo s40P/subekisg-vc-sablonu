@@ -10,8 +10,12 @@ kategorinin kılavuzunu ve ekip standardını projenin docs/ klasörüne koyar, 
 sistemine göre yazar. Yalnız Python'un kendi kütüphanesini kullanır.
 
 Hedef klasör boş olmalıdır; yalnız kurulumun kendi dosyaları bulunabilir (KURULUMA_AIT): paylaşılan kurulum
-talimatı (CLAUDE.md), taslağın geçici kopyası (.vc-taslak), kurulum notları (.vc-kurulum.md), taslağın zip'i ve
-Claude'un yerel izin ayarı (.claude/settings.local.json). Başka bir şey varsa yazmaz.
+talimatı (CLAUDE.md), taslağın geçici kopyası (.vc-taslak), kurulum notları (.vc-kurulum.md), taslağın zip'i,
+Claude'un yerel izin ayarı (.claude/settings.local.json) ve işletim sisteminin klasöre kendiliğinden koyduğu gizli
+dosyalar (.DS_Store, Thumbs.db, desktop.ini). Başka bir şey varsa yazmaz.
+
+Değerler komut satırından verilir. Geçersiz değer, araç terminalde elle çalıştırılıyorsa yeniden sorulur; asistan
+çalıştırıyorsa (soru sorulamaz) araç hangi değerin hangi kurala uymadığını yazıp durur.
 """
 
 from __future__ import annotations
@@ -37,15 +41,16 @@ KATEGORILER = {
     "operasyon": ("4-operasyonel-yonetim.md", "Operasyonel yönetim uygulaması"),
 }
 SERBEST_METIN = {"VC Ornek Proje", "VC ornek proje amaci"}  # ürün adı ve amaç: kullanıcının serbest yazdığı metin
-KURULUMA_AIT = {"CLAUDE.md", ".vc-taslak", ".vc-kurulum.md"}
+KURULUMA_AIT = {"CLAUDE.md", ".vc-taslak", ".vc-kurulum.md", ".vc-taslak.zip"}
+SISTEM_DOSYALARI = {".DS_Store", "Thumbs.db", "desktop.ini"}  # Finder ve Windows Gezgini kendiliğinden yazar
 ATLA = {".data", "node_modules", "__pycache__", "dist", ".venv", ".pytest_cache", ".mypy_cache", ".ruff_cache", "test-results"}
 
 SORULAR = {
-    "ad": ("Ürün adı (ekranda görünen ad, ör. Kredi İzleme Panosu)", r"[^\"\\`\n]{3,60}"),
-    "kisa_ad": ("Kısa ad (küçük harf, rakam, kısa çizgi; ör. kredi-izleme)", r"[a-z][a-z0-9-]{1,28}[a-z0-9]"),
-    "alan": ("Ana iş alanı (küçük harf, kısa çizgi; ör. kredi-analizi)", r"[a-z][a-z0-9-]{1,38}[a-z0-9]"),
-    "on_ek": ("Ayar ön eki (büyük harf, alt çizgiyle biter; ör. KREDI_)", r"[A-Z][A-Z0-9_]{1,18}_"),
-    "amac": ("Projenin amacı (tek cümle)", r"[^\"\\`\n]{10,200}"),
+    "ad": ("Ürün adı (ekranda görünen ad, 3-60 karakter, çift tırnaksız; ör. Kredi İzleme Panosu)", r"[^\"\\`\n]{3,60}"),
+    "kisa_ad": ("Kısa ad (küçük harf, rakam, kısa çizgi; 3-30 karakter; ör. kredi-izleme)", r"[a-z][a-z0-9-]{1,28}[a-z0-9]"),
+    "alan": ("Ana iş alanı (küçük harf, rakam, kısa çizgi; 3-40 karakter; ör. kredi-analizi)", r"[a-z][a-z0-9-]{1,38}[a-z0-9]"),
+    "on_ek": ("Ayar ön eki (büyük harf, rakam, alt çizgi; 3-20 karakter, alt çizgiyle biter; ör. KREDI_)", r"[A-Z][A-Z0-9_]{1,18}_"),
+    "amac": ("Projenin amacı (tek cümle, 10-200 karakter, çift tırnaksız)", r"[^\"\\`\n]{10,200}"),
     "kategori": (
         f"Yararlanılacak kategori ({', '.join(KATEGORILER)}; birden çoksa virgülle; hiçbiri uymuyorsa serbest)",
         rf"serbest|(?:{'|'.join(KATEGORILER)})(?:,(?:{'|'.join(KATEGORILER)}))*",
@@ -69,6 +74,12 @@ ekranlar nasıl kurulur.
 
 
 def sor(args: argparse.Namespace) -> dict[str, str]:
+    if not sys.stdin.isatty():  # asistan çalıştırıyor: soru sorulamaz, hatalı değerler tek seferde söylenir
+        hatali = [f"  --{a.replace('_', '-')}: {soru}" + (f"; verilen: {v!r}" if v else "; verilmedi")
+                  for a, (soru, kalip) in SORULAR.items()
+                  if not ((v := getattr(args, a)) and re.fullmatch(kalip, v))]
+        if hatali:
+            sys.exit("Şu değerler kurala uymuyor; düzeltip yeniden çalıştırın:\n" + "\n".join(hatali))
     deger: dict[str, str] = {}
     for anahtar, (soru, kalip) in SORULAR.items():
         verilen = getattr(args, anahtar)
@@ -81,7 +92,7 @@ def sor(args: argparse.Namespace) -> dict[str, str]:
 
 
 def _kuruluma_ait(yol: Path) -> bool:
-    if yol.name in KURULUMA_AIT or (yol.name.startswith(("vc-proje-taslagi", "subekisg-vc-sablonu")) and yol.suffix == ".zip"):
+    if yol.name in KURULUMA_AIT or yol.name in SISTEM_DOSYALARI or (yol.name.startswith(("vc-proje-taslagi", "subekisg-vc-sablonu")) and yol.suffix == ".zip"):
         return True
     # Claude, kullanıcı "bir daha sorma" deyince .claude/settings.local.json yazar
     return yol.name == ".claude" and yol.is_dir() and all(a.name == "settings.local.json" for a in yol.iterdir())

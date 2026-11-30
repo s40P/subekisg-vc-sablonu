@@ -54,8 +54,6 @@ kapandığında buradan silinir ve sonucu ilgili belgeye işlenir.
 
 - **Şablon ekibine not.** `_notlar/sablon-ekibine-windows-duzeltmesi.md` dosyası hazır; ekibe iletilmeli.
   Klasör Git'e girmez.
-- **Git deposu.** Taslak henüz bir Git deposu değil. İlk kayıttan önce `.taslak-gelistirme` ve `_notlar/`
-  klasörünün Git'in dışında kaldığı (`.gitignore`) görülmeli.
 
 ## Eksik parçalar
 
@@ -81,7 +79,8 @@ kapandığında buradan silinir ve sonucu ilgili belgeye işlenir.
 - **Docker Engine'li gerçek Linux.** Linux kolu WSL'deki Ubuntu 24.04'te, Docker Desktop bağlantısıyla denendi:
   kurulum, `.sh` başlatıcılar, `hazirlik` (dolu portu görüp 8081'i seçti), `ac`, `denetle tam` (79 ve 42 test),
   `yeni alan`, `sema uret | uygula`, `sozlesme` ve `bicim` çalıştı; üretilen dosyalar kullanıcıya ait kaldı.
-  Docker Desktop'sız, Docker Engine kurulu bir Linux bilgisayarda ve masaüstünden çift tıklamayla denenmedi.
+  Docker Desktop'sız, Docker Engine kurulu bir Linux'ta (30.11.2026) GitHub zip'inden boş klasöre kurulum,
+  `hazirlik`, `ac` ve `denetle tam` (79 ve 43 test) çalıştı. Masaüstünden çift tıklamayla denenmedi.
 - **WSL'e taşıma.** `python vc.py wsl` (durum) gerçek Ubuntu'da çalıştı. `wsl tasi` komutunun iki koruması
   (açık uygulama, kayda alınmamış değişiklik) denendi. `wsl hazirla` ve gerçek taşıma, kullanıcının Ubuntu'sunu
   değiştirdiği için çalıştırılmadı. İlk entegrasyonda izlenmeli.
