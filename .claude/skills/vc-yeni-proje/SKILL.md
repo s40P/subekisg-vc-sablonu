@@ -8,5 +8,5 @@ description: VC Proje Taslağından yeni proje kurar - bilgisayarı hazırlar, p
 Kurulumun adımları taslağın kökündeki `KURULUM.md` dosyasındadır; onu oku ve uygula. Görüşmenin yöntemi bu
 becerinin klasöründeki `gorusme.md` dosyasındadır.
 
-Bu oturum taslağın kendi klasöründe açıldığı için proje taslağın içine kurulmaz. Proje taslağın yanında yeni
-bir klasöre kurulur.
+Bu oturum taslağın kendi klasöründe açıldığı için proje buraya kurulmaz. `KURULUM.md` 0. adımındaki gibi proje
+klasörünü hazırla ve kullanıcıyı o klasörde açılacak yeni oturuma yönlendir.
