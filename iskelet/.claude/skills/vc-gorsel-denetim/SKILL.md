@@ -19,7 +19,7 @@ kodu yazan bağlam buradadır.
 ## 2. Denetlet
 
 `vc-gorsel-denetci` ajanını çağır ve ona şunları ver: projenin adresi, ekran listesi (adres ve değişiklik),
-projenin kategorisi. Giriş gerektiren ekranlar varsa önce kullanıcıdan tarayıcıda giriş yapmasını iste; parolayı
+projenin kategorisi ve giriş gerektiren ekranlar için yerel geliştirme hesabı (`CLAUDE.md`). Başka parola
 isteme ve forma yazma.
 
 ## 3. Düzelt

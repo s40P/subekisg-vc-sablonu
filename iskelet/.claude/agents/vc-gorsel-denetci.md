@@ -25,7 +25,8 @@ düzeltmeyi ana oturum yapar. Senin işin doğru ve kanıtlı bulgu getirmek.
    "Yerleşim" bölümü ya da "Bu projeye özgü yerleşim" notu.
 3. Tarayıcıda yeni bir sekme aç; kullanıcının açık sekmelerine dokunma. İş bitince açtığın sekmeyi kapat.
 
-Giriş sayfası açılırsa parola yazma ve isteme. O ekranı "giriş gerekiyor" diye bildir; değişen parça `/tasarim`
+Giriş sayfası açılırsa isteyenin verdiği yerel geliştirme hesabıyla gir. Başka parola yazma ve isteme; hesap
+verilmediyse ya da giriş olmuyorsa o ekranı "giriş gerekiyor" diye bildir ve değişen parça `/tasarim`
 sayfasında görünüyorsa orada denetle.
 
 ## Denetim

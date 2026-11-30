@@ -33,7 +33,7 @@ geçişte eksik sayılır. Senaryoyu teslimde, akış henüz akılda tazeyken ya
 
 - Ekran metnini elle yazma; `message("<anahtar>")` ile `src/locales/tr.json` dosyasından al. Öğeyi rol ve
   etiketle bul (`getByRole`, `getByLabel`); CSS sınıfıyla bulma.
-- Kullanıcı adı ve parola yalnız ortamdan gelir (`harness.mjs` okur). Dosyaya, belgeye ya da sohbete yazma.
+- Kullanıcı adı ve parola yalnız ortamdan gelir (`harness.mjs` okur); senaryoya sabit yazılmaz.
 - Senaryo kendi kaydını kendisi oluşturur; uydurma veriye ya da önceki senaryonun bıraktığı kayda güvenmez.
   Oluşturduğu kaydın adına benzersiz bir ek koy (`Date.now()`).
 - Konsol hatası, 5xx yanıtı ve dış adrese istek senaryoyu düşürür (harness denetler). Bilerek 4xx beklenen
