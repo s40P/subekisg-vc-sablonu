@@ -218,6 +218,10 @@ def adim(ad: str, sonuc: subprocess.CompletedProcess[bytes], satir: int = 80) ->
             yaz(f"(çıktının ilk {len(satirlar) - satir} satırı atlandı)")
         if satirlar:
             yaz("\n".join(satirlar[-satir:]))
+        if re.search(r"CERTIFICATE_VERIFY_FAILED|SELF_SIGNED_CERT_IN_CHAIN|self[- ]signed certificate|"
+                     r"UNABLE_TO_GET_ISSUER_CERT", cikti):
+            raise Hata(f"✗ {ad}: bağlı olunan ağ, paketlerin indirilmesini engelliyor (güvenli bağlantıları "
+                       "denetleyen bir kurum ağı olabilir). Bilgisayarı ev ya da mobil ağa bağlayıp yeniden deneyin.")
         raise Hata(f"✗ {ad}")
     gecen = re.findall(r"(\d+) passed", cikti)
     yaz(f"✓ {ad}" + (f" ({gecen[-1]} test geçti)" if gecen else ""))

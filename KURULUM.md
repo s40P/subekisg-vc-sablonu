@@ -39,8 +39,14 @@ Son tamamlanan adım: <numara ve ad>
   cümleyle nerede kalındığını söyle ve sıradaki adımdan devam et.
 - **Oturum proje klasöründe açıldıysa** taslak `.vc-taslak` klasöründedir. Proje bu klasörün kendisine
   kurulur. Normal yol budur.
-- **Oturum taslağın kendi klasöründe açıldıysa** proje taslağın içine kurulamaz. Projeyi taslağın yanında,
-  proje adıyla açılacak yeni bir klasöre kurarsın; bunu kullanıcıya 5. adımda söyle.
+- **Oturum taslağın kendi klasöründe açıldıysa** (kullanıcı depoyu klonladı ya da zip'i açtı) proje buraya
+  kurulamaz. Kurulumu proje klasöründe açılan bir oturuma taşı:
+  1. Kullanıcıya projenin klasörünün nerede, hangi adla açılacağını sor; önerin taslağın yanında `yeni-proje`.
+  2. Klasörü aç ve içine `paylasim/CLAUDE.md` dosyasını `CLAUDE.md` adıyla kopyala.
+  3. Kullanıcı ilk mesajında projesini anlattıysa anlatımı kısaltmadan o klasördeki `.vc-kurulum.md` dosyasına
+     yaz ("Son tamamlanan adım: 0").
+  4. Kullanıcıya Claude masaüstü uygulamasında o klasörle yeni bir oturum açıp "kurulumu başlat" yazmasını söyle.
+     Bu oturumda kuruluma devam etme.
 - **Taslakta `.taslak-gelistirme` dosyası varsa** burası taslağın bakım kopyasıdır. Kullanıcı proje kurmak
   istediğini açıkça söylemediyse kurulumu başlatma.
 
@@ -66,7 +72,8 @@ Aynı mesajda şu üç şeyi de söyle; kullanıcı bunları bilmezse korkar ya 
    - **macOS:** python.org'daki kurulum dosyasını kullanıcı indirip açar.
    - **Linux:** kullanıcı kendi terminalinde `sudo apt install python3` çalıştırır.
 2. `python <taslak>/iskelet/vc.py hazirlik` çalıştır. Eksik programları tek mesajda say ve hepsi için bir kez
-   onay iste.
+   onay iste. Linux'ta Docker'ı kurmak ya da başlatmak yönetici parolası (`sudo`) ister; o komutu kullanıcı kendi
+   terminalinde çalıştırır, sen tam olarak ne yazacağını verirsin.
 3. Onay gelince kurulumu başlat.
    - Uzun süren kurulumu (Docker) arka planda çalıştır ve beklerken 3. ve 4. adıma geç.
    - Kurulum yeniden başlatma isterse önce `.vc-kurulum.md` dosyasını güncelle. Sonra kullanıcıya şunu söyle:
@@ -106,13 +113,17 @@ Aşağıdakileri görüşmeden türet ve tek mesajda onaylat. Kullanıcı teknik
 - **Kategori anahtarları**: `rapor`, `dashboard`, `surec`, `operasyon`. Birden çoğu virgülle verilir. Hiçbiri
   uymuyorsa `serbest`.
 
+Araç değerleri denetler: ürün adı 3-60, amaç 10-200 karakterdir ve ikisinde de çift tırnak (`"`) olmaz; kısa ad
+en çok 30, alan en çok 40, ön ek en çok 20 karakterdir. Uymayan değer olursa araç hangisi olduğunu yazıp durur;
+düzeltip yeniden çalıştır.
+
 ```text
 python <taslak>/araclar/yeni_proje.py --hedef "<proje klasörü>" --ad "<ürün adı>" --kisa-ad <kısa-ad> --alan <alan> --on-ek <ÖNEK_> --kategori <anahtar[,anahtar]> --amac "<amaç>"
 ```
 
-Proje klasöründe kurulumun kendi dosyalarından başka bir şey varsa araç durur. O zaman kullanıcıya ne
-bulunduğunu söyle ve ne yapılacağını sor. Kurulumdan sonra bu klasördeki `CLAUDE.md` projenin kendi yönergesi
-olur.
+Proje klasöründe kurulumun kendi dosyalarından ve sistemin gizli dosyalarından (`.DS_Store` gibi) başka bir
+şey varsa araç durur. O zaman kullanıcıya ne bulunduğunu söyle ve ne yapılacağını sor. Kurulumdan sonra bu
+klasördeki `CLAUDE.md` projenin kendi yönergesi olur.
 
 ## 6. Görüşmeyi projeye yaz
 
