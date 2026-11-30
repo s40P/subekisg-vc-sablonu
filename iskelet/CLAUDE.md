@@ -54,7 +54,7 @@ Aşağıdaki belgeler yalnız ilgili iş yapılırken okunur; her oturumda hepsi
 | Arka uç, veritabanı, API | `docs/standart/03-teknoloji-ve-yapi.md` |
 | Teslim, denetim, sonuç bildirme | `docs/standart/06-kalite.md` |
 | Veri, gizli değer, depoyu paylaşma | `docs/standart/07-veri-ve-guvenlik.md` |
-| Çalışma düzeni, kayıt, karar | `docs/standart/02-calisma-yontemi.md` |
+| Çalışma düzeni, kayıt, karar; sıradaki aşama | `docs/standart/02-calisma-yontemi.md`, `docs/standart/09-proje-akisi.md` |
 | Kurum şablonuna geçiş | `docs/standart/08-sablona-entegrasyon.md` |
 
 Ekran değiştiren her işin sonunda `/vc-gorsel-denetim` çalıştırılır.

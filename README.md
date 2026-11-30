@@ -66,7 +66,7 @@ klasöre koymanız yeterli; Claude onu kullanır.
 |---|---|
 | `KURULUM.md` | Claude'un yeni proje kurarken izlediği adımlar |
 | `paylasim/CLAUDE.md` | Arkadaşlarla paylaşılan kurulum dosyası |
-| `standart/` | Ekip standardı: ilkeler, çalışma yöntemi, teknoloji, tasarım, metin, kalite, veri, entegrasyon |
+| `standart/` | Ekip standardı: ilkeler, çalışma yöntemi, teknoloji, tasarım, metin, kalite, veri, entegrasyon, proje akışı |
 | `kategoriler/` | Dört proje türünün yol gösterici kılavuzu ve onlardan nasıl yararlanılacağı |
 | `iskelet/` | Yeni projeye kopyalanan başlangıç: şablonun uygulama çekirdeği, tasarım seti, `vc.py`, asistan yönergeleri |
 | `araclar/` | `yeni_proje.py` iskeletten yeni proje kurar; `yayin.py` taslağı yayına hazırlar |
@@ -76,9 +76,11 @@ klasöre koymanız yeterli; Claude onu kullanır.
 ## Önce bunları okuyun
 
 1. [standart/01-ilkeler.md](standart/01-ilkeler.md): on ilke, tek sayfa.
-2. [kategoriler/README.md](kategoriler/README.md): dört proje türü ve kılavuzlardan nasıl yararlanıldığı.
-3. [standart/04-tasarim.md](standart/04-tasarim.md): ekranların ortak dili.
-4. [ACIK-KARARLAR.md](ACIK-KARARLAR.md): sizden beklenen kararlar.
+2. [standart/09-proje-akisi.md](standart/09-proje-akisi.md): bir projenin kurulumdan canlıya aşamaları, kimin ne
+   yaptığı ve her aşamanın ne zaman bittiği.
+3. [kategoriler/README.md](kategoriler/README.md): dört proje türü ve kılavuzlardan nasıl yararlanıldığı.
+4. [standart/04-tasarim.md](standart/04-tasarim.md): ekranların ortak dili.
+5. [ACIK-KARARLAR.md](ACIK-KARARLAR.md): sizden beklenen kararlar.
 
 ## Taslağın kaynağı
 
