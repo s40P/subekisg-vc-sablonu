@@ -11,8 +11,11 @@ bilgisayarın sistemine göre yazar:
 | Dosya | Ne yapar |
 |---|---|
 | `Projeyi-Ac` | Bilgisayarı denetler, eksik program varsa ne yapılacağını söyler; projeyi açar ve tarayıcıda gösterir |
-| `Yonetici-Olustur` | İlk yönetici hesabını oluşturur (bir kez). Parola yazılırken görünmez |
 | `Projeyi-Kapat` | Projeyi durdurur; veri silinmez |
+
+Giriş için hazır bir yerel geliştirme hesabı vardır: kullanıcı adı `yonetici`, parola
+`yerel-gelistirme-parolasi`. Giriş ekranındaki "Bilgileri doldur" düğmesi bunları doldurur. Hesap yalnız bu
+bilgisayardadır; canlı ortamda gerçek hesaplar kurulur.
 
 İlk açılış birkaç dakika sürer; sonrakiler hızlıdır. Docker Desktop kapalıysa `Projeyi-Ac` onu açar. 8080 portu
 başka bir uygulamadaysa boş bir portu kendisi seçer ve adresi yazar.
@@ -30,7 +33,7 @@ izin penceresini siz onaylarsınız.
 
 `python vc.py paketle` (ya da asistana "projeyi paketle" deyin) proje klasörünün yanına bir zip dosyası yapar.
 Pakette gizli değerler ve yerel veritabanı yoktur; alan kişi zip'i açar, `Projeyi-Ac` dosyasına çift tıklar ve
-kendi yönetici hesabını oluşturur.
+yerel geliştirme hesabıyla girer.
 
 ## Komutlar
 

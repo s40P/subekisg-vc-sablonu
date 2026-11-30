@@ -211,7 +211,7 @@ def main() -> None:
     if not args.git_yok and shutil.which("git"):
         subprocess.run(["git", "init", "-q", "-b", "main", str(hedef)], check=False)
     print(f"\nProje kuruldu: {hedef}\n  {degisen} dosyada adlar değiştirildi; kategori: {kategori_adi(d['kategori'])}")
-    print("Sıradaki adımlar: KURULUM.md (görüşmeyi belgelere yaz, sicili doldur, projeyi aç, yönetici hesabı).")
+    print("Sıradaki adımlar: KURULUM.md (görüşmeyi belgelere yaz, sicili doldur, projeyi aç, ilk giriş).")
 
 
 if __name__ == "__main__":

@@ -22,6 +22,7 @@ kapandığında buradan silinir ve sonucu ilgili belgeye işlenir.
 | Proje görüşmesi | Kurulumdan önce asistan projeye özel, teknik olmayan sorular sorar; kullanıcının bıraktığı kararları kendisi verir ve işaretler. |
 | Asistan | Yalnız Claude Code. |
 | Çalıştırma | Docker ile tek yol. |
+| Yerel giriş | Geliştirme bilgisayarında herkesin bildiği sabit bir hesap (`yonetici` / `yerel-gelistirme-parolasi`) kendiliğinden kurulur ve giriş ekranında gösterilir; kullanıcı hesap uydurmaz. Gerçek hesaplar ve parola kuralları canlı ortamda kurum şablonuyla gelir. |
 | Kayıt düzeni | İş paketi başına bir kayıt; görsel deneme ayrı kayıt. |
 | Geliştirme verisi | Proje başında karar verilir; varsayılan uydurma veridir. Kişisel veri bulunması karara etki etmez ve ayrıca denetlenmez. |
 | Ekran dili | Türkçe; ekranın okuruna göre yönetici dili ya da iş dili. |
@@ -88,8 +89,8 @@ kapandığında buradan silinir ve sonucu ilgili belgeye işlenir.
   `KURULUM.md` adımları gerçek bir kullanıcıyla denenmedi. Adımlar komut düzeyinde denendi: Drive biçimli
   zip'in açılması, `hazirlik` (taslak kipinde), kurulumun açılan klasöre yapılması, oturum notunun eksikleri
   göstermesi, işaretleme ve ilk kayıt.
-- **Yönetici hesabının elle parola sorma yolu** (`Yonetici-Olustur`) denenmedi. Yönetici oluşturma, üretilen
-  `Yonetici-Olustur.bat` dosyasıyla denendi; parola ortamdan verildi.
+- **Yerel geliştirme hesabı** `vc.py ac` içinde kendiliğinden kuruluyor; Docker'lı tam açılışta ve tarayıcıdan
+  girişte denenmeli. `python vc.py yonetici` ile elle parola sorma yolu da denenmedi.
 - **Proje görüşmesi.** `/vc-yeni-proje` görüşmesi gerçek bir kullanıcıyla denenmedi; ilk projede soruların
   sayısı ve teknik olmayışı gözlenmeli.
 - **Tarayıcı senaryoları** (`e2e/`) çalıştırılmadı; şablonun çevrimdışı paketini bekleyen kurulumu taslağa

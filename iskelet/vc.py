@@ -3,11 +3,12 @@
 
     python vc.py hazirlik         bilgisayar projeyi açmaya hazır mı: eksik programı, kapalı Docker'ı, dolu portu söyler;
                                   çift tıklanan dosyaları bu bilgisayarın sistemine göre yazar
-    python vc.py ac [--tarayici]  projeyi Docker'da açar (ilk seferde kalıpları derler), veritabanını günceller
+    python vc.py ac [--tarayici]  projeyi Docker'da açar (ilk seferde kalıpları derler), veritabanını günceller,
+                                  yerel geliştirme hesabını (yonetici / yerel-gelistirme-parolasi) kurar
     python vc.py kapat            projeyi durdurur (veri kalır)
     python vc.py durum            çalışan parçaları listeler
     python vc.py kayit [parca]    çalışma kayıtlarını izler (backend, frontend, postgres, nginx)
-    python vc.py yonetici         ilk yönetici hesabını oluşturur ya da parolasını yeniler
+    python vc.py yonetici         yerel hesaptan ayrı bir yönetici hesabı oluşturur ya da parolasını yeniler
     python vc.py sema uret <ad>   modellerdeki değişiklikten veritabanı geçişi üretir
     python vc.py sema uygula      bekleyen geçişleri yerel veritabanına uygular
     python vc.py sema durum       veritabanının hangi geçişte olduğunu gösterir
@@ -23,8 +24,8 @@
     python vc.py paketle          projeyi paylaşmak için zip yapar (gizli değerler ve büyük klasörler dışarıda)
     python vc.py wsl [hazirla|tasi]   Windows'ta entegrasyon için WSL'i hazırlar ve projeyi oraya taşır
 
-Terminal kullanmayanlar için proje klasöründe çift tıklanan dosyalar vardır: Projeyi-Ac, Projeyi-Kapat,
-Yonetici-Olustur (Windows'ta .bat, macOS'ta .command, Linux'ta .sh). Git'e girmezler; her bilgisayarda
+Terminal kullanmayanlar için proje klasöründe çift tıklanan dosyalar vardır: Projeyi-Ac, Projeyi-Kapat
+(Windows'ta .bat, macOS'ta .command, Linux'ta .sh). Git'e girmezler; her bilgisayarda
 "python vc.py hazirlik" o bilgisayarın sistemine göre yazar.
 Windows'ta "python" yerine "py" yazılabilir. Yalnız Python'un kendi kütüphanesini kullanır; kurulum gerekmez.
 Kurum şablonuna entegrasyondan sonra aynı işleri şablonun scripts/ klasöründeki betikler yapar; yerel gizli
@@ -355,14 +356,34 @@ def ac(secenek: str = "") -> None:
     adim("Kalıplar hazır, parçalar açıldı", compose("up", "-d", "--build", sessiz=True))
     bekle(lambda: parcada("backend", "alembic upgrade head", sessiz=True).returncode == 0, 120, "Veritabanı")
     bekle(lambda: hazir_mi("/readiness"), 120, "Sunucu")
-    yaz(f"\nHazır: {adres()}\nİlk giriş için bir yönetici hesabı gerekir: Yonetici-Olustur dosyası ya da "
-        "python vc.py yonetici")
+    _yerel_yonetici()
+    yaz(f"\nHazır: {adres()}\nGiriş: kullanıcı adı {YEREL_YONETICI[0]}, parola {YEREL_YONETICI[1]} "
+        "(yalnız bu bilgisayardaki deneme hesabı)")
     if secenek == "--tarayici":
         webbrowser.open(adres())
 
 
+# Yerel geliştirme hesabı. Gizli değildir: yalnız bu bilgisayarda, geliştirme ortamında (docker-compose.local.yml)
+# çalışan veritabanında kurulur; canlı ortam kurum şablonuyla kendi hesaplarını kurar. Giriş ekranı aynı değeri
+# app/frontend/src/lib/yerelHesap.ts dosyasından gösterir; biri değişirse öteki de değişir. Parola kurum şablonunun
+# kuralına uyar: en az 15 karakter, kullanıcı adını ve e-postanın @ öncesini içermez.
+YEREL_YONETICI = ("yonetici", "yerel-gelistirme-parolasi")
+PAROLA_KURALI = "Parola en az 15 karakter olmalı ve kullanıcı adını içermemeli (örneğin dört kelimelik bir cümle)."
+
+
+def _yerel_yonetici() -> None:
+    """Yerel hesabı her açılışta kurar ya da parolasını bilinen değere döndürür."""
+    kullanici, parola = YEREL_YONETICI
+    sonuc = compose("exec", "-T", "backend", "python", "-m", "app.scripts.create_super_admin",
+                    "--username", kullanici, "--email", f"{kullanici}@example.invalid", "--password-stdin",
+                    girdi=(parola + "\n").encode(), sessiz=True)
+    adim("Yerel geliştirme hesabı hazır", sonuc)
+
+
 def yonetici() -> None:
     on_ek = yanit("env_prefix")
+    yaz(f"Projeye girmek için ayrı hesap gerekmez: {YEREL_YONETICI[0]} / {YEREL_YONETICI[1]}.\n"
+        f"Bu komut ayrı bir yönetici hesabı içindir. {PAROLA_KURALI}")
     # Otomatik denemeler adı ve parolayı ortamdan verebilir (<ÖNEK>SUPER_ADMIN_USER / _PASS); yoksa sorulur
     kullanici = os.environ.get(f"{on_ek}SUPER_ADMIN_USER") or input("Yönetici kullanıcı adı: ").strip()
     parola = os.environ.get(f"{on_ek}SUPER_ADMIN_PASS") or getpass.getpass("Parola (yazarken görünmez): ")
@@ -370,7 +391,7 @@ def yonetici() -> None:
         raise Hata("Kullanıcı adı ve parola boş olamaz.")
     sonuc = compose("exec", "-T", "-e", f"{on_ek}BOOTSTRAP_SUPER_ADMIN_USERNAME={kullanici}", "backend",
                     "python", "-m", "app.scripts.create_super_admin", "--password-stdin", girdi=(parola + "\n").encode())
-    adim("Yönetici hesabı hazır" if sonuc.returncode == 0 else "Yönetici hesabı oluşturulamadı (parola kuralına bakın)", sonuc)
+    adim("Yönetici hesabı hazır" if sonuc.returncode == 0 else f"Yönetici hesabı oluşturulamadı. {PAROLA_KURALI}", sonuc)
 
 
 def sema(islem: str = "durum", ad: str = "degisiklik") -> None:
@@ -489,8 +510,6 @@ BASLATICILAR = {  # ad: (açıklama, sırayla çalışan vc.py komutları; biri 
     "Projeyi-Ac": ("Projeyi açar: önce bilgisayarı denetler, sonra uygulamayı başlatıp tarayıcıda açar.",
                    [["hazirlik"], ["ac", "--tarayici"]]),
     "Projeyi-Kapat": ("Projeyi durdurur; veri silinmez.", [["kapat"]]),
-    "Yonetici-Olustur": ("İlk yönetici hesabını oluşturur ya da parolasını yeniler. Parola yazılırken görünmez.",
-                         [["yonetici"]]),
 }
 UZANTI = {"windows": ".bat", "mac": ".command", "linux": ".sh"}
 SURUM_DENETIMI = "import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)"

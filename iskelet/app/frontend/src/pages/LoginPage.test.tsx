@@ -7,6 +7,7 @@ import {IntlProvider} from '@/contexts/IntlContext';
 import {ApiError} from '@/lib/apiClient';
 import messages from '@/locales/tr.json';
 import {AuthService} from '@/services/auth';
+import {YEREL_HESAP} from '@/lib/yerelHesap';
 
 function message(key: string): string {
   const value = (messages as Record<string, unknown>)[key];
@@ -59,5 +60,12 @@ describe('login page', () => {
     const configured = Object.keys(import.meta.glob('../locales/*.json')).length;
     renderLogin();
     expect(screen.queryByLabelText(message('common.language.label')) !== null).toBe(configured > 1);
+  });
+
+  it('fills the local development account on the development server', () => {
+    renderLogin();
+    fireEvent.click(screen.getByRole('button', {name: message('auth.login.localAccount.fill')}));
+    expect(screen.getByLabelText(message('auth.login.username'))).toHaveProperty('value', YEREL_HESAP.kullanici);
+    expect(screen.getByLabelText(message('auth.login.password'))).toHaveProperty('value', YEREL_HESAP.parola);
   });
 });

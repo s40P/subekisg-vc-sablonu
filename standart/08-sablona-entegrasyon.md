@@ -38,7 +38,7 @@ Proje baştan şablonla aynı yapıda olduğu için kod taşınmaz; şablonun do
    geçişleri, `specs/<alan>/`, `specs/openapi/`, `e2e/<alan>/`, `docs/`. Şablonun yönettiği dosyaların
    (kurallar, `scripts/`, `helm/`, kökteki ayar dosyaları) üzerine yazılmaz.
 3. **Taslağa özgü dosyaları ayır.** `vc.py`, `vc_uret.py`, `vc_wsl.py`, çift tıklanan `Projeyi-Ac`,
-   `Projeyi-Kapat`, `Yonetici-Olustur` dosyaları, taslağın `CLAUDE.md` dosyası, `.claude/settings.json` ve
+   `Projeyi-Kapat` dosyaları, taslağın `CLAUDE.md` dosyası, `.claude/settings.json` ve
    `.claude/` altındaki `vc-` ile başlayan kural, komut, ajan ve kancalar yeni klasöre alınmaz; şablonun kendi
    ayarları ve kancaları kullanılır. Ekip standardı `docs/standart/` altında belge olarak
    kalır. Bundan sonra işleri şablonun `scripts/` betikleri yapar.

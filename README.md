@@ -32,8 +32,9 @@ Gerisini Claude yürütür:
 - **Bilgisayarı hazırlar.** Eksik program varsa söyler ve sizin onayınızla kurar.
 - **Projeyi tanımak için sorular sorar.** Sorular teknik değildir. Bilmediğiniz ya da önemsemediğiniz soruyu
   "sen karar ver" diyerek Claude'a bırakabilirsiniz.
-- **Projeyi kurar ve açar.** Proje, açtığınız klasöre kurulur ve tarayıcıda gösterilir. Yönetici hesabını siz
-  kendi pencerenizde oluşturursunuz; parolanızı Claude'a yazmazsınız.
+- **Projeyi kurar ve açar.** Proje, açtığınız klasöre kurulur ve tarayıcıda gösterilir. Giriş için hesap
+  uydurmanız gerekmez: bilgisayarınızda hazır bir deneme hesabı kurulur, giriş ekranındaki "Bilgileri doldur"
+  düğmesi onu doldurur.
 - **Sonunda sorar:** "Kurulum aşamasını tamamlandı olarak işaretleyeyim mi?"
 
 Kurulum yarıda kalırsa, örneğin bir programın kurulumundan sonra bilgisayar yeniden başlarsa, aynı klasörü
