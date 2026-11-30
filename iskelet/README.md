@@ -47,6 +47,13 @@ Terminal kullananlar için bütün işler `python vc.py …` ile yapılır (`pyt
 | API değiştiyse sözleşme ve ön yüz tipleri | `python vc.py sozlesme` |
 | Ortak ekran parçalarının canlı örnekleri | http://localhost:8080/tasarim |
 
+## Yedek
+
+Proje, kuruma gönderilene kadar yalnız bu bilgisayarda durur; bilgisayar bozulursa iş kaybolur. Haftada bir
+Claude'a "projeyi paketle" deyin ve oluşan zip'i Drive gibi bu bilgisayarın dışında bir yere koyun. Son paket bir
+haftadan eskiyse Claude bunu hatırlatır. Zip'i alan kişi içindeki `ONCE-BENI-OKU.txt` dosyasındaki adımlarla
+projeyi açar.
+
 ## Belgeler
 
 - `CLAUDE.md` — asistanın bu projede uyacağı kısa yönerge

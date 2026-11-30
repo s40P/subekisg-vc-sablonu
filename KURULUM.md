@@ -48,6 +48,12 @@ Kullanıcıya üç dört cümleyle ne olacağını söyle:
 - sonra projeyi tanımak için sorular soracaksın; sorular teknik değil ve istediğini sana bırakabilir;
 - en sonda projeyi kurup açacaksın.
 
+Aynı mesajda şu üç şeyi de söyle; kullanıcı bunları bilmezse korkar ya da işi yarıda keser:
+- Claude komut çalıştırmadan önce izin penceresi açar; pencere İngilizce olabilir. Her komuttan önce ne
+  yaptığını Türkçe söyleyeceksin; kullanıcı "Allow" (izin ver) diyebilir.
+- Programların kurulumu ve projenin ilk açılışı dakikalar sürer. Bu sırada açılan pencereleri kapatmamalı.
+- Klasörde beliren `.vc-taslak` klasörü kurulumun geçici dosyasıdır; kurulum bitince kendiliğinden silinir.
+
 ## 2. Bilgisayarı hazırla
 
 İşletim sistemini kendin anla; kullanıcıya sorma.
@@ -135,8 +141,9 @@ proje belgelerinde.
 
 ## 7. Projeyi aç
 
-Proje klasöründe `python vc.py ac --tarayici` çalıştır. İlk açılış birkaç dakika sürer; bu arada kullanıcıya ne
-olduğunu söyle. Kullanıcı ekranı tarayıcıda gördüğünü söyleyince sicilde "Proje açıldı" maddesini işaretle.
+Proje klasöründe `python vc.py ac --tarayici` komutunu arka planda çalıştır (Windows'ta `py vc.py ac --tarayici`;
+projenin izin listesi bu biçimi tanır, `py -3` her seferinde izin sorar). İlk açılış dakikalar sürer ve komutun
+süre sınırını aşabilir; bitmesini beklerken kullanıcıya ne olduğunu söyle. Kullanıcı ekranı tarayıcıda gördüğünü söyleyince sicilde "Proje açıldı" maddesini işaretle.
 
 ## 8. Yönetici hesabı
 

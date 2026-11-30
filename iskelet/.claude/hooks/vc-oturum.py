@@ -11,6 +11,7 @@ from __future__ import annotations
 import re
 import subprocess
 import sys
+from datetime import date, datetime
 from pathlib import Path
 
 KOK = Path(__file__).resolve().parents[2]
@@ -88,6 +89,36 @@ def kurulum() -> str | None:
             f"nerede kalındığını söyle ve {rehber} adımlarıyla devam et.")
 
 
+YEDEK_GUN = 7
+
+
+def yedek() -> str | None:
+    """Kurulumdan sonra: proje kuruma gönderilene kadar yalnız bu bilgisayarda durur. Son paket (python vc.py
+    paketle) bir haftadan eskiyse ya da hiç alınmadıysa ve proje bir haftadan eskiyse hatırlatır."""
+    sicil = KOK / "docs" / "sicil.md"
+    if not sicil.exists():
+        return None
+    metin = sicil.read_text(encoding="utf-8")
+    if not re.search(r"^\|\s*Kurulum\s*\|[^|]*\|\s*\d", metin, re.M):  # kurulum bitmeden hatırlatılmaz
+        return None
+    if re.search(r"^\|\s*Kurumda\s*\|\s*\d", metin, re.M):  # kurumda: proje artık depoda da duruyor
+        return None
+    try:
+        son = datetime.strptime(vc.SON_PAKET.read_text(encoding="utf-8").strip(), "%Y-%m-%d %H:%M").date()
+    except (OSError, ValueError):
+        kurulus = re.search(r"^\|\s*Oluşturma tarihi\s*\|\s*(\d{2}\.\d{2}\.\d{4})", metin, re.M)
+        if not kurulus or (date.today() - datetime.strptime(kurulus.group(1), "%d.%m.%Y").date()).days < YEDEK_GUN:
+            return None
+        return ("Projenin hiç yedeği alınmadı; proje yalnız bu bilgisayarda. Uygun anda kullanıcıya \"projeyi "
+                "paketle\" öner ve zip'i Drive gibi bu bilgisayarın dışında bir yere koymasını söyle.")
+    gun = (date.today() - son).days
+    if gun < YEDEK_GUN:
+        return None
+    return (f"Projenin son yedeği (paket) {gun} gün önce alındı; proje yalnız bu bilgisayarda. Uygun anda "
+            "kullanıcıya \"projeyi paketle\" öner ve zip'i Drive gibi bu bilgisayarın dışında bir yere koymasını "
+            "söyle.")
+
+
 def git() -> str | None:
     cikti = calistir(["git", "status", "--porcelain"])
     if cikti is None:
@@ -98,7 +129,7 @@ def git() -> str | None:
 
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")  # type: ignore[union-attr]
-    satirlar = [kurulum(), f"Uygulama: {uygulama()}", belgeler(), kararlar(), git()]
+    satirlar = [kurulum(), f"Uygulama: {uygulama()}", belgeler(), kararlar(), git(), yedek()]
     print("Proje durumu (oturum başında otomatik):")
     print("\n".join(f"- {s}" for s in satirlar if s))
     return 0

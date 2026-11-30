@@ -42,7 +42,9 @@ import shutil
 import socket
 import subprocess
 import sys
+import threading
 import time
+import traceback
 import urllib.error
 import urllib.request
 import webbrowser
@@ -159,9 +161,31 @@ def compose(*arguman: str, girdi: bytes | None = None, yakala: bool = False, ses
     ortam.setdefault("WATCH_POLLING", "true" if os.name == "nt" else "false")
     if yakala:  # çıktı veri olarak kullanılır: standart çıktı ve hata ayrı tutulur
         return subprocess.run(komut, env=ortam, input=girdi, capture_output=True)
-    # sessiz: çıktı yalnız adım kalırsa gösterilmek üzere tek akışta, sırası bozulmadan toplanır
-    cikis = subprocess.PIPE if sessiz else None
-    return subprocess.run(komut, env=ortam, input=girdi, stdout=cikis, stderr=subprocess.STDOUT if sessiz else None)
+    if sessiz:  # çıktı yalnız adım kalırsa gösterilmek üzere tek akışta, sırası bozulmadan toplanır
+        return _sessiz_calistir(komut, ortam, girdi)
+    return subprocess.run(komut, env=ortam, input=girdi)
+
+
+NABIZ_SANIYE = 30
+
+
+def _sessiz_calistir(komut: list[str], ortam: dict[str, str], girdi: bytes | None) -> subprocess.CompletedProcess[bytes]:
+    """Çıktıyı toplar. Adım uzun sürerse (ilk açılışta kalıp derlemesi dakikalar sürer) pencere donmuş görünmesin
+    diye arada bir kısa bir satır yazar; terminal bilmeyen kullanıcı aksi hâlde pencereyi kapatır."""
+    surec = subprocess.Popen(komut, env=ortam, stdin=subprocess.PIPE if girdi is not None else None,
+                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    toplanan: list[bytes] = []
+    okuyucu = threading.Thread(target=lambda: toplanan.append(surec.communicate(girdi)[0] or b""), daemon=True)
+    okuyucu.start()
+    baslangic = time.monotonic()
+    try:
+        while okuyucu.join(NABIZ_SANIYE) or okuyucu.is_alive():
+            dakika = int((time.monotonic() - baslangic) // 60) + 1
+            yaz(f"  Sürüyor ({dakika}. dakika); bilgisayar çalışıyor, pencereyi kapatmayın...")
+    except KeyboardInterrupt:
+        surec.terminate()
+        raise
+    return subprocess.CompletedProcess(komut, surec.returncode, b"".join(toplanan))
 
 
 def calistir(*arguman: str, **secenek) -> None:
@@ -518,7 +542,7 @@ def _baslatici_metni(hedef_sistem: str, aciklama: str, komutlar: list[list[str]]
         satirlar = ["@echo off", "chcp 65001 >nul", 'cd /d "%~dp0"', 'set "PY="',
                     f'py -3 -c "{SURUM_DENETIMI}" >nul 2>&1 && set "PY=py -3"',
                     f'if not defined PY python -c "{SURUM_DENETIMI}" >nul 2>&1 && set "PY=python"',
-                    "if not defined PY goto :python_yok", f"rem {aciklama}",
+                    "if not defined PY goto :python_yok", f"rem {aciklama}", 'set "VC_PENCERE=1"',
                     *[f"%PY% vc.py {' '.join(k)} || goto :bitir" for k in komutlar], "goto :bitir", ":python_yok",
                     "echo Python 3.10 ya da üstü bulunamadı.", *[f"echo {s}" for s in PYTHON_YOK["windows"]],
                     ":bitir", "echo.", "pause"]
@@ -529,7 +553,8 @@ def _baslatici_metni(hedef_sistem: str, aciklama: str, komutlar: list[list[str]]
                 '    PY="$aday"; break', "  fi", "done", 'if [ -z "$PY" ]; then',
                 '  echo "Python 3.10 ya da üstü bulunamadı."',
                 *[f"  echo {_kabuk_tirnak(s)}" for s in PYTHON_YOK[hedef_sistem]], f"  {bekle_}", "  exit 1", "fi",
-                f"# {aciklama}", " && ".join(f'"$PY" vc.py {" ".join(k)}' for k in komutlar), "echo", bekle_]
+                f"# {aciklama}", "export VC_PENCERE=1",
+                " && ".join(f'"$PY" vc.py {" ".join(k)}' for k in komutlar), "echo", bekle_]
     return "\n".join(satirlar) + "\n"
 
 
@@ -556,6 +581,23 @@ def baslaticilar() -> None:
     yaz(f"✓ Çift tıklanan dosyalar {durum} ({', '.join(BASLATICILAR)}; {UZANTI[sistem()]})")
 
 
+BENI_OKU = "ONCE-BENI-OKU.txt"
+SON_PAKET = GIZLI / "son-paket"  # son paketin zamanı; oturum notu yedek eskiyince hatırlatır
+PAKET_ACIKLAMASI = """Bu zip bir projedir. Açmak için:
+
+1. Zip'i ayıklayın. Zip'in içinden dosya çalıştırmayın.
+   Windows: zip dosyasına sağ tıklayın, "Tümünü ayıkla" deyin.
+   macOS: zip dosyasına çift tıklayın; yanında bir klasör oluşur.
+2. Claude masaüstü uygulamasını açın. Code sekmesinde yeni bir oturum açın ve klasör olarak ayıkladığınız
+   klasörü seçin.
+3. Claude'a "Projeyi aç" yazın. Eksik program varsa Claude söyler ve sizin onayınızla kurar.
+
+Claude kullanmıyorsanız klasördeki Projeyi-Ac dosyasına çift tıklayın (Windows'ta .bat, macOS'ta .command,
+Linux'ta .sh). macOS dosyanın açılamayacağını söylerse Sistem Ayarları > Gizlilik ve Güvenlik bölümünün altındaki
+"Yine de Aç" düğmesine basın ve dosyaya yeniden çift tıklayın.
+""".replace("\n", "\r\n")  # Windows'un Not Defteri de satırları doğru gösterir
+
+
 PAKET_DISI = {"node_modules", "dist", ".data", "__pycache__", ".venv", ".pytest_cache", ".mypy_cache", ".ruff_cache",
               "test-results", "playwright-report", "coverage", ".vc-taslak"}
 
@@ -566,6 +608,7 @@ def paketle() -> None:
     sayi = 0
     # Alan kişinin sistemi bilinmez: çift tıklanan dosyaların üç sistem için olanı da pakete yazılır
     hepsi = {ad: deger for s in UZANTI for ad, deger in baslatici_dosyalari(s).items()}
+    hepsi[BENI_OKU] = (PAKET_ACIKLAMASI, False)  # zip'i alan kişinin ilk açacağı dosya
     atla = {".env", "settings.local.json", ".vc-kurulum.md", *hepsi}
     with zipfile.ZipFile(hedef, "w", zipfile.ZIP_DEFLATED) as paket:
         for klasor, alt_klasorler, dosyalar in os.walk(KOK):
@@ -582,6 +625,8 @@ def paketle() -> None:
             bilgi.external_attr = (0o100755 if calisir else 0o100644) << 16  # macOS ve Linux'ta çift tıklanabilir
             paket.writestr(bilgi, icerik.encode("utf-8"), zipfile.ZIP_DEFLATED)
             sayi += 1
+    GIZLI.mkdir(parents=True, exist_ok=True)
+    SON_PAKET.write_text(time.strftime("%Y-%m-%d %H:%M") + "\n", encoding="utf-8")  # oturum notu yedeği hatırlatır
     yaz(f"✓ {sayi} dosya paketlendi: {hedef} ({hedef.stat().st_size / 1e6:.1f} MB)")
     yaz("Pakette gizli değerler (app/infra/.data, .env) ve yerel veritabanı yok. Alan kişi zip'i açıp kendi sistemine "
         "ait Projeyi-Ac dosyasına çift tıklar; yönetici hesabını yeniden oluşturur. Proje geçmişi (.git) pakettedir.")
@@ -645,13 +690,28 @@ def main() -> int:
         KOMUTLAR[sys.argv[1]](*sys.argv[2:])
     except Hata as hata:
         yaz(f"\n{hata}")
+        _pencere_yardimi()
         return 1
     except TypeError:
         yaz(__doc__ or "")
         return 2
     except KeyboardInterrupt:
         return 130
+    except Exception:  # noqa: BLE001  (çift tıklanan pencerede beklenmeyen hata da yönlendirmesiz kalmasın)
+        if not os.environ.get("VC_PENCERE"):
+            raise
+        traceback.print_exc()
+        _pencere_yardimi()
+        return 1
     return 0
+
+
+def _pencere_yardimi() -> None:
+    """Komut çift tıklanan dosyadan çalıştıysa kullanıcı pencerede yalnızdır; yukarıdaki teknik ileti onun için
+    değildir. Ne yapacağını sade dille söyler; ayrıntı Claude okusun diye yukarıda kalır."""
+    if os.environ.get("VC_PENCERE"):
+        yaz("\nNe yapacağınızı bilmiyorsanız sorun değil: Claude masaüstü uygulamasında bu proje klasörünü açın ve "
+            "\"Projeyi açamıyorum, pencerede hata var\" yazın. Claude nedenini bulur ve düzeltir.")
 
 
 if __name__ == "__main__":
