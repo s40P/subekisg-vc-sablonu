@@ -4,6 +4,9 @@ Bu dosyayı asistan okur ve uygular. Kullanıcı taslaktan yeni bir proje kurmak
 olsun bu adımlarla ilerle. Mesajında projeyi anlattıysa o anlatımı malzeme olarak kullan, cevabını verdiği
 şeyi yeniden sorma.
 
+Kullanıcıdan anlatımını kısa tutmasını isteme; projesini istediği kadar uzun ve ayrıntılı anlatabilir. Uzun
+anlatımın hiçbir ayrıntısını atlama; özet ya da kısa alan gerekiyorsa onu sen çıkarırsın.
+
 Bu dosyada **taslak**, bu dosyanın bulunduğu klasördür; **proje klasörü**, projenin kurulacağı klasördür.
 
 ## Her adımda geçerli
@@ -16,7 +19,7 @@ Bu dosyada **taslak**, bu dosyanın bulunduğu klasördür; **proje klasörü**,
   ekranını kullanıcı kendisi onaylar.
 - Kayıt (`commit`) yalnız 9. adımdaki onayla alınır. GitHub'a gönderme (`push`) kurulumun parçası değildir.
 - **Kesintiye hazır ol.** Proje kurulana kadar (5. adım) öğrendiklerini proje klasöründeki `.vc-kurulum.md`
-  dosyasına yaz. Her adımın sonunda dosyadaki "Son tamamlanan adım" satırını güncelle. Bilgisayar yeniden
+  dosyasına yaz; kullanıcının anlatımını kısaltmadan koy. Her adımın sonunda dosyadaki "Son tamamlanan adım" satırını güncelle. Bilgisayar yeniden
   başlarsa ya da oturum kapanırsa sonraki oturum bu dosyadan devam eder.
 
 ```markdown
@@ -63,13 +66,14 @@ Kullanıcıya üç dört cümleyle ne olacağını söyle:
 
 ## 3. Sicil
 
-Sicil projenin kimliğidir. Şu alanları kullanıcının anlatımından doldur, yalnız eksik olanları tek mesajda sor:
+Sicil projenin kimliğidir. Şu alanları kullanıcının anlatımından doldur, yalnız eksik olanları sor. Kullanıcı
+cevabını istediği uzunlukta verir:
 
 | Alan | Ne yazılır |
 |---|---|
 | Ürün adı | Ekranda görünen ad. Kullanıcının bir adı yoksa 5. adımda önerirsin. |
-| Kısa açıklama | Tek cümle. |
-| Ne yapacak | Birkaç cümle: kim kullanacak, ne işe yarayacak. |
+| Kısa açıklama | Tek cümlelik özet; anlatımdan sen çıkarırsın, kullanıcıya kısaltmasını söylemezsin. Uygulamada amaç satırı olarak görünür. |
+| Ne yapacak | Kim kullanacak, ne işe yarayacak; kullanıcının anlattığı kadar ayrıntılı. |
 | Ürün sahibi | Projenin kararlarını veren ve gereksinim belgelerini onaylayan kişi. |
 | Geliştiren | Projeyi geliştiren kişi; çoğunlukla kullanıcının kendisi. |
 
@@ -78,7 +82,7 @@ Sicil projenin kimliğidir. Şu alanları kullanıcının anlatımından doldur,
 ## 4. Görüşme
 
 Görüşmeyi `<taslak>/.claude/skills/vc-yeni-proje/gorusme.md` dosyasındaki yönteme göre yürüt. Her turun
-kararlarını kısa satırlarla `.vc-kurulum.md` dosyasına ekle. Sonda yazdığın özete sicili de ekle ve kullanıcıya
+kararlarını `.vc-kurulum.md` dosyasına ekle. Sonda yazdığın özete sicili de ekle ve kullanıcıya
 onaylat. Onay gelmeden 5. adıma geçme.
 
 ## 5. Adları onaylat ve kur

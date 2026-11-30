@@ -25,7 +25,8 @@ Terminal ya da GitHub bilmeniz gerekmez.
    1. **Code** sekmesine geçin.
    2. Modelinizi seçin.
    3. Yeni oturum açın ve klasör olarak bu klasörü seçin.
-4. Claude'a şunu yazın: **Dosyaları incele ve kurulumu başlat**
+4. Claude'a şunu yazın: **Dosyaları incele ve kurulumu başlat**. İsterseniz aynı mesajda projenizi de
+   anlatın; uzunluk sınırı yok, ne kadar ayrıntı verirseniz o kadar az soru gelir.
 
 Gerisini Claude yürütür:
 - **Bilgisayarı hazırlar.** Eksik program varsa söyler ve sizin onayınızla kurar.
