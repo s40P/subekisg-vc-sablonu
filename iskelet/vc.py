@@ -135,7 +135,7 @@ def gizli_degerler() -> dict[str, str]:
         if yerel_ayar(ad):  # kullanıcı kendi değerini verdiyse ona dokunulmaz
             continue
         if not dosya.exists() or dosya.stat().st_size == 0:
-            dosya.write_text(uret(), encoding="ascii", newline="\n")
+            dosya.write_bytes(uret().encode("ascii"))  # her sistemde LF
             os.chmod(dosya, 0o600)
         degerler[ad] = dosya.read_text(encoding="ascii").strip("\n") if ad != "JWT_PRIVATE_KEY" else dosya.read_text(encoding="ascii")
     return degerler
@@ -268,6 +268,15 @@ def _docker_kapali_nedeni() -> str:
             "sudo systemctl enable --now docker")
 
 
+def _eklenti_eksik(eklentiler: list[str]) -> str:
+    """Kalıplar Docker Compose ve Buildx eklentisiyle derlenir; Linux'un kendi Docker paketi ikisini de getirmeyebilir."""
+    adlar = " ve ".join(e.capitalize() for e in eklentiler)
+    if sistem() != "linux" or WSL_ICINDE:
+        return f"Docker'ın {adlar} eklentisi yok; Docker Desktop'ı güncelleyin."
+    return (f"Docker'ın {adlar} eklentisi yok. Kurmak için: sudo apt install docker-compose-v2 docker-buildx "
+            "(Docker'ın kendi deposundan kurulduysa: docker-compose-plugin docker-buildx-plugin)")
+
+
 def _docker_baslat() -> bool:
     """Docker Desktop kurulu ama kapalıysa açar; hazır olmasını en çok iki dakika bekler."""
     if os.name == "nt":
@@ -336,8 +345,10 @@ def hazirlik() -> None:
         eksik.append(f"Projeyi çalıştıran yardımcı program (Docker) kurulu değil. Kurmak için: {_kurulum('docker')}")
     elif _docker_acik() or _docker_baslat():
         yaz("✓ Projeyi çalıştıran yardımcı program (Docker) açık")
-        if subprocess.run(["docker", "compose", "version"], capture_output=True).returncode != 0:
-            eksik.append("Docker çok eski (Docker Compose yok); güncelleyin.")
+        eklenti_yok = [ad for ad in ("compose", "buildx")
+                       if subprocess.run(["docker", ad, "version"], capture_output=True).returncode != 0]
+        if eklenti_yok:
+            eksik.append(_eklenti_eksik(eklenti_yok))
         elif not TASLAKTA:
             _port_hazirla()
     else:
@@ -661,6 +672,9 @@ def _yeni(arguman: list[str]) -> None:
 def main() -> int:
     for akis in (sys.stdout, sys.stderr):
         akis.reconfigure(encoding="utf-8")  # type: ignore[union-attr]
+    if sys.version_info < (3, 10):  # macOS'un hazır gelen python3'ü 3.9'dur; komutlar onunla yarıda kalır
+        yaz(f"Python {platform.python_version()} eski; 3.10 ya da üstü gerekir.\n" + "\n".join(PYTHON_YOK[sistem()]))
+        return 1
     if len(sys.argv) < 2 or sys.argv[1] not in KOMUTLAR:
         yaz(__doc__ or "")
         return 0 if len(sys.argv) < 2 else 2

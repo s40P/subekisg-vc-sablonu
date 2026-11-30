@@ -171,8 +171,7 @@ def kilavuzlari_koy(hedef: Path, secim: str) -> None:
         ust = f"Yararlanılan kılavuzlar: {kategori_adi(secim)}."
     else:
         ust = "Bu proje kategorilere bağlı değil; ekranlar ortak standartla ve görüşmenin kararlarıyla kurulur."
-    (kilavuz / "kategori.md").write_text(KILAVUZ_DIZINI.format(secim=ust, liste="\n".join(satirlar)),
-                                         encoding="utf-8", newline="\n")
+    (kilavuz / "kategori.md").write_bytes(KILAVUZ_DIZINI.format(secim=ust, liste="\n".join(satirlar)).encode("utf-8"))
 
 
 def belgeleri_koy(hedef: Path, d: dict[str, str]) -> None:
@@ -194,6 +193,8 @@ def belgeleri_koy(hedef: Path, d: dict[str, str]) -> None:
 def main() -> None:
     for akis in (sys.stdout, sys.stderr):
         akis.reconfigure(encoding="utf-8")  # type: ignore[union-attr]
+    if sys.version_info < (3, 10):  # macOS'un hazır gelen python3'ü 3.9'dur
+        sys.exit(f"Python {platform.python_version()} eski; 3.10 ya da üstü gerekir (KURULUM.md, 2. adım).")
     p = argparse.ArgumentParser(description="Taslaktan yeni proje kurar.")
     p.add_argument("--hedef", required=True, help="Yeni proje klasörü (boş olmalı)")
     for anahtar in SORULAR:

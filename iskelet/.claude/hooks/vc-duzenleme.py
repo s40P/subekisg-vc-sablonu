@@ -80,6 +80,11 @@ def satir_bulgulari(metin: str, kurallar: list[Kural], python: bool) -> list[tup
     return bulgular
 
 
+# match_case Python 3.10'da geldi; daha eski Python'da kanca çökmeden çalışır
+DALLANMA = (ast.If, ast.For, ast.AsyncFor, ast.While, ast.ExceptHandler, ast.IfExp,
+            *([ast.match_case] if hasattr(ast, "match_case") else []))
+
+
 def _karmasiklik(fonksiyon: ast.AST) -> int:
     """Dallanma sayısı + 1 (ruff C901'e yakın). İç içe tanımlanan fonksiyonlar ayrıca ölçülür."""
     toplam, bekleyen = 1, list(ast.iter_child_nodes(fonksiyon))
@@ -87,7 +92,7 @@ def _karmasiklik(fonksiyon: ast.AST) -> int:
         dugum = bekleyen.pop()
         if isinstance(dugum, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda, ast.ClassDef)):
             continue
-        if isinstance(dugum, (ast.If, ast.For, ast.AsyncFor, ast.While, ast.ExceptHandler, ast.IfExp, ast.match_case)):
+        if isinstance(dugum, DALLANMA):
             toplam += 1
         elif isinstance(dugum, ast.comprehension):
             toplam += 1 + len(dugum.ifs)
