@@ -55,7 +55,8 @@ bulguları ana oturum düzeltir. Sonuç ürün sahibine ekran görüntüsüyle v
 - Değişiklikleri `vc-inceleyici` ajanı yazandan bağımsız olarak, gereksinim belgesine ve bu standarda göre
   inceler. Önemli bulgu düzeltilmeden "hazır" denmez.
 - Ana akış gerçek tarayıcıda, gerçek girişle baştan sona denenir. Kalıcı senaryo `e2e/<alan>/` altına
-  yazılır; her sayfa için ayrı senaryo zorunlu değildir, ana akışlar yeterlidir.
+  yazılır (`/vc-akis-testi`); her sayfa için ayrı senaryo zorunlu değildir, ana akışlar yeterlidir. Kurum
+  şablonunun kalite kapısı her alanın senaryosunu arar; senaryosu olmayan alan geçişte eksik sayılır.
 - Kaldırılan bir öğe varsa bütün sayfalarda ve API yanıtlarında tarandığı doğrulanır.
 
 ## Sonucu bildirme

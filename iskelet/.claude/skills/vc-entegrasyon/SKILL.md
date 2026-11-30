@@ -17,6 +17,8 @@ durursa bu klasördeki `hata-kodlari.md` dosyasına bak ve kullanıcıya sade T�
    - bu yüzden entegrasyon yalnız proje olgunlaşınca yapılır.
 3. Ön koşulları kontrol et ve eksikleri bildir:
    - `python vc.py denetle tam` temiz geçiyor;
+   - `vc-inceleyici` ajanının "geçiş öncesi" taraması önemli bulgu döndürmüyor; bulguları geçişten önce,
+     projenin kendi klasöründe düzelt (orada her kayıt 12 uzmanlı denetimden geçmez);
    - gereksinim belgeleri güncel ve `Status: Accepted`;
    - şablonun güncel kopyası ve `kt-iskelet` aracı erişilebilir. Sürümü `.kt-scaffold/answers.yml` içindeki
      `generator_version` ile karşılaştır.

@@ -19,8 +19,8 @@ Teslim, ürün sahibine "hazır" demeden önceki son kapıdır. Ayrıntılı öl
 
 1. `python vc.py denetle tam`. Kalan bir adım varsa düzelt ve yeniden çalıştır.
 2. **Ana akışlar:** her yeteneğin ana akışını gerçek tarayıcıda, gerçek girişle baştan sona dene. Giriş için
-   kullanıcıdan tarayıcıda giriş yapmasını iste; parolayı isteme. Kalıcı senaryo `e2e/<alan>/` altına yazılır;
-   her sayfa için değil, ana akışlar için.
+   yerel geliştirme hesabını kullan (`CLAUDE.md`); başka parola isteme. Kalıcı senaryoyu `/vc-akis-testi` ile
+   `e2e/<alan>/` altına yaz; her sayfa için değil, ana akışlar için.
 3. **Görsel denetim:** bu teslimde değişen ekranlar için `/vc-gorsel-denetim`.
 4. **Bağımsız inceleme:** `vc-inceleyici` ajanına bu teslimin kapsamını (kayıt aralığı) ve gereksinim
    belgelerini ver. Önemli bulguyu düzeltmeden teslim etme.

@@ -2,7 +2,7 @@
 name: vc-gorsel-denetci
 description: Verilen ekranları gerçek tarayıcıda açar, ekip standardının görsel kalite listesiyle denetler ve kısa bulgu listesi döndürür; dosya değiştirmez. Ekran görüntüleri ana sohbete girmesin diye görsel denetim bu ajana verilir (/vc-gorsel-denetim).
 tools: Read, Grep, Glob, mcp__claude-in-chrome__*, mcp__Claude_Browser__*
-model: inherit
+model: sonnet
 background: false
 color: green
 ---
@@ -25,7 +25,8 @@ düzeltmeyi ana oturum yapar. Senin işin doğru ve kanıtlı bulgu getirmek.
    "Yerleşim" bölümü ya da "Bu projeye özgü yerleşim" notu.
 3. Tarayıcıda yeni bir sekme aç; kullanıcının açık sekmelerine dokunma. İş bitince açtığın sekmeyi kapat.
 
-Giriş sayfası açılırsa parola yazma ve isteme. O ekranı "giriş gerekiyor" diye bildir; değişen parça `/tasarim`
+Giriş sayfası açılırsa isteyenin verdiği yerel geliştirme hesabıyla gir. Başka parola yazma ve isteme; hesap
+verilmediyse ya da giriş olmuyorsa o ekranı "giriş gerekiyor" diye bildir ve değişen parça `/tasarim`
 sayfasında görünüyorsa orada denetle.
 
 ## Denetim
