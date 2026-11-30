@@ -1,0 +1,181 @@
+# Taslağın otomatik denetimi. Her gönderimde ve değişiklik önerisinde (PR) çalışır; sonucu GitHub'da
+# "Actions" sekmesinde ve PR sayfasında görünür. Elle başlatmak için Actions > Taslak denetimi > Run workflow.
+name: Taslak denetimi
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: denetim-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHONUTF8: "1"
+
+jobs:
+  taslak:
+    name: Yayın denetimi
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      # Sürüm karşılaştırması origin/main ile yapılır
+      - run: git fetch --no-tags origin main:refs/remotes/origin/main
+      - run: python araclar/yayin.py denetle
+
+  on-yuz:
+    name: Ön yüz (kod kuralları, tipler, testler, derleme)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: iskelet/app/frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: iskelet/app/frontend/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  kurulum:
+    name: Kurulum (${{ matrix.os }})
+    # Docker'sız hızlı deneme: proje kurulur, çift tıklanan dosyalar yazılır, hazırlık ve ekip kuralları
+    # çökmeden çalışır. macOS ve Windows'ta Docker yoktur; hazirlik eksik Docker'ı söyleyip durmalıdır.
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Deneme projesi kur
+        shell: bash
+        run: |
+          python araclar/yeni_proje.py --hedef "$RUNNER_TEMP/deneme" --ad "Deneme Ürün Çizelgesi" \
+            --kisa-ad deneme --alan deneme-alan --on-ek DENEME_ --kategori dashboard,surec \
+            --amac "Otomatik denemede kurulan proje"
+      - name: Yer tutucu kalmadı
+        shell: bash
+        working-directory: ${{ runner.temp }}/deneme
+        run: |
+          if grep -rIl --exclude-dir=node_modules -e 'VC Ornek Proje' -e 'vc-ornek' -e 'VCORNEK_' -e '{{KATEGORI}}' -e '{{TASLAK_SURUMU}}' .; then
+            echo "Değiştirilmemiş yer tutucu var"; exit 1
+          fi
+      - name: Çift tıklanan dosyalar bu sisteme göre yazıldı
+        shell: bash
+        working-directory: ${{ runner.temp }}/deneme
+        run: |
+          case "$RUNNER_OS" in Windows) uz=bat;; macOS) uz=command;; *) uz=sh;; esac
+          adlar="$(python -B -c 'import vc; print(" ".join(vc.BASLATICILAR))')"
+          for ad in $adlar; do test -f "$ad.$uz" || { echo "$ad.$uz yok"; exit 1; }; echo "✓ $ad.$uz"; done
+      - name: Hazırlık çökmeden çalışır
+        shell: bash
+        working-directory: ${{ runner.temp }}/deneme
+        run: |
+          python vc.py hazirlik > hazirlik.log 2>&1 || true
+          cat hazirlik.log
+          if grep -q Traceback hazirlik.log; then echo "hazirlik çöktü"; exit 1; fi
+      - name: Ekip kuralları taraması
+        shell: bash
+        working-directory: ${{ runner.temp }}/deneme
+        run: python .claude/hooks/vc-duzenleme.py --tum
+      - name: Paketleme
+        shell: bash
+        working-directory: ${{ runner.temp }}/deneme
+        run: python vc.py paketle && ls -la ../*.zip
+
+  tam:
+    name: Tam deneme (Docker, Linux)
+    # Kullanıcının bilgisayarındaki yolun aynısı: proje kurulur, Docker'da açılır, teslim öncesi tam denetim
+    # ve tarayıcı senaryoları çalışır.
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      DENEME: ${{ github.workspace }}/../deneme
+      DENEME_SUPER_ADMIN_USER: denetim-yonetici
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Deneme projesi kur
+        run: |
+          python araclar/yeni_proje.py --hedef "$DENEME" --ad "Deneme Ürün" --kisa-ad deneme \
+            --alan deneme-alan --on-ek DENEME_ --kategori operasyon --amac "Otomatik denemede kurulan proje"
+      - name: Hazırlık
+        working-directory: ${{ env.DENEME }}
+        run: python vc.py hazirlik
+      - name: Projeyi aç
+        working-directory: ${{ env.DENEME }}
+        run: python vc.py ac
+      - name: Hızlı denetim
+        working-directory: ${{ env.DENEME }}
+        run: python vc.py denetle
+      - name: Tam denetim (boş proje)
+        working-directory: ${{ env.DENEME }}
+        run: python vc.py denetle tam
+      - name: Kod üreticileri (yeni alan, şema, sözleşme, yeni sayfa)
+        working-directory: ${{ env.DENEME }}
+        run: |
+          belge=specs/deneme-alan/PRDs/001-gorevler/PRD.md
+          mkdir -p "$(dirname "$belge")"
+          sed -e 's/^Status: Draft/Status: Accepted/' -e 's/<capability>/Görevler/' specs/TEMPLATE-PRD.md > "$belge"
+          python vc.py yeni alan "$belge"
+          python vc.py sema uret gorevler
+          python vc.py sema uygula
+          python vc.py sozlesme
+          python vc.py yeni sayfa "$belge" gorevler gorevler
+          python vc.py sema dogrula
+      - name: Tam denetim (üretilen kodla)
+        working-directory: ${{ env.DENEME }}
+        run: python vc.py denetle tam
+      - name: Yönetici hesabı
+        working-directory: ${{ env.DENEME }}
+        run: |
+          DENEME_SUPER_ADMIN_PASS="$(python -c 'import secrets; print("Dn-" + secrets.token_urlsafe(18) + "9a!")')"
+          echo "::add-mask::$DENEME_SUPER_ADMIN_PASS"
+          echo "DENEME_SUPER_ADMIN_PASS=$DENEME_SUPER_ADMIN_PASS" >> "$GITHUB_ENV"
+          DENEME_SUPER_ADMIN_PASS="$DENEME_SUPER_ADMIN_PASS" python vc.py yonetici
+      - name: Tarayıcı senaryoları
+        working-directory: ${{ env.DENEME }}/e2e
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          APP_E2E_BASE="$(cd .. && python -B -c 'import vc; print(vc.adres())' 2>/dev/null || echo http://localhost:8080)" \
+          APP_E2E_SUPER_ADMIN_USER="$DENEME_SUPER_ADMIN_USER" APP_E2E_SUPER_ADMIN_PASS="$DENEME_SUPER_ADMIN_PASS" \
+            npm run auth
+      - name: Hata olursa çalışma kayıtları
+        if: failure()
+        working-directory: ${{ env.DENEME }}
+        run: python vc.py kayit --no-color 2>&1 | tail -200 || true
+      - name: Hata olursa ekran görüntüleri
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-hata-goruntuleri
+          path: ${{ env.DENEME }}/e2e/test-results/
+          if-no-files-found: ignore

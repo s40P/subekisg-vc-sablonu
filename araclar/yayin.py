@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 TASLAK = Path(__file__).resolve().parent.parent
-KOK_ICERIK = {".claude", ".git", ".gitattributes", ".gitignore", ".taslak-gelistirme", "_notlar", "ACIK-KARARLAR.md", "CLAUDE.md",
+KOK_ICERIK = {".claude", ".git", ".github", ".gitattributes", ".gitignore", ".taslak-gelistirme", "_notlar", "ACIK-KARARLAR.md", "CLAUDE.md",
               "KURULUM.md", "README.md", "SURUM", "araclar", "iskelet", "kategoriler", "paylasim", "standart"}
 ARTIK = {"node_modules", "dist", "__pycache__", ".venv", ".data", ".pytest_cache", ".mypy_cache", ".ruff_cache",
          "test-results", "playwright-report", "coverage"}
