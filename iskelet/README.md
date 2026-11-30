@@ -17,8 +17,9 @@ bilgisayarın sistemine göre yazar:
 İlk açılış birkaç dakika sürer; sonrakiler hızlıdır. Docker Desktop kapalıysa `Projeyi-Ac` onu açar. 8080 portu
 başka bir uygulamadaysa boş bir portu kendisi seçer ve adresi yazar.
 
-macOS'ta dosya ilk kez açılırken uyarı çıkarsa dosyaya sağ tıklayıp "Aç" deyin. Linux'ta dosyayı terminalde
-çalıştırın ya da dosya yöneticisinde "Program olarak çalıştır" deyin.
+macOS'ta dosya ilk kez açılırken uyarı çıkarsa dosyaya sağ tıklayıp "Aç" deyin. Linux'ta dosya yöneticisi çift
+tıklanan dosyayı çoğunlukla çalıştırmaz, metin olarak açar: dosyayı proje klasöründe açılan terminalde
+`./Projeyi-Ac.sh` biçiminde çalıştırın.
 
 ## Claude ile çalışmak
 
