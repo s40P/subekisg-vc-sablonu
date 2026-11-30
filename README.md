@@ -70,6 +70,7 @@ klasöre koymanız yeterli; Claude onu kullanır.
 | `kategoriler/` | Dört proje türünün yol gösterici kılavuzu ve onlardan nasıl yararlanılacağı |
 | `iskelet/` | Yeni projeye kopyalanan başlangıç: şablonun uygulama çekirdeği, tasarım seti, `vc.py`, asistan yönergeleri |
 | `araclar/` | `yeni_proje.py` iskeletten yeni proje kurar; `yayin.py` taslağı yayına hazırlar |
+| `.github/workflows/` | Her değişiklikte taslağı üç sistemde deneyen otomatik denetim |
 | `ACIK-KARARLAR.md` | Verilen ve henüz verilmemiş kararlar, tamamlanmamış işler |
 | `SURUM` | Taslağın sürümü; kurulan her projeye yazılır |
 

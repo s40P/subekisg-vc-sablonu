@@ -47,6 +47,8 @@ kurulumu boş bir klasöre koydukları `paylasim/CLAUDE.md` dosyasıyla başlat�
   `npm test`; ekran değiştiyse tarayıcıda `/tasarim`. `vc.py`, `vc_uret.py`, `vc_wsl.py` ya da `yeni_proje.py`
   değiştiyse taslağın dışındaki geçici bir klasöre deneme projesi kurup `python vc.py ac` ve
   `python vc.py denetle tam` çalıştır. Deneme klasörünü, `node_modules` ve `dist` klasörlerini taslakta bırakma.
+- **Otomatik denetim.** GitHub'a gönderilen her değişiklikte `.github/workflows/denetim.yml` bu denemelerin
+  aynısını üç sistemde çalıştırır. PR'ı birleştirmeden önce sonucunun yeşil olduğuna bak; elle deneme yine yapılır.
 - **Sürüm.** Projeleri etkileyen değişiklikte `SURUM` dosyasındaki numarayı artır.
 - **Dağıtım.** Taslak herkese açık bir GitHub deposunda durur (https://github.com/s40P/subekisg-vc-sablonu); Drive'daki zip yedektir. GitHub'a göndermeden
   önce `python araclar/yayin.py denetle` çalıştır; Drive zip'ini `python araclar/yayin.py zip` yapar. Çift

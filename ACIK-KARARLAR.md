@@ -54,8 +54,6 @@ kapandığında buradan silinir ve sonucu ilgili belgeye işlenir.
 
 - **Şablon ekibine not.** `_notlar/sablon-ekibine-windows-duzeltmesi.md` dosyası hazır; ekibe iletilmeli.
   Klasör Git'e girmez.
-- **Git deposu.** Taslak henüz bir Git deposu değil. İlk kayıttan önce `.taslak-gelistirme` ve `_notlar/`
-  klasörünün Git'in dışında kaldığı (`.gitignore`) görülmeli.
 
 ## Eksik parçalar
 
@@ -78,10 +76,8 @@ kapandığında buradan silinir ve sonucu ilgili belgeye işlenir.
 - **macOS.** Araçlar üç sistem için yazıldı; macOS'ta hiç çalıştırılmadı. Mac'te ilk kullanımda kurulum
   dosyasıyla baştan sona bir kurulum yapılmalı: taslağın indirilip açılması, `hazirlik`, üretilen
   `Projeyi-Ac.command`, `ac` ve `denetle tam`.
-- **Docker Engine'li gerçek Linux.** Linux kolu WSL'deki Ubuntu 24.04'te, Docker Desktop bağlantısıyla denendi:
-  kurulum, `.sh` başlatıcılar, `hazirlik` (dolu portu görüp 8081'i seçti), `ac`, `denetle tam` (79 ve 42 test),
-  `yeni alan`, `sema uret | uygula`, `sozlesme` ve `bicim` çalıştı; üretilen dosyalar kullanıcıya ait kaldı.
-  Docker Desktop'sız, Docker Engine kurulu bir Linux bilgisayarda ve masaüstünden çift tıklamayla denenmedi.
+- **Masaüstünden çift tıklama (Linux).** `.sh` başlatıcılar terminalden çalıştı; Linux masaüstünde çift
+  tıklamayla denenmedi.
 - **WSL'e taşıma.** `python vc.py wsl` (durum) gerçek Ubuntu'da çalıştı. `wsl tasi` komutunun iki koruması
   (açık uygulama, kayda alınmamış değişiklik) denendi. `wsl hazirla` ve gerçek taşıma, kullanıcının Ubuntu'sunu
   değiştirdiği için çalıştırılmadı. İlk entegrasyonda izlenmeli.
@@ -93,8 +89,6 @@ kapandığında buradan silinir ve sonucu ilgili belgeye işlenir.
   girişte denenmeli. `python vc.py yonetici` ile elle parola sorma yolu da denenmedi.
 - **Proje görüşmesi.** `/vc-yeni-proje` görüşmesi gerçek bir kullanıcıyla denenmedi; ilk projede soruların
   sayısı ve teknik olmayışı gözlenmeli.
-- **Tarayıcı senaryoları** (`e2e/`) çalıştırılmadı; şablonun çevrimdışı paketini bekleyen kurulumu taslağa
-  uyarlanmadı.
 - **Kancalar canlı oturumda.** `.claude/settings.json` içindeki iki kancanın komutu Windows'ta Git Bash
   üzerinden elle çalıştırıldı; gerçek bir Claude Code oturumunda, macOS'ta ve Git Bash'siz Windows'ta (kancalar
   o zaman PowerShell'de çalışır ve bu komut çalışmaz) denenmedi.
@@ -104,6 +98,21 @@ kapandığında buradan silinir ve sonucu ilgili belgeye işlenir.
   içi tarayıcıyla yapıldı). Gerçek bir özellikte harcanan token ilk projede ölçülmeli.
 - **Entegrasyon adımları.** `standart/08-sablona-entegrasyon.md` ilk projedeki deneyime dayanıyor; bu taslakla
   kurulmuş bir projede henüz uygulanmadı.
+
+## Otomatik denetim
+
+GitHub'a gönderilen her değişiklikte ve her PR'da `.github/workflows/denetim.yml` çalışır; sonucu PR sayfasında
+görünür:
+
+- yayın denetimi (`araclar/yayin.py denetle`, sürüm artışı dahil);
+- ön yüzün kod kuralları, tipleri, testleri ve derlemesi;
+- Windows, macOS ve Linux'ta Python 3.10 ile deneme projesi kurulumu, çift tıklanan dosyalar, `hazirlik`
+  (Docker'sız; çökmemeli), ekip kuralları taraması ve `paketle`;
+- Linux'ta Docker Engine ile tam deneme: `ac`, `denetle`, `denetle tam`, `yeni alan`, `sema uret | uygula |
+  dogrula`, `sozlesme`, `yeni sayfa`, üretilen kodla yeniden `denetle tam`, `yonetici` ve tarayıcı senaryoları
+  (`e2e/auth`).
+
+macOS ve Windows denemesi Docker'sızdır; Docker'lı açılış bu iki sistemde yine elle denenir.
 
 ## Denenen kısımlar (26.11.2026, Windows)
 
