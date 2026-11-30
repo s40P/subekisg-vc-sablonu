@@ -134,20 +134,24 @@ işi `/vc-teslim` yürütür; ölçütler [06-kalite.md](06-kalite.md) içindedi
 **Adımlar**
 
 1. **Tam denetim.** `python vc.py denetle tam`: testler, veritabanı uyumu, API sözleşmesi, yayın derlemesi.
-2. **Uçtan uca deneme.** Gerçek girişle, gerçek tarayıcıda ana akışlar baştan sona yürütülür. Her rol ayrı
-   denenir; en az yetkili rolün göremediği sayfaların arka uçta da kapalı olduğu doğrulanır.
-3. **Hata ve durum metinleri turu.** Bütün hata, boş durum ve uyarı iletileri tek seferde gözden geçirilir:
+2. **Uçtan uca deneme.** Ana akışlar gerçek tarayıcıda, yerel geliştirme hesabıyla baştan sona yürütülür.
+   Kalıcı senaryoları `/vc-akis-testi` yazar ve çalıştırır; şablonun kalite kapısı her alanın senaryosunu arar.
+   Her rol ayrı denenir; en az yetkili rolün göremediği sayfaların arka uçta da kapalı olduğu doğrulanır.
+3. **Bağımsız inceleme.** `vc-inceleyici` ajanı bu teslimin değişikliklerini gereksinim belgelerine ve
+   standarda göre inceler; önemli bulgu düzeltilmeden "hazır" denmez.
+4. **Hata ve durum metinleri turu.** Bütün hata, boş durum ve uyarı iletileri tek seferde gözden geçirilir:
    ne olduğunu ve kullanıcının ne yapabileceğini söylüyor mu, teknik ayrıntı sızdırıyor mu.
-4. **Güvenlik gözden geçirmesi.** Dosya yükleme sınırları, parametreli sorgular, kullanıcının girdiği her
+5. **Güvenlik gözden geçirmesi.** Dosya yükleme sınırları, parametreli sorgular, kullanıcının girdiği her
    alanın denetimi, kayıtlarda (log) hassas veri olmaması ([07-veri-ve-guvenlik.md](07-veri-ve-guvenlik.md)).
-5. **Belgeleri güncelle.** Her gereksinim belgesi bugünkü davranışı anlatıyor ve onaylı. Kod ile belge
+6. **Belgeleri güncelle.** Her gereksinim belgesi bugünkü davranışı anlatıyor ve onaylı. Kod ile belge
    uyuşmuyorsa hangisinin doğru olduğuna ürün sahibi karar verir.
-6. **Kurulum ve kullanım belgesi.** Projeyi ilk kez gören biri yalnız belgeye bakarak açabilmelidir.
-7. **Temiz kurulum provası.** Proje boş bir klasöre ve boş bir veritabanına baştan kurulur. Daha önce çalışan
+7. **Kurulum ve kullanım belgesi.** Projeyi ilk kez gören biri yalnız belgeye bakarak açabilmelidir.
+8. **Temiz kurulum provası.** Proje boş bir klasöre ve boş bir veritabanına baştan kurulur. Daha önce çalışan
    bir kurulum varsa yükseltme de prova edilir: yedek, yükseltme, verinin korunduğunun kontrolü.
-8. **Ürün sahibi kabulü.** Ürün sahibi projeyi kendi hesabıyla gezer ve "kuruma gönderilebilir" der.
+9. **Ürün sahibi kabulü.** Ürün sahibi projeyi kendi hesabıyla gezer ve "kuruma gönderilebilir" der.
 
-**Biter:** tam denetim temiz, prova başarılı, belgeler onaylı, ürün sahibi kabul etmiş.
+**Biter:** tam denetim temiz, ana akış senaryoları geçiyor, prova başarılı, belgeler onaylı, ürün sahibi kabul
+etmiş.
 
 **İlk projeden dersler**
 
@@ -175,6 +179,9 @@ işi `/vc-teslim` yürütür; ölçütler [06-kalite.md](06-kalite.md) içindedi
   kotasını tüketen bir adımdır. İlk projede tek günde kota sınırı aşıldı.
 - Bu yüzden entegrasyon, geliştirme bittikten sonra yapılır ve sonrasında işler az sayıda, dolu kayıtla
   ilerletilir.
+- **Geçiş öncesi tarama.** Başlamadan önce `vc-inceleyici` ajanı bütün projeyi "geçiş öncesi" kipinde tarar.
+  Bulgular projenin kendi klasöründe, yönetilen inceleme olmadan ucuza düzeltilir; önemli bulgu kalmadan
+  entegrasyona başlanmaz.
 - Windows'ta şablonun yönetilen incelemesi çalışmaz; proje bir kez WSL'e (Windows'un içinde çalışan Linux
   ortamı) taşınır ve orada sürer.
 
