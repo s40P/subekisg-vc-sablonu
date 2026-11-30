@@ -28,6 +28,10 @@ Terminal ya da GitHub bilmeniz gerekmez.
 4. Claude'a şunu yazın: **Dosyaları incele ve kurulumu başlat**. İsterseniz aynı mesajda projenizi de
    anlatın; uzunluk sınırı yok, ne kadar ayrıntı verirseniz o kadar az soru gelir.
 
+> **İzin pencereleri.** Claude bilgisayarınızda bir komut çalıştırmadan önce izin ister; pencere İngilizce
+> olabilir. Claude her seferinde ne yaptığını Türkçe söyler. Söylediği iş sizin istediğinizse **Allow** (izin
+> ver) deyin. Emin olmadığınızda Claude'a "bu ne işe yarıyor?" diye sorabilirsiniz.
+
 Gerisini Claude yürütür:
 - **Bilgisayarı hazırlar.** Eksik program varsa söyler ve sizin onayınızla kurar.
 - **Projeyi tanımak için sorular sorar.** Sorular teknik değildir. Bilmediğiniz ya da önemsemediğiniz soruyu
