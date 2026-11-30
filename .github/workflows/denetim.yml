@@ -87,8 +87,8 @@ jobs:
         working-directory: ${{ runner.temp }}/deneme
         run: |
           case "$RUNNER_OS" in Windows) uz=bat;; macOS) uz=command;; *) uz=sh;; esac
-          for ad in Projeyi-Ac Projeyi-Kapat Yonetici-Olustur; do test -f "$ad.$uz" || { echo "$ad.$uz yok"; exit 1; }; done
-          ls Projeyi-Ac.* Projeyi-Kapat.* Yonetici-Olustur.*
+          adlar="$(python -B -c 'import vc; print(" ".join(vc.BASLATICILAR))')"
+          for ad in $adlar; do test -f "$ad.$uz" || { echo "$ad.$uz yok"; exit 1; }; echo "✓ $ad.$uz"; done
       - name: Hazırlık çökmeden çalışır
         shell: bash
         working-directory: ${{ runner.temp }}/deneme
@@ -165,7 +165,7 @@ jobs:
         run: |
           npm ci --no-audit --no-fund
           npx playwright install --with-deps chromium
-          APP_E2E_BASE="$(cd .. && python -c 'import vc; print(vc.adres())' 2>/dev/null || echo http://localhost:8080)" \
+          APP_E2E_BASE="$(cd .. && python -B -c 'import vc; print(vc.adres())' 2>/dev/null || echo http://localhost:8080)" \
           APP_E2E_SUPER_ADMIN_USER="$DENEME_SUPER_ADMIN_USER" APP_E2E_SUPER_ADMIN_PASS="$DENEME_SUPER_ADMIN_PASS" \
             npm run auth
       - name: Hata olursa çalışma kayıtları
