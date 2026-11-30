@@ -24,9 +24,12 @@ Karar ne olursa olsun:
   Asistanın bu klasörü ve `app/infra/.env` dosyasını okuması `.claude/settings.json` ile engellidir.
 - `git add -A` ve `git clean` dikkatle kullanılır: ilki izlenmeyen gizli dosyayı depoya ekleyebilir, ikincisi
   silebilir.
-- Asistan parolayı sohbette yinelemez ve bir forma kendisi yazmaz; yönetici hesabını kullanıcı
-  `Yonetici-Olustur` dosyasına çift tıklayarak (ya da `python vc.py yonetici` ile) kendisi oluşturur. Kurulum
-  sırasında asistan bu dosyanın penceresini kullanıcı için açabilir; parolayı kullanıcı o pencerede yazar.
+- Yerel geliştirme hesabı (`yonetici` / `yerel-gelistirme-parolasi`) bu kuralın tek istisnasıdır: gizli
+  değildir, `python vc.py ac` her açılışta kurar, giriş ekranı yalnız geliştirme sunucusunda gösterir. Yalnız
+  geliştirme bilgisayarındaki veritabanında bulunur; canlı ortamda gerçek hesaplar kurum şablonuyla kurulur ve bu
+  hesap oraya taşınmaz. Asistan bu hesapla giriş yapabilir.
+- Başka parolayı asistan sohbette yinelemez ve forma yazmaz. Ayrı bir yönetici hesabını kullanıcı
+  `python vc.py yonetici` ile kendisi oluşturur; parola en az 15 karakterdir ve kullanıcı adını içermez.
 - Projeyi paylaşmak için `python vc.py paketle` kullanılır; paket gizli değerleri ve yerel veritabanını içermez.
 
 ## Kod

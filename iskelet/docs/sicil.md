@@ -35,4 +35,4 @@ Kullanıcı onaylarsa Kurulum satırına bitiş tarihi, Geliştirme satırına b
 - [ ] Sicil ve görüşme özeti kullanıcıya onaylatıldı
 - [ ] Görüşme proje belgelerine yazıldı (kılavuz, kararlar, alan tanımı, yol haritası)
 - [ ] Proje açıldı ve ekran tarayıcıda görüldü
-- [ ] Yönetici hesabı oluşturuldu
+- [ ] Yerel geliştirme hesabıyla giriş yapıldı
