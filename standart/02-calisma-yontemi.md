@@ -48,7 +48,8 @@ Davranış değişiyorsa mevcut belge güncellenir ve yeniden onaylanır; yeni b
   kullanıcının açık onayıyla başlatır (Windows'ta `winget`); bilgisayarın izin penceresini kullanıcı onaylar.
   Linux'ta yönetici parolası isteyen komutu kullanıcı kendi terminalinde çalıştırır.
 - **Sicil ve aşama.** Projenin kimliği ve aşaması `docs/sicil.md` dosyasındadır: kurulum, geliştirme, teslim,
-  entegrasyon, kurumda. Aşama değişince asistan satırı tarihiyle günceller. Kurulum bitmeden açılan oturumda
+  entegrasyon, kurumda. Aşamaların sırası ve bitiş koşulları [09-proje-akisi.md](09-proje-akisi.md) içindedir.
+  Aşama değişince asistan satırı tarihiyle günceller. Kurulum bitmeden açılan oturumda
   oturum notu eksikleri söyler ve asistan kaldığı yerden devam eder.
 - **İsteneni yap, fazlasını yapma.** İstenmeyen seçenek, ayar, soyutlama ve "ileride lazım olur" kodu yazılmaz;
   en basit doğru çözüm seçilir. Standardın zorunlu kıldığı parçalar (yükleniyor, boş ve hata durumu; test;
