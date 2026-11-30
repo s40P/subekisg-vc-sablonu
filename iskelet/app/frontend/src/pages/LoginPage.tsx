@@ -1,10 +1,11 @@
 import {useState, type FormEvent} from 'react';
 import {Navigate, useNavigate} from 'react-router';
-import {Alan, Dugme} from '@/components/ui';
+import {Alan, Dugme, Uyari} from '@/components/ui';
 import {useAuth} from '@/contexts/AuthContext';
 import {useIntl} from '@/contexts/IntlContext';
 import {ApiError} from '@/lib/apiClient';
 import {config} from '@/lib/config';
+import {YEREL_HESAP} from '@/lib/yerelHesap';
 
 /** Stable catalog key for each login failure the backend distinguishes. */
 function loginErrorKey(error: unknown): string {
@@ -79,6 +80,23 @@ export default function LoginPage() {
               {busy ? t('auth.login.busy') : t('auth.login.submit')}
             </Dugme>
           </form>
+          {import.meta.env.DEV && (
+            <div style={{marginTop: 'var(--b5)'}}>
+              <Uyari baslik={t('auth.login.localAccount.title')}>
+                {t('auth.login.localAccount.body', YEREL_HESAP)}
+              </Uyari>
+              <Dugme
+                tur="sade"
+                style={{marginTop: 'var(--b3)'}}
+                onClick={() => {
+                  setUsername(YEREL_HESAP.kullanici);
+                  setPassword(YEREL_HESAP.parola);
+                }}
+              >
+                {t('auth.login.localAccount.fill')}
+              </Dugme>
+            </div>
+          )}
           {locales.length > 1 && (
             <div className="alan" style={{marginTop: 'var(--b5)'}}>
               <label htmlFor="language">{t('common.language.label')}</label>
