@@ -32,8 +32,9 @@ Gerisini Claude yürütür:
 - **Bilgisayarı hazırlar.** Eksik program varsa söyler ve sizin onayınızla kurar.
 - **Projeyi tanımak için sorular sorar.** Sorular teknik değildir. Bilmediğiniz ya da önemsemediğiniz soruyu
   "sen karar ver" diyerek Claude'a bırakabilirsiniz.
-- **Projeyi kurar ve açar.** Proje, açtığınız klasöre kurulur ve tarayıcıda gösterilir. Yönetici hesabını siz
-  kendi pencerenizde oluşturursunuz; parolanızı Claude'a yazmazsınız.
+- **Projeyi kurar ve açar.** Proje, açtığınız klasöre kurulur ve tarayıcıda gösterilir. Giriş için hesap
+  uydurmanız gerekmez: bilgisayarınızda hazır bir deneme hesabı kurulur, giriş ekranındaki "Bilgileri doldur"
+  düğmesi onu doldurur.
 - **Sonunda sorar:** "Kurulum aşamasını tamamlandı olarak işaretleyeyim mi?"
 
 Kurulum yarıda kalırsa, örneğin bir programın kurulumundan sonra bilgisayar yeniden başlarsa, aynı klasörü
@@ -46,8 +47,10 @@ yarar.
 
 - Claude masaüstü uygulaması.
 - Windows, macOS ya da Linux. Üçü de resmî olarak desteklenir.
-- Docker, Python 3.10 ya da üstü ve Git. Eksik olanları Claude kurulum sırasında bulur ve sizin onayınızla
-  kurar.
+- Python 3.10 ya da üstü, Git ve projeyi arka planda çalıştıran yardımcı program Docker Desktop. Eksik olanları
+  Claude kurulum sırasında bulur ve sizin onayınızla kurar. Docker'ı kurduktan sonra onunla ilgilenmeniz
+  gerekmez: proje açılırken kapalıysa kendiliğinden açılır. İlk açılışta lisans ekranını onaylayın; hesap
+  açmanız gerekmez.
 - Diskte en az 10 GB boş yer.
 
 GitHub'a erişemeyenler için taslağın zip'i ekibin Drive klasöründe durur. Bu zip'i kurulum dosyasıyla aynı
