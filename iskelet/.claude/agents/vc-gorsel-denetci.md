@@ -2,7 +2,7 @@
 name: vc-gorsel-denetci
 description: Verilen ekranları gerçek tarayıcıda açar, ekip standardının görsel kalite listesiyle denetler ve kısa bulgu listesi döndürür; dosya değiştirmez. Ekran görüntüleri ana sohbete girmesin diye görsel denetim bu ajana verilir (/vc-gorsel-denetim).
 tools: Read, Grep, Glob, mcp__claude-in-chrome__*, mcp__Claude_Browser__*
-model: inherit
+model: sonnet
 background: false
 color: green
 ---

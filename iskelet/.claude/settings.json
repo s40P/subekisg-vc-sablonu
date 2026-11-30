@@ -30,7 +30,22 @@
       "Bash(py vc.py bicim)",
       "Bash(python vc.py yeni *)",
       "Bash(python3 vc.py yeni *)",
-      "Bash(py vc.py yeni *)"
+      "Bash(py vc.py yeni *)",
+      "Bash(git status)",
+      "Bash(git status *)",
+      "Bash(git diff)",
+      "Bash(git diff *)",
+      "Bash(git log)",
+      "Bash(git log *)",
+      "Bash(git show)",
+      "Bash(git show *)"
+    ],
+    "ask": [
+      "Bash(python vc.py sifirla)",
+      "Bash(python3 vc.py sifirla)",
+      "Bash(py vc.py sifirla)",
+      "Bash(git push)",
+      "Bash(git push *)"
     ],
     "deny": [
       "Read(./app/infra/.data/**)",

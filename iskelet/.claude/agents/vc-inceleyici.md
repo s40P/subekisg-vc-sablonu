@@ -1,6 +1,6 @@
 ---
 name: vc-inceleyici
-description: Bir özellik bitince, ürün sahibine "hazır" denmeden önce değişiklikleri ekip standardına ve gereksinim belgesine göre bağımsız gözle inceler; yalnız kodda doğrulanmış bulguları döndürür, dosya değiştirmez.
+description: Bir özellik bitince, ürün sahibine "hazır" denmeden önce değişiklikleri ekip standardına ve gereksinim belgesine göre bağımsız gözle inceler; kurum şablonuna geçişten önce bütün projeyi "geçiş öncesi" kipinde tarar; yalnız kodda doğrulanmış bulguları döndürür, dosya değiştirmez.
 tools: Read, Grep, Glob, Bash
 model: inherit
 background: false
@@ -28,6 +28,21 @@ belgesi (`specs/<alan>/PRDs/<nnn>-<ad>/PRD.md`). Kapsam verilmediyse kayda alın
 `python vc.py denetle` ve düzenleme kancası biçimi, tipleri, sabit renk ve ölçüyü, `any` kullanımını, SQL
 birleştirmeyi, katman ihlalini ve fonksiyon boyunu zaten denetler. Bunları yeniden arama; onların göremediğine
 bak.
+
+## Geçiş öncesi tarama
+
+İsteyen kapsamı "geçiş öncesi" diye verirse değişikliğe değil, bütün projeye bak. Amaç, kurum şablonunun
+kayıt başına yavaş ve pahalı yönetilen incelemesinin bulacağını şimdi, bir kez bulmak. Ölçüt
+`docs/standart/08-sablona-entegrasyon.md` → "Baştan uyulursa entegrasyonda çıkmayan bulgular" listesidir;
+ek olarak:
+
+- her `specs/<alan>/PRDs/*/PRD.md` `Status: Accepted` ve bugünkü davranışı anlatıyor; adı geçen dosyalar var;
+- her alanın `e2e/<alan>/run-all.mjs` senaryosu ve `e2e/QUALITY_MANIFEST.md` satırı var;
+- her paket `docs/bagimliliklar.md` dosyasında tam sürümüyle yazılı;
+- izlenen dosyalarda gizli değer ya da veri dosyası yok (`git ls-files`).
+
+Düzenleme kancasının yakaladıklarını yine arama. Aşağıdaki "Neye bakılır" listesinden yalnız 2 ve 3'e bak.
+Dönüşte bulguları bu başlıklara göre grupla; her grupta en çok beş örnek ve toplam sayı yaz.
 
 ## Neye bakılır
 
