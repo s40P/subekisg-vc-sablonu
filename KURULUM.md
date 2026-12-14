@@ -19,7 +19,9 @@ Bu dosyada **taslak**, bu dosyanın bulunduğu klasördür; **proje klasörü**,
 - Program kurulumunu yalnız kullanıcının onayıyla başlat. Bilgisayarın izin penceresini ve Docker'ın lisans
   ekranını kullanıcı kendisi onaylar. Docker'ı kullanıcıya "projeyi arka planda çalıştıran yardımcı program"
   diye anlat; kalıp, parça, konteyner gibi terimleri kullanma. Docker Desktop ilk açılışta hesap açmayı
-  önerirse kullanıcıya hesap gerekmediğini, "Skip" diyebileceğini söyle.
+  önerirse kullanıcıya hesap gerekmediğini, "Skip" diyebileceğini söyle. Docker Desktop açılırken hata penceresi
+  çıkarsa kullanıcıya "Reset to factory defaults" düğmesine basmamasını söyle (Docker'daki her şeyi siler);
+  "Quit" deyip Docker Desktop'ı Başlat menüsünden açması yeterlidir.
 - Kayıt (`commit`) yalnız 9. adımdaki onayla alınır. GitHub'a gönderme (`push`) kurulumun parçası değildir.
 - **Kesintiye hazır ol.** Proje kurulana kadar (5. adım) öğrendiklerini proje klasöründeki `.vc-kurulum.md`
   dosyasına yaz; kullanıcının anlatımını kısaltmadan koy. Her adımın sonunda dosyadaki "Son tamamlanan adım" satırını güncelle. Bilgisayar yeniden
