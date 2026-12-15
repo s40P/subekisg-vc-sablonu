@@ -8,6 +8,7 @@ Projenin kimliği ve hangi aşamada olduğu. Kurulumda doldurulur; aşama deği�
 |---|---|
 | Ürün adı | VC Ornek Proje |
 | Kısa açıklama | VC ornek proje amaci |
+| Proje türü | {{PROJE_TURU}} |
 | Ne yapacak | |
 | Ürün sahibi | |
 | Geliştiren | |

@@ -1,6 +1,24 @@
 # Teknoloji ve yapı
 
-Kurum şablonunun (kt-scaffold 0.4.0) sabitlediği teknoloji ve klasör düzeni. Proje bunlara baştan uyar.
+Projenin türü kurulumda seçilir ve teknolojiyi belirler. Bu belge önce türleri, sonra her türün sabit
+teknolojisini ve klasör düzenini anlatır. Proje bunlara baştan uyar.
+
+## Proje türleri
+
+| Tür | Ne zaman | Gelen | Gelmeyen |
+|---|---|---|---|
+| **tam** — yayınlanacak uygulama | Proje kurum ortamında başkalarına açılacak; kayıt, giriş, yetki gerekiyor | Ön yüz, arka uç, PostgreSQL, giriş, Docker, kurum şablonuna geçiş | — |
+| **yerel** — yerel uygulama | Ekranlı, etkileşimli bir araç; yalnız bu bilgisayarda kullanılacak, yayınlanmayacak | Ön yüz (React), ortak parçalar, temalar, testler | Arka uç, veritabanı, giriş, Docker, kurum şablonuna geçiş |
+| **statik** — statik sayfa | Bir ya da birkaç sayfalık rapor, sunum, tanıtım; derleme gerekmiyor | HTML, CSS, JavaScript; ortak görünümün CSS dosyaları, temalar | Derleme, paket, sunucu, veritabanı, giriş, Docker |
+
+Yayınlanmayacak projenin hiçbirinde Docker yoktur. Kararsız kalındığında soru şudur: **proje kurum ortamında
+başkalarına açılacak mı?** Evetse tam; hayırsa ekranda veri girilip işleniyorsa yerel, okunan sayfaysa statik.
+
+Tür sonradan değişirse (ör. yerel araç yayınlanacaksa) taslaktan yeni türde proje kurulur ve ekranlar oraya
+taşınır; yerel türün ekranları tam türle aynı parçaları kullandığı için taşıma kısadır. Tür, sicilde
+(`docs/sicil.md`) yazılıdır.
+
+Bu belgenin geri kalanı tam türü anlatır; yerel ve statik tür en alttaki iki bölümdedir.
 
 ## Sabit teknoloji
 
@@ -83,3 +101,32 @@ ihtiyaç duyuyorsa:
 - Geliştirmede bağlantının arkası sahte bir uyarlayıcıyla doldurulur; iş mantığı tipli bir bağlantı noktasını
   çağırır.
 - Gerçek bağlantı entegrasyondan sonra, şablonun ilgili kuralına göre kurulur.
+
+## Yerel uygulama
+
+Ön yüz tam türdekiyle aynıdır (React 19, Vite 8, TypeScript; `app/frontend/src/` düzeni, ortak parçalar, temalar,
+`format.ts`, Vitest). Farklar:
+
+- Sunucu, veritabanı ve giriş yoktur; `services/`, `components/auth/`, giriş sayfası ve API tipleri gelmez.
+- Bilgi tarayıcıda saklanır: `src/lib/depo.ts` (`oku`, `kaydet`, `sil`). Hazır veri
+  `app/frontend/public/veri/` altındaki JSON dosyalarından `hazirVeri()` ile okunur. Tarayıcı verisi silinirse
+  girilen bilgi gider; kalıcı olması gereken bilgi için ekranda dışarı alma (JSON ya da Excel) ve geri yükleme
+  sunulur.
+- Ön yüz bilgisayardaki Node.js ile çalışır (`python vc.py ac`); Docker gerekmez. Yeni paket önce sorulur.
+
+## Statik sayfa
+
+```text
+index.html, <sayfa>.html   sayfalar (kökte)
+css/renk.css, olcu.css, temel.css, bilesen.css   ortak görünüm: bütün projelerle aynı, değiştirilmez
+css/sayfa.css              bu projeye özel biçim; yalnız belirteçlerle (var(--...))
+js/tema.js, js/temalar.js  tema seçici; `python vc.py tema` yazar
+js/<ad>.js                 sayfanın davranışı (düz JavaScript)
+veri/<ad>.json             sayfanın okuduğu hazır veri
+```
+
+- Çatı, paket, derleme ve dışarıdan yüklenen dosya (CDN, yazı tipi, görsel) yoktur; kurum ağında çalışmaz.
+- Ortak parçaların sınıf adları React parçalarıyla aynıdır (`kart`, `kpi`, `tablo`, `rozet`…; bkz.
+  [04-tasarim.md](04-tasarim.md)). Sayfa `python vc.py ac` ile açılır; `denetle` ekip kurallarını ve kırık
+  bağlantıları tarar.
+

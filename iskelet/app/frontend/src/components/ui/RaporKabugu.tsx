@@ -1,6 +1,7 @@
 import type {ReactNode} from 'react';
 import {useIntl} from '@/contexts/IntlContext';
 import {config} from '@/lib/config';
+import {TemaSecici} from './TemaSecici';
 
 export interface RaporBasligi {
   id: string;
@@ -31,6 +32,7 @@ export function RaporKabugu({
       <div className="rapor-ust">
         <span className="marka-ad">{config.productName}</span>
         {kurum && <span className="marka-kurum">{kurum}</span>}
+        <TemaSecici />
       </div>
       <div className="rapor">
         <nav className="rapor-icindekiler" aria-label={t('ui.report.contents')}>

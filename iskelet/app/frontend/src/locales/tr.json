@@ -22,6 +22,7 @@
   "auth.login.title": "Giriş yap",
   "ui.shell.menu": "Menü",
   "ui.shell.navigation": "Ana menü",
+  "ui.theme.label": "Tema",
   "ui.report.contents": "İçindekiler",
   "ui.table.rows": "{shown} / {total} satır",
   "ui.table.showAll": "Tümünü göster",

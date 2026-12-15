@@ -23,6 +23,7 @@
     python vc.py sifirla          projeyi durdurur ve yerel veritabanını SİLER (onay ister)
     python vc.py paketle          projeyi paylaşmak için zip yapar (gizli değerler ve büyük klasörler dışarıda)
     python vc.py wsl [hazirla|tasi]   Windows'ta entegrasyon için WSL'i hazırlar ve projeyi oraya taşır
+    python vc.py tema [onizle | sec <ana> [yan,yan]]   renk temalarını gösterir; ana ve yan temaları seçer
 
 Terminal kullanmayanlar için proje klasöründe çift tıklanan dosyalar vardır: Projeyi-Ac, Projeyi-Kapat
 (Windows'ta .bat, macOS'ta .command, Linux'ta .sh). Git'e girmezler; her bilgisayarda
@@ -693,7 +694,16 @@ KOMUTLAR = {
     "yeni": lambda *arguman: _yeni(list(arguman)),
     "baslaticilar": baslaticilar,
     "wsl": lambda *arguman: _wsl(list(arguman)),
+    "tema": lambda *arguman: _tema(list(arguman)),
 }
+
+
+def _tema(arguman: list[str]) -> None:
+    sys.dont_write_bytecode = True  # proje kökünde __pycache__ bırakılmaz
+    from vc_tema import main as tema  # tema aracı ayrı dosyadadır; Docker'sız proje türlerinde de aynıdır
+
+    if tema(arguman) != 0:
+        raise Hata("Tema değiştirilemedi (yukarıdaki iletiye bakın).")
 
 
 def _wsl(arguman: list[str]) -> None:

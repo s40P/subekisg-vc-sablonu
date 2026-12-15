@@ -1,0 +1,56 @@
+/* Tema: Lacivert
+   Soğuk gri zemin, beyaz yüzey, lacivert kimlik. Resmî ve finansal ekranlara yakışır. */
+:root {
+  color-scheme: light;
+  --page: #eef1f5;
+  --surface: #ffffff;
+  --surface-2: #e8ecf2;
+  --ink: #16213a;
+  --ink-2: #44506a;
+  --muted: #5d6880;
+  --border: rgba(22, 33, 58, 0.11);
+  --border-strong: #c3cad6;
+  --grid: #e3e8ef;
+  --axis: #c3cad6;
+  --hover: rgba(22, 33, 58, 0.045);
+  --accent: #1d4f91;
+  --accent-hover: #173f75;
+  --accent-soft: #e1e9f5;
+  --accent-ink: #ffffff;
+  --kenar-bg: #14233f;
+  --kenar-ink: #e6ebf3;
+  --kenar-muted: #9fafc8;
+  --kenar-hover: rgba(230, 235, 243, 0.08);
+  --kenar-aktif: #eef1f5;
+  --kenar-aktif-ink: #14233f;
+  --good-text: #1a6b3c;
+  --bad-text: #a8352b;
+  --st-good: #2e8b4e;
+  --st-warning: #b9860b;
+  --st-serious: #c96a36;
+  --st-critical: #c4423a;
+  --st-good-soft: #e0efe4;
+  --st-warning-soft: #f6ecce;
+  --st-serious-soft: #f7e2d3;
+  --st-critical-soft: #f7dedb;
+  --st-warning-text: #765300;
+  --st-serious-text: #8f431b;
+  --s1: #1d5fae;
+  --s2: #0e8b7d;
+  --s3: #6656c6;
+  --s4: #a0612f;
+  --s5: #c94255;
+  --s6: #4f7d2c;
+  --s7: #3f4a5c;
+  --s8: #a8478f;
+  --pos: #1f7a45;
+  --neg: #c4493c;
+  --neutral: #e3e8ef;
+  --seq-1: #dfe8f5;
+  --seq-2: #bccfe9;
+  --seq-3: #90b0da;
+  --seq-4: #6290c8;
+  --seq-5: #3c70b2;
+  --seq-6: #22548f;
+  --seq-7: #123866;
+}

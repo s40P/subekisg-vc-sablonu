@@ -1,0 +1,56 @@
+/* Tema: Grafit
+   Nötr gri zemin, beyaz yüzey, koyu petrol yeşili kimlik. Sade ve yoğun veri ekranları için. */
+:root {
+  color-scheme: light;
+  --page: #f1f1ef;
+  --surface: #ffffff;
+  --surface-2: #ebebe8;
+  --ink: #1d2125;
+  --ink-2: #4a5057;
+  --muted: #61676e;
+  --border: rgba(29, 33, 37, 0.11);
+  --border-strong: #c8c9c5;
+  --grid: #e6e6e3;
+  --axis: #c8c9c5;
+  --hover: rgba(29, 33, 37, 0.045);
+  --accent: #0d6468;
+  --accent-hover: #0a5053;
+  --accent-soft: #dcecec;
+  --accent-ink: #ffffff;
+  --kenar-bg: #202427;
+  --kenar-ink: #e9eae8;
+  --kenar-muted: #a5aaae;
+  --kenar-hover: rgba(233, 234, 232, 0.08);
+  --kenar-aktif: #f1f1ef;
+  --kenar-aktif-ink: #202427;
+  --good-text: #1a6b3c;
+  --bad-text: #a8352b;
+  --st-good: #2e8b4e;
+  --st-warning: #b9860b;
+  --st-serious: #c96a36;
+  --st-critical: #c4423a;
+  --st-good-soft: #e0efe4;
+  --st-warning-soft: #f6ecce;
+  --st-serious-soft: #f7e2d3;
+  --st-critical-soft: #f7dedb;
+  --st-warning-text: #765300;
+  --st-serious-text: #8f431b;
+  --s1: #0d7d80;
+  --s2: #3b63a8;
+  --s3: #6656c6;
+  --s4: #a0612f;
+  --s5: #c94255;
+  --s6: #4f7d2c;
+  --s7: #4a5057;
+  --s8: #a8478f;
+  --pos: #1f7a45;
+  --neg: #c4493c;
+  --neutral: #e6e6e3;
+  --seq-1: #dcefee;
+  --seq-2: #b5dcda;
+  --seq-3: #86c3c0;
+  --seq-4: #55a6a3;
+  --seq-5: #2f8785;
+  --seq-6: #186a6b;
+  --seq-7: #0b4a4c;
+}

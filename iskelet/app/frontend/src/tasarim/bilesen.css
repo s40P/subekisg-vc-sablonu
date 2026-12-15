@@ -27,7 +27,7 @@
 .menu a:hover { background: var(--kenar-hover); opacity: 1; }
 .menu a.active { background: var(--kenar-aktif); color: var(--kenar-aktif-ink); opacity: 1; font-weight: 600; }
 .kenar-alt {
-  margin-top: auto; padding: var(--b3) var(--b2) 0; border-top: 1px solid var(--kenar-hover);
+  margin-top: auto; flex-wrap: wrap; padding: var(--b3) var(--b2) 0; border-top: 1px solid var(--kenar-hover);
   display: flex; align-items: center; justify-content: space-between; gap: var(--b2);
   color: var(--kenar-muted); font-size: var(--yazi-s);
 }
@@ -37,6 +37,14 @@
 }
 .kenar-alt button:hover, .kenar-menu-dugme:hover { background: var(--kenar-hover); color: var(--kenar-ink); }
 .kenar-menu-dugme { display: none; }
+.kenar-alt:empty { display: none; }
+/* Tema seçici: yalnız projede yan tema varsa görünür */
+.tema-secici { flex-basis: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--b2); }
+.tema-secici select {
+  min-width: 0; padding: var(--b1) var(--b2); border: 1px solid var(--kenar-hover); border-radius: var(--radius-s);
+  background: var(--kenar-hover); color: var(--kenar-ink);
+}
+.tema-secici option { background: var(--surface); color: var(--ink); }
 .icerik { width: 100%; min-width: 0; max-width: var(--icerik); margin-inline: auto; padding: 32px 40px var(--b7); }
 
 @media (max-width: 900px) {
@@ -57,6 +65,8 @@
 }
 .rapor-ust .marka-ad { font-size: var(--yazi-m); }
 .rapor-ust .marka-kurum { color: var(--muted); margin: 0; }
+.rapor-ust .tema-secici { flex-basis: auto; margin-left: auto; color: var(--ink-2); font-size: var(--yazi-s); }
+.rapor-ust .tema-secici select { border-color: var(--border-strong); background: var(--surface); color: var(--ink); }
 .rapor {
   display: grid; grid-template-columns: 220px minmax(0, var(--okuma)); justify-content: center;
   gap: var(--b7); padding: var(--b7) 40px;
