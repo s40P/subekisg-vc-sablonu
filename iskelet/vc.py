@@ -288,7 +288,9 @@ def _docker_kapali_nedeni() -> str:
     if sistem() != "linux":
         return ("Projeyi çalıştıran yardımcı program (Docker Desktop) açılamadı. Başlat menüsünden ya da "
                 "Uygulamalar'dan Docker Desktop'ı açın; ilk açılışta lisans ekranını onaylayın, hesap açmanız "
-                "gerekmez (\"Skip\" deyin). Sonra yeniden deneyin.")
+                "gerekmez (\"Skip\" deyin). Bir hata penceresi çıkarsa \"Reset to factory defaults\" düğmesine "
+                "basmayın, Docker'daki her şeyi siler: \"Quit\" deyip Docker Desktop'ı yeniden açmanız yeterli. "
+                "Sonra yeniden deneyin.")
     hata = subprocess.run(["docker", "info"], capture_output=True, text=True).stderr.lower()
     if "permission denied" in hata:
         return ("Kullanıcınızın Docker'ı kullanma izni yok: sudo usermod -aG docker $USER, sonra oturumu "
@@ -312,7 +314,10 @@ def _docker_baslat() -> bool:
         uygulama = Path(os.environ.get("ProgramFiles", r"C:\Program Files")) / "Docker" / "Docker" / "Docker Desktop.exe"
         if not uygulama.exists():
             return False
-        subprocess.Popen([str(uygulama)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        # Başlat menüsünden açılmış gibi Windows kabuğu açar: Docker bu komutun alt işlemi olmaz, komut bitince
+        # onunla birlikte kapanmaz. explorer.exe her zaman 1 döndürdüğü için sonucuna bakılmaz; hazır olması aşağıda beklenir.
+        kabuk = Path(os.environ.get("SystemRoot", r"C:\Windows")) / "explorer.exe"
+        subprocess.Popen([str(kabuk), str(uygulama)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     elif sys.platform == "darwin":
         if subprocess.run(["open", "-a", "Docker"], capture_output=True).returncode != 0:
             return False
