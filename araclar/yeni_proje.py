@@ -3,10 +3,12 @@
 
     python araclar/yeni_proje.py --hedef D:\\Projeler\\kredi-izleme --ad "Kredi İzleme Panosu" \
         --kisa-ad kredi-izleme --alan kredi-analizi --on-ek KREDI_ --kategori dashboard \
-        --amac "Şube kredi başvurularının günlük izlenmesi"
+        --amac "Şube kredi başvurularının günlük izlenmesi" --tur tam --tema lacivert --yan-tema gece
 
-Eksik bırakılan değerler sorulur. Araç iskeleti kopyalar, örnek adları projenin adlarıyla değiştirir, seçilen
-kategorinin kılavuzunu ve ekip standardını projenin docs/ klasörüne koyar, çift tıklanan dosyaları bu bilgisayarın
+Eksik bırakılan değerler sorulur. Araç projenin türüne göre gereken parçaları kopyalar (turler/README.md):
+tam türde iskeletin hepsi; yerel türde Docker'sız, giriş ekranı olmayan ön yüz; statik türde yalnız HTML, CSS ve
+JavaScript. Sonra örnek adları projenin adlarıyla değiştirir, seçilen ana temayı ve yan temaları yazar, kategori
+kılavuzlarını ve ekip standardını projenin docs/ klasörüne koyar, çift tıklanan dosyaları bu bilgisayarın
 sistemine göre yazar. Yalnız Python'un kendi kütüphanesini kullanır.
 
 Hedef klasör boş olmalıdır; yalnız kurulumun kendi dosyaları bulunabilir (KURULUMA_AIT): paylaşılan kurulum
@@ -34,6 +36,33 @@ from pathlib import Path
 
 TASLAK = Path(__file__).resolve().parent.parent
 ISKELET = TASLAK / "iskelet"
+TURLER = TASLAK / "turler"
+TEMALAR = TASLAK / "temalar"
+TUR_ADLARI = {
+    "tam": "Yayınlanacak uygulama (kurum şablonuyla uyumlu, Docker ile çalışır)",
+    "yerel": "Yerel uygulama (yalnız bu bilgisayarda çalışır, yayınlanmaz; Docker yok)",
+    "statik": "Statik sayfa (yalnız HTML, CSS ve JavaScript; yayınlanmaz; Docker yok)",
+}
+# Docker'sız türlerde iskeletten gelmeyen parçalar: sunucu, veritabanı, giriş, Docker ve kurum şablonuna geçiş
+YERELDE_YOK = [
+    "app/backend", "app/infra", "schema", "e2e", "specs/openapi", ".kt-scaffold", "vc_uret.py", "vc_wsl.py",
+    ".dockerignore", "docs/bagimliliklar.md", "app/frontend/Dockerfile.dev", "app/frontend/.dockerignore",
+    "app/frontend/nginx.release.conf", "app/frontend/nginx.security-headers.conf",
+    "app/frontend/src/components/auth", "app/frontend/src/contexts/AuthContext.tsx",
+    "app/frontend/src/contexts/AuthContext.test.tsx", "app/frontend/src/pages/LoginPage.tsx",
+    "app/frontend/src/pages/LoginPage.test.tsx", "app/frontend/src/services", "app/frontend/src/lib/apiClient.ts",
+    "app/frontend/src/lib/apiClient.test.ts", "app/frontend/src/lib/authStorage.ts",
+    "app/frontend/src/lib/authStorage.test.ts", "app/frontend/src/lib/yerelHesap.ts", "app/frontend/src/types",
+    "app/frontend/src/generated", ".claude/rules/vc-arka-uc.md", ".claude/skills/vc-entegrasyon",
+    ".claude/skills/vc-veri",
+]
+# Statik türde iskeletten yalnız bunlar gelir; ortak görünümün CSS dosyaları css/ altına konur
+STATIKTE_OLAN = [".claude", "docs", "specs", ".editorconfig", ".gitattributes", ".gitignore", "vc_tema.py"]
+STATIKTE_YOK = [".claude/rules/vc-arka-uc.md", ".claude/rules/vc-on-yuz.md", ".claude/skills/vc-entegrasyon",
+                ".claude/skills/vc-veri", "specs/openapi", "docs/bagimliliklar.md"]
+ORTAK_CSS = ("olcu.css", "temel.css", "bilesen.css", "renk.css")
+# Docker'sız türün vc.py'sinde olmayan komutlar: izin listesinden çıkarılır
+YERELDE_OLMAYAN_KOMUT = ("sema", "sozlesme", "kayit", "veri", "bicim", "yeni", "sifirla", "yonetici", "wsl")
 KATEGORILER = {
     "rapor": ("1-analiz-rapor.md", "Analiz ve rapor sitesi"),
     "dashboard": ("2-dashboard.md", "Dashboard"),
@@ -55,6 +84,10 @@ SORULAR = {
         f"Yararlanılacak kategori ({', '.join(KATEGORILER)}; birden çoksa virgülle; hiçbiri uymuyorsa serbest)",
         rf"serbest|(?:{'|'.join(KATEGORILER)})(?:,(?:{'|'.join(KATEGORILER)}))*",
     ),
+    "tur": ("Proje türü (tam: yayınlanacak uygulama; yerel: yalnız bu bilgisayarda çalışan uygulama; "
+            "statik: yalnız HTML sayfa)", r"tam|yerel|statik"),
+    "tema": (f"Ana tema ({', '.join(sorted(d.stem for d in TEMALAR.glob('*.css')))}; "
+             "önizleme: python iskelet/vc_tema.py onizle)", r"[a-z0-9-]+"),
 }
 KILAVUZ_DIZINI = """# Bu projenin ekran kılavuzu
 
@@ -117,8 +150,74 @@ def isletim_sistemi() -> str:
     return "Linux (WSL)" if "microsoft" in platform.release().lower() else "Linux"
 
 
-def kopyala(hedef: Path) -> None:
-    shutil.copytree(ISKELET, hedef, dirs_exist_ok=True, ignore=lambda _, adlar: [a for a in adlar if a in ATLA])
+def _atla(_: str, adlar: list[str]) -> list[str]:
+    return [a for a in adlar if a in ATLA]
+
+
+def _sil(hedef: Path, yollar: list[str]) -> None:
+    for yol in yollar:
+        tam = hedef / yol
+        if tam.is_dir():
+            shutil.rmtree(tam)
+        else:
+            tam.unlink(missing_ok=True)
+
+
+def kopyala(hedef: Path, tur: str) -> None:
+    """Projenin türüne göre parçaları koyar; türde gerekmeyen parça (ör. Docker) projeye hiç girmez."""
+    if tur == "statik":
+        hedef.mkdir(parents=True, exist_ok=True)
+        for ad in STATIKTE_OLAN:
+            kaynak = ISKELET / ad
+            if kaynak.is_dir():
+                shutil.copytree(kaynak, hedef / ad, dirs_exist_ok=True, ignore=_atla)
+            else:
+                shutil.copy2(kaynak, hedef / ad)
+        _sil(hedef, STATIKTE_YOK)
+        (hedef / "css").mkdir(exist_ok=True)
+        for ad in ORTAK_CSS:
+            shutil.copy2(ISKELET / "app" / "frontend" / "src" / "tasarim" / ad, hedef / "css" / ad)
+    else:
+        shutil.copytree(ISKELET, hedef, dirs_exist_ok=True, ignore=_atla)
+        if tur == "yerel":
+            _sil(hedef, YERELDE_YOK)
+            _paket_ayari(hedef / "app" / "frontend" / "package.json")
+    if tur != "tam":
+        shutil.copytree(TURLER / tur, hedef, dirs_exist_ok=True, ignore=_atla)
+        shutil.copy2(TURLER / "vc.py", hedef / "vc.py")
+        _izinleri_daralt(hedef / ".claude" / "settings.json")
+
+
+def _paket_ayari(dosya: Path) -> None:
+    """Yerel türde ön yüz bilgisayardaki Node.js ile çalışır: sürüm sınırı gevşer, API tipi üretimi kalkar."""
+    paket = json.loads(dosya.read_text(encoding="utf-8"))
+    paket["scripts"].pop("generate-types", None)
+    paket["scripts"]["dev"] = "vite --host 127.0.0.1"
+    paket["engines"]["node"] = ">=22.13.0"
+    dosya.write_text(json.dumps(paket, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def _izinleri_daralt(dosya: Path) -> None:
+    """Docker'sız türün vc.py'sinde olmayan komutların ve dosyaların izinleri çıkarılır."""
+    ayar = json.loads(dosya.read_text(encoding="utf-8"))
+    izin = ayar["permissions"]
+    gereksiz = re.compile(rf"vc\.py (?:{'|'.join(YERELDE_OLMAYAN_KOMUT)})\b|app/infra")
+    for tur in ("allow", "ask", "deny"):
+        izin[tur] = [k for k in izin.get(tur, []) if not gereksiz.search(k)]
+    dosya.write_text(json.dumps(ayar, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def temayi_yaz(hedef: Path, ana: str, yanlar: list[str]) -> str:
+    """Tema kataloğunu projeye koyar; ana temayı ve yan temaları projenin renk dosyasına yazar."""
+    shutil.copytree(TEMALAR, hedef / "docs" / "temalar", dirs_exist_ok=True)
+    sys.path.insert(0, str(ISKELET))
+    sys.dont_write_bytecode = True
+    from vc_tema import TemaHatasi, sec
+
+    try:
+        return sec(hedef, ana, yanlar, hedef / "docs" / "temalar")
+    except TemaHatasi as hata:
+        sys.exit(str(hata))
 
 
 def _proje_dosyalari(hedef: Path):
@@ -156,9 +255,10 @@ def adlari_degistir(hedef: Path, d: dict[str, str]) -> int:
             dosya.write_bytes(yeni.encode("utf-8"))
             degisen += 1
     (hedef / "specs" / "ornek-alan").rename(hedef / "specs" / d["alan"])
-    (hedef / "specs" / "openapi" / "vc-ornek-api.yaml").rename(hedef / "specs" / "openapi" / f"{d['kisa_ad']}-api.yaml")
-    kayit = hedef / ".kt-scaffold" / "answers.yml"
-    kayit.write_bytes(kayit.read_bytes().replace(b"project-" + b"0" * 32, f"project-{secrets.token_hex(16)}".encode()))
+    if d["tur"] == "tam":  # API sözleşmesi ve kurum şablonu kaydı yalnız tam türde vardır
+        (hedef / "specs" / "openapi" / "vc-ornek-api.yaml").rename(hedef / "specs" / "openapi" / f"{d['kisa_ad']}-api.yaml")
+        kayit = hedef / ".kt-scaffold" / "answers.yml"
+        kayit.write_bytes(kayit.read_bytes().replace(b"project-" + b"0" * 32, f"project-{secrets.token_hex(16)}".encode()))
     return degisen
 
 
@@ -185,7 +285,12 @@ def kilavuzlari_koy(hedef: Path, secim: str) -> None:
     (kilavuz / "kategori.md").write_bytes(KILAVUZ_DIZINI.format(secim=ust, liste="\n".join(satirlar)).encode("utf-8"))
 
 
-def belgeleri_koy(hedef: Path, d: dict[str, str]) -> None:
+# Docker'sız türde sicilde olmayan satırlar: giriş hesabı, kurum şablonuna geçiş ve kuruma gönderme
+YERELDE_SICILDE_YOK = re.compile(r"^(?:- \[ \] Yerel geliştirme hesabıyla.*|\| (?:Entegrasyon|Kurumda|GitHub deposu) \|.*)\n",
+                                 re.M)
+
+
+def belgeleri_koy(hedef: Path, d: dict[str, str], tema: str) -> None:
     kilavuzlari_koy(hedef, d["kategori"])
     shutil.copytree(TASLAK / "standart", hedef / "docs" / "standart", dirs_exist_ok=True)
     yer_tutucular = {
@@ -193,11 +298,17 @@ def belgeleri_koy(hedef: Path, d: dict[str, str]) -> None:
         "{{TASLAK_SURUMU}}": (TASLAK / "SURUM").read_text(encoding="utf-8").strip(),
         "{{KURULUM_TARIHI}}": date.today().strftime("%d.%m.%Y"),
         "{{ISLETIM_SISTEMI}}": isletim_sistemi(),
+        "{{PROJE_TURU}}": TUR_ADLARI[d["tur"]],
+        "{{TEMA}}": tema,
     }
     for yol in (hedef / "CLAUDE.md", hedef / "docs" / "kararlar.md", hedef / "docs" / "sicil.md"):
         metin = yol.read_bytes().decode("utf-8")
         for eski, yerine in yer_tutucular.items():
             metin = metin.replace(eski, yerine)
+        if d["tur"] != "tam" and yol.name == "sicil.md":
+            metin = YERELDE_SICILDE_YOK.sub("", metin)
+        if d["tur"] != "tam" and yol.name == "kararlar.md":  # girişsiz projede rol yoktur
+            metin = re.sub(r"^\| Roller \|.*\n", "", metin, flags=re.M)
         yol.write_bytes(metin.encode("utf-8"))
 
 
@@ -210,20 +321,29 @@ def main() -> None:
     p.add_argument("--hedef", required=True, help="Yeni proje klasörü (boş olmalı)")
     for anahtar in SORULAR:
         p.add_argument(f"--{anahtar.replace('_', '-')}", dest=anahtar)
+    p.add_argument("--yan-tema", default="", help="Ekranda seçilebilecek yan temalar (virgülle; isteğe bağlı)")
     p.add_argument("--git-yok", action="store_true", help="Git deposu açma")
     args = p.parse_args()
     hedef = Path(args.hedef).resolve()
     hedefi_denetle(hedef)
     d = sor(args)
-    kopyala(hedef)
+    yanlar = [a.strip() for a in args.yan_tema.split(",") if a.strip()]
+    bilinmeyen = [ad for ad in [d["tema"], *yanlar] if not (TEMALAR / f"{ad}.css").exists()]
+    if bilinmeyen:
+        sys.exit(f"Bilinmeyen tema: {', '.join(bilinmeyen)}. Temalar: "
+                 f"{', '.join(sorted(t.stem for t in TEMALAR.glob('*.css')))}.")
+    kopyala(hedef, d["tur"])
     degisen = adlari_degistir(hedef, d)
-    belgeleri_koy(hedef, d)
+    tema = temayi_yaz(hedef, d["tema"], yanlar)
+    belgeleri_koy(hedef, d, tema)
     # Çift tıklanan dosyalar bu bilgisayarın sistemine göre yazılır (Windows .bat, macOS .command, Linux .sh)
     subprocess.run([sys.executable, "-B", str(hedef / "vc.py"), "baslaticilar"], check=False)
     if not args.git_yok and shutil.which("git"):
         subprocess.run(["git", "init", "-q", "-b", "main", str(hedef)], check=False)
-    print(f"\nProje kuruldu: {hedef}\n  {degisen} dosyada adlar değiştirildi; kategori: {kategori_adi(d['kategori'])}")
-    print("Sıradaki adımlar: KURULUM.md (görüşmeyi belgelere yaz, sicili doldur, projeyi aç, ilk giriş).")
+    print(f"\nProje kuruldu: {hedef}\n  Tür: {TUR_ADLARI[d['tur']]}\n  {tema}\n"
+          f"  {degisen} dosyada adlar değiştirildi; kategori: {kategori_adi(d['kategori'])}")
+    print("Sıradaki adımlar: KURULUM.md (görüşmeyi belgelere yaz, sicili doldur, projeyi aç"
+          + (", ilk giriş)." if d["tur"] == "tam" else ")."))
 
 
 if __name__ == "__main__":

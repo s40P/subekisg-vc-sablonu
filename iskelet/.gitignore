@@ -17,6 +17,8 @@ playwright-report/
 test-results/
 *.log
 app/infra/.data/
+# Docker'sız türde açık sunucunun yerel durumu (python vc.py ac)
+/.vc/
 # Claude'un kişisel izin ayarı: her geliştiricinin kendi bilgisayarında kalır
 .claude/settings.local.json
 .kt-scaffold/evidence.json

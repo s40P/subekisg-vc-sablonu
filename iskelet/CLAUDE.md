@@ -31,10 +31,10 @@ Entegrasyon ürün sahibi istediğinde ayrı bir adımdır (`/vc-entegrasyon`).
 
 ```text
 python vc.py ac            projeyi açar: http://localhost:8080  (örnek ekranlar: /tasarim)
-python vc.py denetle       her değişiklikten sonra (hızlı); biçim hatasını elle değil `vc.py bicim` ile düzelt
-python vc.py denetle tam   teslimden önce
+python vc.py denetle [tam] her değişiklikten sonra (hızlı), teslimden önce tam; biçimi `vc.py bicim` düzeltir
 python vc.py sema uret <ad> | uygula      veritabanı değişikliği
 python vc.py sozlesme      API değiştiyse sözleşme ve ön yüz tipleri
+python vc.py tema onizle | sec <ana> [yan,yan]   temaları tarayıcıda gösterir; ana ve yan temaları seçer
 python vc.py yeni alan|sayfa <PRD> ...   yeni varlık ya da liste sayfası: önce üret, sonra elle tamamla
 python vc.py               bütün komutlar (hazirlik: eksik program, çift tıklanan dosyalar; paketle: zip)
 ```
@@ -49,7 +49,7 @@ Aşağıdaki belgeler yalnız ilgili iş yapılırken okunur; her oturumda hepsi
 
 | İş | Belge |
 |---|---|
-| Ekran tasarlamak ya da değiştirmek | `docs/kilavuz/kategori.md`, `docs/standart/04-tasarim.md` |
+| Ekran tasarlamak ya da değiştirmek, tema | `docs/kilavuz/kategori.md`, `docs/standart/04-tasarim.md` |
 | Ekran metni yazmak | `docs/standart/05-metin-ve-dil.md` |
 | Arka uç, veritabanı, API | `docs/standart/03-teknoloji-ve-yapi.md` |
 | Teslim, denetim, sonuç bildirme | `docs/standart/06-kalite.md` |

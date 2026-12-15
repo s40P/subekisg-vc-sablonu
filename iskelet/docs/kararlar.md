@@ -13,7 +13,7 @@ Her satır bugün geçerli olan kararı söyler. Karar değişirse satır yerind
 | Hedef kullanıcı | | |
 | Geliştirme verisi | Uydurma / maskelenmiş / gerçek — gerekçesiyle | |
 | Roller | | |
-| Görünüm | Kurumsal tema (varsayılan) | |
+| Görünüm | {{TEMA}} (değiştirmek: `python vc.py tema`) | {{KURULUM_TARIHI}} |
 
 ## Kapsam dışı
 

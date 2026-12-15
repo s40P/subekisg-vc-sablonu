@@ -30,24 +30,29 @@ klasöründe açılan yeni oturuma taşınır.
 ## Taslağı güncelleme kuralları
 
 - **Tek sahip.** Her kuralın tek bir evi vardır: ilke ve yöntem `standart/`, kategoriye özgü fark
-  `kategoriler/`, her oturumda yüklenen kısa özet `iskelet/CLAUDE.md` ve `iskelet/.claude/rules/`. Aynı kuralı
-  iki yere uzun uzun yazma; özet ayrıntıya bağlantı verir.
-- **Kısa tut.** `iskelet/CLAUDE.md` her oturuma yüklenir; 60 satırı geçmesin. Kural dosyaları yalnız ilgili
+  `kategoriler/`, her oturumda yüklenen kısa özet `iskelet/CLAUDE.md` ve `iskelet/.claude/rules/`. Proje
+  türlerinin tanımı `standart/03-teknoloji-ve-yapi.md`, yerel ve statik türün iskeletten farkı `turler/`
+  (bkz. `turler/README.md`), renk temaları `temalar/`. Aynı kuralı iki yere uzun uzun yazma; özet ayrıntıya
+  bağlantı verir.
+- **Kısa tut.** `iskelet/CLAUDE.md`, `turler/yerel/CLAUDE.md` ve `turler/statik/CLAUDE.md` her oturuma
+  yüklenir; 60 satırı geçmesin. Kural dosyaları yalnız ilgili
   klasörde çalışırken yüklenir; her biri bir ekranı geçmesin.
 - **Belge sade Türkçedir**, tam cümleyle yazılır. Değişiklik günlüğü ve "tarihsel" bölüm eklenmez; belge bugün
   geçerli olanı söyler.
-- **Örnek adlar korunur.** `iskelet/` içindeki `VC Ornek Proje`, `VC ornek proje amaci`, `vc-ornek`,
+- **Örnek adlar korunur.** `iskelet/` ve `turler/` içindeki `VC Ornek Proje`, `VC ornek proje amaci`, `vc-ornek`,
   `vc_ornek`, `VCORNEK_`, `ornek-alan` ile `CLAUDE.md`, `docs/kararlar.md` ve `docs/sicil.md` içindeki
-  `{{KATEGORI}}`, `{{TASLAK_SURUMU}}`, `{{KURULUM_TARIHI}}`, `{{ISLETIM_SISTEMI}}` yer tutucudur;
+  `{{KATEGORI}}`, `{{TASLAK_SURUMU}}`, `{{KURULUM_TARIHI}}`, `{{ISLETIM_SISTEMI}}`, `{{PROJE_TURU}}`, `{{TEMA}}`
+  yer tutucudur;
   `araclar/yeni_proje.py` bunları değiştirir. Yeni dosyada ürün adı gerekiyorsa aynı yer tutucuyu kullan.
   `paylasim/CLAUDE.md` deponun adresini (`s40P/subekisg-vc-sablonu`) içerir; depo taşınırsa orada güncellenir.
 - **Tasarım değişikliği canlı örnekle gelir.** Yeni ortak parça ya da belirteç eklenirse
   `iskelet/app/frontend/src/pages/TasarimPage.tsx` içine örneği, `standart/04-tasarim.md` içine satırı eklenir.
-  Yeni renk, yazı boyutu ya da boşluk basamağı kullanıcıya sorulur.
+  Yeni renk, yazı boyutu ya da boşluk basamağı kullanıcıya sorulur. Belirteç eklenirse `temalar/` altındaki
+  bütün temalara değeri yazılır; yeni tema kullanıcıya sorulur ve karşıtlık kuralına uyar.
 - **Değişiklikten sonra dene.** `iskelet/app/frontend` içinde `npm ci`, `npm run lint`, `npm run typecheck`,
-  `npm test`; ekran değiştiyse tarayıcıda `/tasarim`. `vc.py`, `vc_uret.py`, `vc_wsl.py` ya da `yeni_proje.py`
-  değiştiyse taslağın dışındaki geçici bir klasöre deneme projesi kurup `python vc.py ac` ve
-  `python vc.py denetle tam` çalıştır. Deneme klasörünü, `node_modules` ve `dist` klasörlerini taslakta bırakma.
+  `npm test`; ekran değiştiyse tarayıcıda `/tasarim`. `vc.py`, `vc_uret.py`, `vc_wsl.py`, `vc_tema.py`,
+  `turler/` ya da `yeni_proje.py` değiştiyse taslağın dışındaki geçici bir klasöre her tür için deneme projesi
+  kurup `python vc.py ac` ve `python vc.py denetle tam` çalıştır. Deneme klasörünü, `node_modules` ve `dist` klasörlerini taslakta bırakma.
 - **Otomatik denetim.** GitHub'a gönderilen her değişiklikte `.github/workflows/denetim.yml` bu denemelerin
   aynısını üç sistemde çalıştırır. PR'ı birleştirmeden önce sonucunun yeşil olduğuna bak; elle deneme yine yapılır.
 - **Sürüm.** Projeleri etkileyen değişiklikte `SURUM` dosyasındaki numarayı artır.

@@ -4,7 +4,10 @@ import {BrowserRouter} from 'react-router';
 import App from './App';
 import {AuthProvider} from '@/contexts/AuthContext';
 import {IntlProvider} from '@/contexts/IntlContext';
+import {kayitliTema, temaUygula} from '@/tasarim/tema';
 import './globals.css';
+
+temaUygula(kayitliTema());
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

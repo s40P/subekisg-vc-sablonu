@@ -9,7 +9,8 @@ kapandığında buradan silinir ve sonucu ilgili belgeye işlenir.
 |---|---|
 | Şablonla ilişki | Proje şablonla aynı yapıda gelişir; şablona doğrudan entegre edilmez. Entegrasyon istenince yapılır. |
 | Kategoriler | Dört kategori kılavuzu (analiz ve rapor sitesi, dashboard, süreç takip platformu, operasyonel yönetim uygulaması) yol göstericidir, sınır değildir. Proje birden çoğundan yararlanabilir ya da serbest kurulur; kapsam bir kategoriye uydurmak için daraltılmaz. |
-| Görünüm | Kurumsal tema varsayılan. Düzen ve yazı projeler arasında aynı; renklere sonra karar verilecek. Her ekran kendi işine en yakın yerleşimle kurulur. |
+| Görünüm | Düzen ve yazı projeler arasında aynı; renk temaya bağlı. Beş tema var (Orman, Lacivert, Grafit, Kurum, Gece; `temalar/`). Kurulumda temalar tarayıcıda gösterilir, kullanıcının seçtiği ana tema olur; isterse yan temalar eklenir ve ekranda tema seçici belirir. Seçilmeyen tema projeye girmez; sonradan `python vc.py tema` ile değişir. Her ekran kendi işine en yakın yerleşimle kurulur. |
+| Proje türleri | Üç tür: yayınlanacak uygulama (tam), yalnız bu bilgisayarda çalışan uygulama (yerel), yalnız HTML sayfa (statik). Tür kurulumun başında seçilir ve yalnız gereken parçalar kurulur; yayınlanmayacak projede Docker, arka uç, veritabanı ve giriş yoktur (`standart/03-teknoloji-ve-yapi.md`). |
 | İçerik | Belge ve çalışan başlangıç kodu birlikte. |
 | Bilgisayarlar | Windows, macOS ve Linux resmî olarak desteklenir; araçlar üçünde de çalışmalı. Geliştirme bilgisayarlarında yönetici izni vardır; izinsiz bilgisayar şablonda ele alınmaz. |
 | Projenin yeri | Proje, kullanıcının Claude oturumunu açtığı klasöre kurulur. |
@@ -21,7 +22,7 @@ kapandığında buradan silinir ve sonucu ilgili belgeye işlenir.
 | Kullanıcılar | Terminal ve GitHub bilmeyen kişiler de kullanır: Claude masaüstü uygulaması, çift tıklanan dosyalar ve `vc.py hazirlik` bunun içindir. |
 | Proje görüşmesi | Kurulumdan önce asistan projeye özel, teknik olmayan sorular sorar; kullanıcının bıraktığı kararları kendisi verir ve işaretler. |
 | Asistan | Yalnız Claude Code. |
-| Çalıştırma | Docker ile tek yol; kullanıcıdan gizlenir. `vc.py` Docker kapalıysa kendisi açar, iletilerde Docker terimleri kullanılmaz. Docker'sız ya da SQLite'lı yerel çalışma yok: çekirdek PostgreSQL ister ve kurum şablonu Docker ile çalışır. Taslak yalnız kurum şablonuyla uyumlu bir geliştirme ortamı hazırlar; kurum şemasına bağlı kalındıkça Docker Desktop lisansı ayrıca ele alınmaz. |
+| Çalıştırma | Tam türde Docker ile tek yol; kullanıcıdan gizlenir. `vc.py` Docker kapalıysa kendisi açar, iletilerde Docker terimleri kullanılmaz. Docker'sız ya da SQLite'lı yerel çalışma yok: çekirdek PostgreSQL ister ve kurum şablonu Docker ile çalışır. Taslak yalnız kurum şablonuyla uyumlu bir geliştirme ortamı hazırlar; kurum şemasına bağlı kalındıkça Docker Desktop lisansı ayrıca ele alınmaz. |
 | Yerel giriş | Geliştirme bilgisayarında herkesin bildiği sabit bir hesap (`yonetici` / `yerel-gelistirme-parolasi`) kendiliğinden kurulur ve giriş ekranında gösterilir; kullanıcı hesap uydurmaz. Gerçek hesaplar ve parola kuralları canlı ortamda kurum şablonuyla gelir. |
 | Kayıt düzeni | İş paketi başına bir kayıt; görsel deneme ayrı kayıt. |
 | Geliştirme verisi | Proje başında karar verilir; varsayılan uydurma veridir. Kişisel veri bulunması karara etki etmez ve ayrıca denetlenmez. |
@@ -31,21 +32,19 @@ kapandığında buradan silinir ve sonucu ilgili belgeye işlenir.
 
 ## Bekleyen kararlar
 
-1. **Renk ailesi.** Şu an ilk projedeki kurumsal renkler (saman zemin, koyu yeşil) kullanılıyor. Kesin palet
-   belirlenince yalnız `iskelet/app/frontend/src/tasarim/renk.css` değişir.
-2. **Kurum adı ve logo.** Kenar çubuğunda kurum adı için yer var (`Kabuk` parçasının `kurum` özelliği); logo
+1. **Kurum adı ve logo.** Kenar çubuğunda kurum adı için yer var (`Kabuk` parçasının `kurum` özelliği); logo
    yok. Ad her projede mi sorulsun, taslağa sabit mi yazılsın?
-3. **Koyu tema.** Taslakta yalnız açık tema var. İlk projede koyu tema da vardı; istenirse eklenir.
-4. **Proje başına ürün sahibi.** Gereksinim belgelerini kimin onaylayacağı her projede ayrı mı belirlenecek?
-5. **Rapor ve pano projelerinde giriş.** Şablonun çekirdeği girişle gelir; rapor ve pano projelerinde de giriş kalıyor.
-   Girişsiz açılan rapor isteniyorsa ayrıca ele alınmalı.
-6. **Tarayıcı senaryoları.** Teslimden önce "ana akışlar" için senaryo yazılıyor. Hangi akışların zorunlu
+2. **Proje başına ürün sahibi.** Gereksinim belgelerini kimin onaylayacağı her projede ayrı mı belirlenecek?
+3. **Yayınlanacak rapor ve pano projelerinde giriş.** Şablonun çekirdeği girişle gelir; tam türdeki rapor ve pano
+   projelerinde de giriş kalıyor. Yalnız bu bilgisayarda kullanılan rapor yerel ya da statik türde girişsiz kurulur;
+   kurumda girişsiz yayınlanan rapor isteniyorsa ayrıca ele alınmalı.
+4. **Tarayıcı senaryoları.** Teslimden önce "ana akışlar" için senaryo yazılıyor. Hangi akışların zorunlu
    olduğu kategoriye göre netleştirilebilir.
-7. **"Fonksiyon 50 satır" kuralının ölçüsü.** Şablonun ürettiği `app/scripts/create_super_admin.py` içinde
+5. **"Fonksiyon 50 satır" kuralının ölçüsü.** Şablonun ürettiği `app/scripts/create_super_admin.py` içinde
    120 satırlık bir fonksiyon var; şablonun kalite kapısı satırı nasıl saydığı (satır mı, deyim mi, hangi
    klasörler) belli değil. Düzenleme kancası şimdilik satır sayar ve `app/scripts/` klasörünü atlar. Şablonu
    yöneten ekibe sorulmalı.
-8. **Üretilen liste ucunda sayfalama.** Şablonun üreticisi liste ucunu sayfasız, en çok 100 kayıtla üretir;
+6. **Üretilen liste ucunda sayfalama.** Şablonun üreticisi liste ucunu sayfasız, en çok 100 kayıtla üretir;
    ekip standardı (ve şablona geçişteki bulgular) sayfalı liste ister. `vc.py yeni alan` şablonla aynı kalsın
    diye değiştirilmedi; sayfalama projede eklenir ve üretici bunu "Sıradaki adımlar"da söyler. Şablonu
    yöneten ekibe sorulmalı.
@@ -72,6 +71,10 @@ kapandığında buradan silinir ve sonucu ilgili belgeye işlenir.
 | Bildirim için giden kutusu | — | Süreç takip ve operasyon kılavuzlarında tarif edildi; kodu yok. |
 
 ## Denenmemiş kısımlar
+
+- **Yerel ve statik tür gerçek bilgisayarda.** İki tür bulutta Linux'ta kuruldu, açıldı, tema değiştirildi ve
+  denetimden geçti; otomatik denetim üç sistemde kurar. Windows'ta Node.js'in `winget` ile kurulması, açılan
+  sunucunun pencere kapanınca da açık kalması ve `Projeyi-Kapat` ile kapanması elle denenmeli.
 
 - **macOS.** Araçlar üç sistem için yazıldı; macOS'ta hiç çalıştırılmadı. Mac'te ilk kullanımda kurulum
   dosyasıyla baştan sona bir kurulum yapılmalı: taslağın indirilip açılması, `hazirlik`, üretilen
@@ -106,7 +109,8 @@ görünür:
 
 - yayın denetimi (`araclar/yayin.py denetle`, sürüm artışı dahil);
 - ön yüzün kod kuralları, tipleri, testleri ve derlemesi;
-- Windows, macOS ve Linux'ta Python 3.10 ile deneme projesi kurulumu, çift tıklanan dosyalar, `hazirlik`
+- Windows, macOS ve Linux'ta Python 3.10 ile her üç türde deneme projesi kurulumu (yerel türde ön yüz
+  denetimi, statik türde açılış ve bağlantı denetimi dahil), çift tıklanan dosyalar, `hazirlik`
   (Docker'sız; çökmemeli), ekip kuralları taraması ve `paketle`;
 - Linux'ta Docker Engine ile tam deneme: `ac`, `denetle`, `denetle tam`, `yeni alan`, `sema uret | uygula |
   dogrula`, `sozlesme`, `yeni sayfa`, üretilen kodla yeniden `denetle tam`, `yonetici` ve tarayıcı senaryoları
