@@ -23,6 +23,7 @@ import {
   Rozet,
   SayfaBasligi,
   Tablo,
+  TemaSecici,
   Uyari,
   Yukleniyor,
   ZamanCizgisi,
@@ -30,6 +31,7 @@ import {
   type Sutun,
 } from '@/components/ui';
 import {kisa, sayi, tarihSaat, yuzde} from '@/lib/format';
+import {TEMALAR} from '@/tasarim/temalar';
 
 const GORUNUMLER = [
   ['parcalar', 'Parçalar'],
@@ -360,6 +362,22 @@ function Parcalar() {
               Dosyayı kontrol edip yeniden yükleyin.
             </Uyari>
           </div>
+        </Kart>
+        <Kart
+          baslik="Tema seçici"
+          alt="Projeye yan tema eklenince kenar çubuğunun ve rapor başlığının altında kendiliğinden görünür."
+        >
+          {TEMALAR.length > 1 ? (
+            <div className="kenar" style={{position: 'static', height: 'auto', borderRadius: 'var(--radius)'}}>
+              <div className="kenar-alt" style={{marginTop: 0, borderTop: 0}}>
+                <TemaSecici />
+              </div>
+            </div>
+          ) : (
+            <Uyari baslik="Bu projede tek tema var; seçici görünmez.">
+              Yan tema eklemek için Claude'a "tema ekle" deyin (python vc.py tema).
+            </Uyari>
+          )}
         </Kart>
         <Kart baslik="İpucu">
           <p>

@@ -22,6 +22,9 @@ deneyime dayanır. Kurumun kendi ortamındaki adımlar (kümeye dağıtım, güv
 | 6. Canlıya çıkış | Kurum ortamında gerçek veriyle çalıştırmak | Kullanıcılar giriş yapıp gerçek veriyi görüyor |
 | 7. Canlıdan sonra | Değişiklik, yeni veri ve güncellemeleri yönetmek | Sürekli |
 
+Yayınlanmayan projede (yerel uygulama ve statik sayfa; [03-teknoloji-ve-yapi.md](03-teknoloji-ve-yapi.md))
+akış teslimde biter: 4-7. aşamalar ve giriş adımları yoktur.
+
 Aşamanın başlangıç ve bitiş tarihi projenin `docs/sicil.md` dosyasına yazılır; sicildeki "Kurumda" satırı
 buradaki 5, 6 ve 7. aşamaları kapsar. Bir aşamadan çıkış koşulu
 sağlanmadan sonrakine geçilmez; en pahalı hatalar atlanan aşamalardan çıktı.
@@ -47,8 +50,10 @@ sağlanmadan sonrakine geçilmez; en pahalı hatalar atlanan aşamalardan çıkt
 1. **Kurulumu başlat.** Kullanıcı Claude masaüstü uygulamasında boş bir klasör açar, içine ekipten aldığı
    kurulum dosyasını (`CLAUDE.md`) koyar ve "Dosyaları incele ve kurulumu başlat" yazar. Ayrıntı taslağın
    `README.md` ve `KURULUM.md` dosyalarındadır.
-2. **Bilgisayarı hazırla.** Asistan eksik programları (`python vc.py hazirlik`) bulur ve kullanıcının onayıyla
-   kurar. Kullanıcı yalnız bilgisayarın izin penceresini onaylar.
+2. **Türü belirle ve bilgisayarı hazırla.** Asistan anlatımdan projenin türünü (tam, yerel, statik) önerir ve
+   onaylatır; tür, kurulacak programı belirler (Docker yalnız tam türde). Asistan eksik programları
+   (`python vc.py hazirlik`) bulur ve kullanıcının onayıyla kurar. Kullanıcı yalnız bilgisayarın izin
+   penceresini onaylar.
 3. **Projeyi anlat ve görüş.** Asistan teknik olmayan sorular sorar (`/vc-yeni-proje` yöntemiyle):
    - amaç ve başarı ölçüsü;
    - kullanıcılar;
@@ -57,16 +62,21 @@ sağlanmadan sonrakine geçilmez; en pahalı hatalar atlanan aşamalardan çıkt
    - görünüm;
    - ilk sürümün kapsamı;
    - istenmeyenler.
-4. **Dört kararı ilk gün ver.** Bunlar sonradan değiştirilmesi pahalı kararlardır:
+4. **İlk gün kararlarını ver.** Bunlar sonradan değiştirilmesi pahalı kararlardır:
+   - **Tür** (tam, yerel, statik): hangi parçaların geleceğini belirler.
    - **Kategori** (rapor, dashboard, süreç takip, operasyon): yerleşimi ve ekran dilini belirler.
    - **Adlar** (ürün adı, kısa ad, iş alanı, ayar ön eki): yüzlerce dosyaya yazılır.
    - **Geliştirme verisi** (uydurma ya da ürün sahibinin verdiği örnek dosya; gerçek veri yalnız kurum
      ortamında): [07-veri-ve-guvenlik.md](07-veri-ve-guvenlik.md).
-   - **Yetkiler**: kim görür, kim değiştirir.
+   - **Yetkiler** (yalnız tam türde): kim görür, kim değiştirir.
+
+   Tema da kurulumda seçilir: asistan temaları tarayıcıda gösterir, kullanıcı ana temayı ve isterse yan
+   temaları seçer ([04-tasarim.md](04-tasarim.md)). Tema sonradan tek komutla değişir.
 5. **Kur ve görüşmeyi belgelere yaz.** Asistan projeyi açılan klasöre kurar. Kararlar `docs/kararlar.md`, alan
    tanımı `specs/<alan>/DOMAIN.md`, ilk sürümün yetenekleri sırasıyla `specs/<alan>/roadmap.md` dosyasına girer.
-6. **Aç ve giriş yap.** Proje tarayıcıda açılır. Giriş için yerel geliştirme hesabı kendiliğinden kurulur;
-   kullanıcı hesap ya da parola uydurmaz ([07-veri-ve-guvenlik.md](07-veri-ve-guvenlik.md)).
+6. **Aç ve giriş yap.** Proje tarayıcıda açılır. Tam türde giriş için yerel geliştirme hesabı kendiliğinden
+   kurulur; kullanıcı hesap ya da parola uydurmaz ([07-veri-ve-guvenlik.md](07-veri-ve-guvenlik.md)). Yerel ve
+   statik türde giriş yoktur.
 7. **İlk kaydı al** (`commit`: değişikliklerin proje geçmişine kalıcı olarak eklenmesi).
 
 **Biter:** proje tarayıcıda açılıyor, sicil ve yol haritası yazılı, ilk kayıt alınmış.

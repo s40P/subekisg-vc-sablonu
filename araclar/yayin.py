@@ -16,11 +16,12 @@ from pathlib import Path
 
 TASLAK = Path(__file__).resolve().parent.parent
 KOK_ICERIK = {".claude", ".git", ".github", ".gitattributes", ".gitignore", ".taslak-gelistirme", "_notlar", "ACIK-KARARLAR.md", "CLAUDE.md",
-              "KURULUM.md", "README.md", "SURUM", "araclar", "iskelet", "kategoriler", "paylasim", "standart"}
+              "KURULUM.md", "README.md", "SURUM", "araclar", "iskelet", "kategoriler", "paylasim", "standart",
+              "temalar", "turler"}
 ARTIK = {"node_modules", "dist", "__pycache__", ".venv", ".data", ".pytest_cache", ".mypy_cache", ".ruff_cache",
          "test-results", "playwright-report", "coverage"}
 # Kurulumda projeye kopyalanan ya da projeyi kuran kısımlar
-PROJEYE_GIDEN = ("iskelet/", "standart/", "kategoriler/", "araclar/yeni_proje.py")
+PROJEYE_GIDEN = ("iskelet/", "standart/", "kategoriler/", "temalar/", "turler/", "araclar/yeni_proje.py")
 BASLATICI_ON_EKI =("Projeyi-Ac.", "Projeyi-Kapat.", "Yonetici-Olustur.")
 
 
@@ -53,9 +54,10 @@ def denetle() -> int:
                 hatalar.append(f"Depoya girmemesi gereken dosya: {yol}")
     if "{{TASLAK_DEPOSU}}" in (TASLAK / "paylasim" / "CLAUDE.md").read_text(encoding="utf-8"):
         hatalar.append("paylasim/CLAUDE.md içinde deponun adresi yazılmamış ({{TASLAK_DEPOSU}}).")
-    satir = len((TASLAK / "iskelet" / "CLAUDE.md").read_text(encoding="utf-8").splitlines())
-    if satir > 60:
-        hatalar.append(f"iskelet/CLAUDE.md {satir} satır; en çok 60 olmalı.")
+    for yonerge in ("iskelet/CLAUDE.md", "turler/yerel/CLAUDE.md", "turler/statik/CLAUDE.md"):
+        satir = len((TASLAK / yonerge).read_text(encoding="utf-8").splitlines())
+        if satir > 60:
+            hatalar.append(f"{yonerge} {satir} satır; en çok 60 olmalı.")
     if git("rev-parse", "--git-dir").returncode != 0:
         uyarilar.append("Taslak bir Git deposu değil; sürüm karşılaştırması yapılmadı.")
     else:

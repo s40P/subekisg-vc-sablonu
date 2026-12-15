@@ -21,6 +21,7 @@ Bu dosyada **taslak**, bu dosyanın bulunduğu klasördür; **proje klasörü**,
   diye anlat; kalıp, parça, konteyner gibi terimleri kullanma. Docker Desktop ilk açılışta hesap açmayı
   önerirse kullanıcıya hesap gerekmediğini, "Skip" diyebileceğini söyle.
 - Kayıt (`commit`) yalnız 9. adımdaki onayla alınır. GitHub'a gönderme (`push`) kurulumun parçası değildir.
+- Docker yalnız **tam** türde (yayınlanacak uygulama) kurulur; yerel ve statik türde Docker'dan hiç söz etme.
 - **Kesintiye hazır ol.** Proje kurulana kadar (5. adım) öğrendiklerini proje klasöründeki `.vc-kurulum.md`
   dosyasına yaz; kullanıcının anlatımını kısaltmadan koy. Her adımın sonunda dosyadaki "Son tamamlanan adım" satırını güncelle. Bilgisayar yeniden
   başlarsa ya da oturum kapanırsa sonraki oturum bu dosyadan devam eder.
@@ -28,6 +29,8 @@ Bu dosyada **taslak**, bu dosyanın bulunduğu klasördür; **proje klasörü**,
 ```markdown
 # Kurulum notları (geçici)
 Son tamamlanan adım: <numara ve ad>
+Tür: <tam | yerel | statik>
+Tema: <ana tema; varsa yan temalar>
 ## Sicil
 ## Görüşme kararları
 ## Bekleyen (kurulan program, yeniden başlatma vb.)
@@ -63,22 +66,38 @@ Aynı mesajda şu üç şeyi de söyle; kullanıcı bunları bilmezse korkar ya 
 - Programların kurulumu ve projenin ilk açılışı dakikalar sürer. Bu sırada açılan pencereleri kapatmamalı.
 - Klasörde beliren `.vc-taslak` klasörü kurulumun geçici dosyasıdır; kurulum bitince kendiliğinden silinir.
 
-## 2. Bilgisayarı hazırla
+## 2. Türü belirle ve bilgisayarı hazırla
 
 İşletim sistemini kendin anla; kullanıcıya sorma.
 
-1. Python 3.10 ya da üstü var mı bak (`py -3 --version` ya da `python3 --version`). Yoksa kurulumu öner:
+1. **Türü belirle.** Tür, projeye hangi parçaların geleceğini ve bilgisayara ne kurulacağını belirler
+   (`standart/03-teknoloji-ve-yapi.md`, "Proje türleri"). Kullanıcının anlatımından öner ve tek soruyla onaylat;
+   anlatım yetmiyorsa önce şunu sor: "Proje kurum ortamında başkalarına açılacak mı?" Seçenekleri teknik
+   olmayan dille ver, önerin ilk sırada:
+   - **Yayınlanacak uygulama (tam):** kurumda başkaları kullanacak; giriş, yetki ve kayıt var. Bilgisayara
+     Docker kurulur, ilk açılış dakikalar sürer.
+   - **Bu bilgisayarda çalışan uygulama (yerel):** ekranlı bir araç, yalnız sizin bilgisayarınızda çalışır,
+     yayınlanmaz. Docker gerekmez; ekranı çalıştıran küçük bir program (Node.js) kurulur.
+   - **Yalnız sayfa (statik):** bir ya da birkaç sayfalık rapor, sunum ya da tanıtım. Hiçbir program kurulmaz.
+
+   Türü `.vc-kurulum.md` dosyasına yaz. Görüşmede tür değişirse (ör. "başkaları da kullanacak") 5. adımdan önce
+   yeniden onaylat ve bu adımı yeni tür için yinele.
+2. Python 3.10 ya da üstü var mı bak (`py -3 --version` ya da `python3 --version`). Yoksa kurulumu öner:
    - **Windows:** `winget install --id Python.Python.3.12 -e`.
    - **macOS:** python.org'daki kurulum dosyasını kullanıcı indirip açar.
    - **Linux:** kullanıcı kendi terminalinde `sudo apt install python3` çalıştırır.
-2. `python <taslak>/iskelet/vc.py hazirlik` çalıştır. Eksik programları tek mesajda say ve hepsi için bir kez
-   onay iste. Linux'ta Docker'ı kurmak ya da başlatmak yönetici parolası (`sudo`) ister; o komutu kullanıcı kendi
-   terminalinde çalıştırır, sen tam olarak ne yazacağını verirsin.
-3. Onay gelince kurulumu başlat.
-   - Uzun süren kurulumu (Docker) arka planda çalıştır ve beklerken 3. ve 4. adıma geç.
+3. Bilgisayarı türe göre denetle:
+   - **tam:** `python <taslak>/iskelet/vc.py hazirlik`
+   - **yerel** ya da **statik:** `python <taslak>/turler/vc.py hazirlik --tur <tür>`
+
+   Eksik programları tek mesajda say ve hepsi için bir kez onay iste. Linux'ta Docker'ı kurmak ya da başlatmak
+   yönetici parolası (`sudo`) ister; o komutu kullanıcı kendi terminalinde çalıştırır, sen tam olarak ne
+   yazacağını verirsin.
+4. Onay gelince kurulumu başlat.
+   - Uzun süren kurulumu (Docker) arka planda çalıştır ve beklerken sicil ve görüşmeye (3. ve 4. adım) geç.
    - Kurulum yeniden başlatma isterse önce `.vc-kurulum.md` dosyasını güncelle. Sonra kullanıcıya şunu söyle:
      bilgisayar açılınca aynı klasörü Claude'da açıp "devam et" yazması yeterli.
-4. Proje açılmadan önce (7. adım) `hazirlik` komutunu yeniden çalıştır ve temiz geçtiğini gör.
+5. Proje açılmadan önce (7. adım) `hazirlik` komutunu yeniden çalıştır ve temiz geçtiğini gör.
 
 ## 3. Sicil
 
@@ -101,9 +120,16 @@ Görüşmeyi `<taslak>/.claude/skills/vc-yeni-proje/gorusme.md` dosyasındaki y�
 kararlarını `.vc-kurulum.md` dosyasına ekle. Sonda yazdığın özete sicili de ekle ve kullanıcıya
 onaylat. Onay gelmeden 5. adıma geçme.
 
-## 5. Adları onaylat ve kur
+## 5. Temayı seçtir, adları onaylat ve kur
 
-Aşağıdakileri görüşmeden türet ve tek mesajda onaylat. Kullanıcı teknik biçimi bilmek zorunda değil.
+**Tema.** `python <taslak>/iskelet/vc_tema.py onizle` çalıştır: temalar tarayıcıda aynı örnek ekran üzerinde
+yan yana, numaralı açılır. Kullanıcıya sayfanın açıldığını söyle ve sor: "Hangisini ana tema yapalım? Beğendiğiniz
+başka tema varsa onları da yan tema olarak ekleyebilirim; ekranda küçük bir tema seçici belirir." Görüşmeden
+bir öneri çıkıyorsa (ör. koyu ekran istendi) belirt. Kullanıcı karar veremezse önerin ana tema olur. Seçilmeyen
+tema projeye girmez; tema sonradan `python vc.py tema` ile tek komutta değişir. Seçimi `.vc-kurulum.md`
+dosyasına yaz.
+
+Sonra aşağıdakileri görüşmeden türet ve tek mesajda onaylat. Kullanıcı teknik biçimi bilmek zorunda değil.
 
 - **Ürün adı**: ekranda görünen ad ("Kredi İzleme Panosu").
 - **Kısa ad**: küçük harf, rakam, kısa çizgi; Türkçe karakter yok ("kredi-izleme").
@@ -118,9 +144,10 @@ en çok 30, alan en çok 40, ön ek en çok 20 karakterdir. Uymayan değer olurs
 düzeltip yeniden çalıştır.
 
 ```text
-python <taslak>/araclar/yeni_proje.py --hedef "<proje klasörü>" --ad "<ürün adı>" --kisa-ad <kısa-ad> --alan <alan> --on-ek <ÖNEK_> --kategori <anahtar[,anahtar]> --amac "<amaç>"
+python <taslak>/araclar/yeni_proje.py --hedef "<proje klasörü>" --ad "<ürün adı>" --kisa-ad <kısa-ad> --alan <alan> --on-ek <ÖNEK_> --kategori <anahtar[,anahtar]> --amac "<amaç>" --tur <tam|yerel|statik> --tema <ana> [--yan-tema <yan,yan>]
 ```
 
+Araç türde gerekmeyen parçaları (ör. yerel ve statik türde Docker, arka uç, giriş) projeye hiç koymaz.
 Proje klasöründe kurulumun kendi dosyalarından ve sistemin gizli dosyalarından (`.DS_Store` gibi) başka bir
 şey varsa araç durur. O zaman kullanıcıya ne bulunduğunu söyle ve ne yapılacağını sor. Kurulumdan sonra bu
 klasördeki `CLAUDE.md` projenin kendi yönergesi olur.
@@ -156,10 +183,13 @@ proje belgelerinde.
 ## 7. Projeyi aç
 
 Proje klasöründe `python vc.py ac --tarayici` komutunu arka planda çalıştır (Windows'ta `py vc.py ac --tarayici`;
-projenin izin listesi bu biçimi tanır, `py -3` her seferinde izin sorar). İlk açılış dakikalar sürer ve komutun
-süre sınırını aşabilir; bitmesini beklerken kullanıcıya ne olduğunu söyle. Kullanıcı ekranı tarayıcıda gördüğünü söyleyince sicilde "Proje açıldı" maddesini işaretle.
+projenin izin listesi bu biçimi tanır, `py -3` her seferinde izin sorar). Tam türde ilk açılış dakikalar sürer ve
+komutun süre sınırını aşabilir; bitmesini beklerken kullanıcıya ne olduğunu söyle. Yerel türde ilk açılış bir iki
+dakika, statik türde birkaç saniye sürer. Kullanıcı ekranı tarayıcıda gördüğünü söyleyince sicilde "Proje açıldı" maddesini işaretle.
 
 ## 8. İlk giriş
+
+Yalnız **tam** türde. Yerel ve statik türde giriş yoktur; sicilde bu madde bulunmaz, 9. adıma geç.
 
 `python vc.py ac` yerel geliştirme hesabını kendiliğinden kurar; kullanıcının hesap ya da parola bulması
 gerekmez. Kullanıcıya giriş ekranındaki "Bilgileri doldur" düğmesine basıp "Giriş yap" demesini söyle (kullanıcı

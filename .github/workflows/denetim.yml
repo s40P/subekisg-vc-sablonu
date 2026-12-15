@@ -55,33 +55,48 @@ jobs:
       - run: npm run build
 
   kurulum:
-    name: Kurulum (${{ matrix.os }})
-    # Docker'sız hızlı deneme: proje kurulur, çift tıklanan dosyalar yazılır, hazırlık ve ekip kuralları
-    # çökmeden çalışır. macOS ve Windows'ta Docker yoktur; hazirlik eksik Docker'ı söyleyip durmalıdır.
+    name: Kurulum (${{ matrix.tur }}, ${{ matrix.os }})
+    # Docker'sız hızlı deneme: her türde proje kurulur, çift tıklanan dosyalar yazılır, hazırlık ve ekip kuralları
+    # çökmeden çalışır. Tam türde macOS ve Windows'ta Docker yoktur; hazirlik eksik Docker'ı söyleyip durmalıdır.
+    # Yerel türde ön yüzün tam denetimi, statik türde açılış ve bağlantı denetimi de çalışır.
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
+        tur: [tam, yerel, statik]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.10"
+      - uses: actions/setup-node@v4
+        if: matrix.tur == 'yerel'
+        with:
+          node-version: "22"
       - name: Deneme projesi kur
         shell: bash
         run: |
           python araclar/yeni_proje.py --hedef "$RUNNER_TEMP/deneme" --ad "Deneme Ürün Çizelgesi" \
             --kisa-ad deneme --alan deneme-alan --on-ek DENEME_ --kategori dashboard,surec \
-            --amac "Otomatik denemede kurulan proje"
+            --amac "Otomatik denemede kurulan proje" --tur ${{ matrix.tur }} --tema kurum --yan-tema gece
       - name: Yer tutucu kalmadı
         shell: bash
         working-directory: ${{ runner.temp }}/deneme
         run: |
-          if grep -rIl --exclude-dir=node_modules -e 'VC Ornek Proje' -e 'vc-ornek' -e 'VCORNEK_' -e '{{KATEGORI}}' -e '{{TASLAK_SURUMU}}' .; then
+          if grep -rIl --exclude-dir=node_modules -e 'VC Ornek Proje' -e 'vc-ornek' -e 'VCORNEK_' -e '{{KATEGORI}}' -e '{{TASLAK_SURUMU}}' -e '{{PROJE_TURU}}' -e '{{TEMA}}' .; then
             echo "Değiştirilmemiş yer tutucu var"; exit 1
           fi
+      - name: Türde olmayan parça gelmedi
+        if: matrix.tur != 'tam'
+        shell: bash
+        working-directory: ${{ runner.temp }}/deneme
+        run: |
+          for yol in app/backend app/infra schema e2e vc_uret.py .kt-scaffold; do
+            test ! -e "$yol" || { echo "$yol bu türde olmamalı"; exit 1; }
+          done
+          grep -q 'data-tema="gece"' */*/src/tasarim/renk.css css/renk.css 2>/dev/null || { echo "yan tema yazılmadı"; exit 1; }
       - name: Çift tıklanan dosyalar bu sisteme göre yazıldı
         shell: bash
         working-directory: ${{ runner.temp }}/deneme
@@ -93,13 +108,26 @@ jobs:
         shell: bash
         working-directory: ${{ runner.temp }}/deneme
         run: |
-          python vc.py hazirlik > hazirlik.log 2>&1 || true
+          python vc.py hazirlik > hazirlik.log 2>&1 || test "${{ matrix.tur }}" = tam
           cat hazirlik.log
           if grep -q Traceback hazirlik.log; then echo "hazirlik çöktü"; exit 1; fi
       - name: Ekip kuralları taraması
         shell: bash
         working-directory: ${{ runner.temp }}/deneme
         run: python .claude/hooks/vc-duzenleme.py --tum
+      - name: Tema değiştirme
+        shell: bash
+        working-directory: ${{ runner.temp }}/deneme
+        run: python vc.py tema sec lacivert orman,gece && python vc.py tema
+      - name: Aç, denetle, kapat
+        if: matrix.tur != 'tam'
+        shell: bash
+        working-directory: ${{ runner.temp }}/deneme
+        run: |
+          python vc.py ac
+          python -c "import urllib.request, vc; urllib.request.urlopen(vc.adres().replace('localhost', '127.0.0.1'), timeout=10)"
+          python vc.py denetle tam
+          python vc.py kapat
       - name: Paketleme
         shell: bash
         working-directory: ${{ runner.temp }}/deneme
@@ -125,7 +153,8 @@ jobs:
       - name: Deneme projesi kur
         run: |
           python araclar/yeni_proje.py --hedef "$DENEME" --ad "Deneme Ürün" --kisa-ad deneme \
-            --alan deneme-alan --on-ek DENEME_ --kategori operasyon --amac "Otomatik denemede kurulan proje"
+            --alan deneme-alan --on-ek DENEME_ --kategori operasyon --amac "Otomatik denemede kurulan proje" \
+            --tur tam --tema orman
       - name: Hazırlık
         working-directory: ${{ env.DENEME }}
         run: python vc.py hazirlik

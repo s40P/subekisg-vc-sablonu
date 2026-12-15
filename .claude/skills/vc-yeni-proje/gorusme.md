@@ -35,11 +35,15 @@ Her konuda projeye göre birkaç soru üret. Sıra önerilen sıradır; cevaplar
 4. **Bilgi.** Hangi bilgiler tutulacak ve her birinde ne var; nereden gelecek (dosya yükleme, elle giriş, başka
    bir sistem); ne sıklıkla yenilenecek; geçmişin ne kadarı görülecek; hesaplanması gereken göstergeler.
    Geliştirme bu bilgisayarda yapılır, gerçek veriyle çalışma kurum ortamındadır; geliştirmede hangi veriyle
-   çalışılacağını (uydurma, örnek dosya) sor.
-5. **Görünüm ve dil.** Kurumsal tema varsayılandır; yoğunluk (ferah ya da bir ekranda çok bilgi), kurum adı,
-   ekran dilinin tonu (yönetici dili ya da işin kendi dili), beğenilen ya da istenmeyen bir örnek.
+   çalışılacağını (uydurma, örnek dosya) sor. Yerel ve statik türde sunucu ve veritabanı yoktur: girilen bilgi
+   tarayıcıda, hazır veri proje içindeki dosyalarda durur; bu, kullanıcının cevaplarıyla çelişiyorsa (ör.
+   birden çok kişi aynı kayda yazacak) türü yeniden konuş.
+5. **Görünüm ve dil.** Yoğunluk (ferah ya da bir ekranda çok bilgi), açık ya da koyu ekran, kurum adı, ekran
+   dilinin tonu (yönetici dili ya da işin kendi dili), beğenilen ya da istenmeyen bir örnek. Renk teması burada
+   sorulmaz; 5. adımda temalar tarayıcıda gösterilerek seçtirilir. Buradaki cevaplar o seçimde önerin olur.
 6. **Kapsam ve öncelik.** Cevaplardan bir yetenek listesi çıkar (her biri tek cümle); hangileri ilk sürümde,
-   hangileri sonra; açıkça istenmeyen ya da bu projenin işi olmayan şey; giriş biçimi; kararları kim verecek;
+   hangileri sonra; açıkça istenmeyen ya da bu projenin işi olmayan şey; giriş biçimi (yalnız tam türde);
+   kararları kim verecek;
    varsa teslim tarihi (süre tahmini verme, yalnız tarihi not al).
 
 ## Kategori
@@ -60,6 +64,7 @@ Görüşmenin sonunda tek ekranlık bir özet yaz ve onaylat:
 - yararlanılacak kategori kılavuzları (ya da "serbest") ve gerekçesi;
 - ana ekranlar ve akışlar; bilginin kaynağı ve geliştirme verisi;
 - ilk sürüm yetenekleri; sonraki sürüme kalanlar; kapsam dışı;
+- proje türü (tam, yerel, statik) ve gerekçesi;
 - görünüm, kurum adı, ekran dili, giriş biçimi; ürün sahibi ve varsa tarih.
 
 Her kararın yanına kaynağını yaz: "sizin kararınız", "anlatımınızdan" ya da "asistanın önerisi". Kullanıcı bir

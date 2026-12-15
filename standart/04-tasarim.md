@@ -8,14 +8,15 @@ tasarlamadan önce oradaki en yakın örneğe bakılır.
 
 ## Karakter
 
-- **Kâğıt ve mürekkep.** Saman tonlu zemin, kırık beyaz yüzey, koyu yeşil-siyah yazı. Renk az kullanılır.
-- **Yeşil arayüzündür.** Koyu yeşil menü, seçili öğe ve ana düğme içindir. Veri serileri ayrı renklerle
+- **Sakin renk.** Açık zemin, yüzey ve koyu yazı; kimlik rengi az kullanılır. Renkleri temanın belirler
+  (aşağıda "Temalar").
+- **Kimlik rengi arayüzündür.** Menü, seçili öğe ve ana düğme içindir. Veri serileri ayrı renklerle
   (`--s1` … `--s8`) çizilir.
 - **Başlık serif, metin sans.** Başlıklar kitap yazısıyla, metin ve sayılar sistem yazısıyla yazılır. Dışarıdan
   yazı tipi indirilmez; kurum ağında çalışmaz.
 - **Sakin yüzey.** İnce çizgi, hafif gölge, 14 piksel köşe. Süs yoktur.
 
-Renk ailesi ileride değişebilir; düzen, yazı ve boşluk değişmez. Bu yüzden renkler ayrı dosyadadır.
+Tema değişir; düzen, yazı ve boşluk değişmez. Bu yüzden renkler ayrı dosyadadır.
 
 ## Belirteçler
 
@@ -23,13 +24,41 @@ Sabit renk kodu, yazı boyutu ya da boşluk değeri sayfaya yazılmaz; belirteç
 
 | Dosya | İçerik |
 |---|---|
-| `src/tasarim/renk.css` | Zemin, yüzey, yazı, çizgi, kimlik, durum ve veri renkleri |
+| `src/tasarim/renk.css` | Zemin, yüzey, yazı, çizgi, kimlik, durum ve veri renkleri; ana tema ve yan temalar (`python vc.py tema` yazar) |
 | `src/tasarim/olcu.css` | Yazı aileleri ve boyutları, boşluk basamakları, köşe, gölge, hareket |
 | `src/tasarim/temel.css` | Sıfırlama, başlıklar, bağlantı, odak çerçevesi |
 | `src/tasarim/bilesen.css` | Ortak parçaların biçimi |
 
+Statik sayfa projesinde aynı dosyalar `css/` altındadır ve sınıf adları aynıdır.
+
 Boşluk yalnız yedi basamaktan seçilir: 4, 8, 12, 18, 24, 36, 56 piksel (`--b1` … `--b7`). Yeni bir değer
 gerekiyorsa önce belirteç olarak eklenir; ürün sahibine sorulur.
+
+## Temalar
+
+Temalar `docs/temalar/` altındadır; her tema aynı belirteçlerin bir değer takımıdır. Bugünkü temalar:
+
+| Tema | Karakter |
+|---|---|
+| Orman | Saman zemin, koyu yeşil kimlik; varsayılan |
+| Lacivert | Soğuk gri zemin, lacivert kimlik |
+| Grafit | Nötr gri zemin, petrol yeşili kimlik |
+| Kurum | Kurumun yeşili (#399624); yazı ve düğmede koyu tonu |
+| Gece | Koyu tema |
+
+- **Kurulumda seçilir.** Asistan temaları tarayıcıda aynı örnek ekran üzerinde yan yana gösterir
+  (`python vc.py tema onizle`) ve kullanıcıya hangisini istediğini sorar. Seçilen tema **ana tema** olur:
+  `renk.css` içindeki `:root` bloğuna yazılır.
+- **Yan tema isteğe bağlıdır.** Kullanıcı başka temaları da isterse onlar `[data-tema="<ad>"]` blokları olarak
+  eklenir ve kenar çubuğunun altında (rapor yerleşiminde başlıkta) `TemaSecici` belirir. Yan tema yoksa seçici
+  görünmez. Seçilmeyen tema projeye girmez.
+- **Sonradan değiştirmek tek komuttur:** `python vc.py tema sec <ana> [yan,yan]`. Sayfalar ve parçalar renk
+  adı değil belirteç kullandığı için başka dosya değişmez. Değişiklik `docs/kararlar.md` "Görünüm" satırına
+  yazılır.
+- **Yeni tema** `docs/temalar/` altına aynı biçimde bir dosya olarak eklenir (başta `/* Tema: Ad` yorumu ve
+  `:root` bloğu) ve seçilir. Bütün belirteçler doldurulur; yazı renkleri zemine en az 4,5:1, çizgi ve veri
+  renkleri en az 3:1 karşıtlık taşır. Yeni renk takımı kullanıcıya sorulur; taslağa eklenecek tema taslağın
+  `temalar/` klasörüne konur.
 
 ## Ortak parçalar
 
@@ -49,6 +78,7 @@ gerekiyorsa önce belirteç olarak eklenir; ürün sahibine sorulur.
 | `Rozet`, `Asamalar`, `ZamanCizgisi` | Durum, aşama ve geçmiş |
 | `Yukleniyor`, `BosDurum`, `HataDurumu`, `Uyari` | Durumlar ve bilgi şeridi |
 | `Ipucu` | "?" işaretiyle açılan açıklama |
+| `TemaSecici` | Ana tema ile yan temalar arasında geçiş; yalnız yan tema varsa görünür |
 | `Belir` | Ekrana girince yumuşak görünme |
 | `Bulgu`, `Oneri` | Rapor bulgusu ve aksiyon önerisi |
 

@@ -1,0 +1,56 @@
+/* Tema: Kurum
+   Kurumun yeşili (#399624); açık gri zemin, beyaz yüzey, koyu yeşil kenar çubuğu. Düğme ve yazıda yeşilin koyu tonu kullanılır. */
+:root {
+  color-scheme: light;
+  --page: #f3f4f1;
+  --surface: #ffffff;
+  --surface-2: #eceee8;
+  --ink: #18241a;
+  --ink-2: #46524a;
+  --muted: #5d6858;
+  --border: rgba(24, 36, 26, 0.11);
+  --border-strong: #c6cbbf;
+  --grid: #e5e8e1;
+  --axis: #c6cbbf;
+  --hover: rgba(24, 36, 26, 0.045);
+  --accent: #2b7a1d;
+  --accent-hover: #226316;
+  --accent-soft: #e2efdc;
+  --accent-ink: #ffffff;
+  --kenar-bg: #1e4a12;
+  --kenar-ink: #eef4ea;
+  --kenar-muted: #a3b8a0;
+  --kenar-hover: rgba(238, 244, 234, 0.08);
+  --kenar-aktif: #2f7f1f;
+  --kenar-aktif-ink: #ffffff;
+  --good-text: #1a6b3c;
+  --bad-text: #a8352b;
+  --st-good: #2e8b4e;
+  --st-warning: #b9860b;
+  --st-serious: #c96a36;
+  --st-critical: #c4423a;
+  --st-good-soft: #e0efe4;
+  --st-warning-soft: #f6ecce;
+  --st-serious-soft: #f7e2d3;
+  --st-critical-soft: #f7dedb;
+  --st-warning-text: #765300;
+  --st-serious-text: #8f431b;
+  --s1: #399624;
+  --s2: #3b63a8;
+  --s3: #0e8b7d;
+  --s4: #6656c6;
+  --s5: #c94255;
+  --s6: #a0612f;
+  --s7: #46524a;
+  --s8: #a8478f;
+  --pos: #2b7a1d;
+  --neg: #c4493c;
+  --neutral: #e5e8e1;
+  --seq-1: #e2f0dc;
+  --seq-2: #c3e1b6;
+  --seq-3: #9acd86;
+  --seq-4: #6db556;
+  --seq-5: #48982f;
+  --seq-6: #2f7a1c;
+  --seq-7: #1e5512;
+}

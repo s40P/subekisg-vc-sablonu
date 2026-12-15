@@ -29,6 +29,8 @@ def calistir(komut: list[str]) -> str | None:
 
 
 def uygulama() -> str:
+    if hasattr(vc, "uygulama_durumu"):  # Docker'sız proje türü: vc.py kendisi söyler
+        return vc.uygulama_durumu()
     try:
         ad = vc.proje_adi()
     except Exception:  # noqa: BLE001  (not her koşulda yazılmalı)

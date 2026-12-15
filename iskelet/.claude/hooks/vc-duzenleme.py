@@ -45,6 +45,20 @@ def on_yuz_kurallari(yol: str) -> list[Kural]:
     return kurallar
 
 
+def statik_kurallari(yol: str) -> list[Kural]:
+    """Statik sayfa projesi: kökteki .html, css/ ve js/ dosyaları. Ortak görünümün dosyaları (renk, ölçü, temel,
+    bileşen) ve tema dosyaları bütün projelerde aynıdır; taranmaz."""
+    ortak = {"css/renk.css", "css/olcu.css", "css/temel.css", "css/bilesen.css", "js/tema.js", "js/temalar.js"}
+    if not re.fullmatch(r"[^/]+\.html|css/[^/]+\.css|js/[^/]+\.js", yol) or yol in ortak:
+        return []
+    return [
+        (r"(?<![&\w])#[0-9a-fA-F]{3,8}\b(?![^{]*\{)|\b(?:rgba?|hsla?)\(",
+         "Sabit renk; css/renk.css içindeki belirteci kullanın: var(--...).", 0),
+        (r"\b(?:https?:)?//(?!localhost)[\w.-]+\.[a-z]{2,}/[^\s\"']*\.(?:css|js|woff2?)\b",
+         "Dışarıdan dosya yüklenmez (kurum ağında çalışmaz); dosyayı projeye koyun.", 0),
+    ]
+
+
 def arka_uc_kurallari(yol: str) -> list[Kural]:
     if not yol.startswith("app/backend/app/") or not yol.endswith(".py"):
         return []
@@ -124,7 +138,7 @@ def denetle(yol: Path) -> list[tuple[int, str]]:
     except (ValueError, OSError):
         return []
     python = goreli.endswith(".py")
-    kurallar = on_yuz_kurallari(goreli) + arka_uc_kurallari(goreli)
+    kurallar = on_yuz_kurallari(goreli) + arka_uc_kurallari(goreli) + statik_kurallari(goreli)
     if not kurallar:
         return []
     bulgular = satir_bulgulari(metin, kurallar, python)
@@ -136,8 +150,9 @@ def denetle(yol: Path) -> list[tuple[int, str]]:
 
 def tum_dosyalar() -> list[Path]:
     atla = {"node_modules", "dist", "__pycache__", ".venv"}
-    return [p for kok in (KOK / "app" / "frontend" / "src", KOK / "app" / "backend" / "app")
-            for p in sorted(kok.rglob("*")) if p.is_file() and not atla & set(p.parts)]
+    kokler = (KOK / "app" / "frontend" / "src", KOK / "app" / "backend" / "app", KOK / "css", KOK / "js")
+    return [p for kok in kokler for p in sorted(kok.rglob("*")) if p.is_file() and not atla & set(p.parts)] + sorted(
+        KOK.glob("*.html"))
 
 
 def rapor(sonuclar: dict[Path, list[tuple[int, str]]]) -> None:

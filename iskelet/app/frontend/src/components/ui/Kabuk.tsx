@@ -1,8 +1,8 @@
 import {useState, type ReactNode} from 'react';
 import {NavLink} from 'react-router';
-import {useAuth} from '@/contexts/AuthContext';
 import {useIntl} from '@/contexts/IntlContext';
 import {config} from '@/lib/config';
+import {TemaSecici} from './TemaSecici';
 
 export interface MenuOgesi {
   yol: string;
@@ -15,9 +15,22 @@ export interface MenuGrubu {
   ogeler: MenuOgesi[];
 }
 
-/** Uygulama kabuğu: solda kenar çubuğu (kimlik, menü, oturum), sağda sayfa içeriği. */
-export function Kabuk({menu, kurum, children}: {menu: MenuGrubu[]; kurum?: string; children: ReactNode}) {
-  const {user, logout, hasPermission} = useAuth();
+/** Uygulama kabuğu: solda kenar çubuğu (kimlik, menü, tema seçici, oturum), sağda sayfa içeriği. */
+export function Kabuk({
+  menu,
+  kurum,
+  alt,
+  izinVar = () => true,
+  children,
+}: {
+  menu: MenuGrubu[];
+  kurum?: string;
+  /** Kenar çubuğunun altı: girişli projede kullanıcı adı ve çıkış düğmesi (bkz. Yerlesim). */
+  alt?: ReactNode;
+  /** Menü öğesinin izni varsa gösterilip gösterilmeyeceği; girişsiz projede hepsi görünür. */
+  izinVar?: (izin: string) => boolean;
+  children: ReactNode;
+}) {
   const {t} = useIntl();
   const [acik, setAcik] = useState(false);
   // Altında başka menü öğesi bulunan yol (ör. "/" ya da "/kayitlar") yalnız tam eşleşmede seçili görünür
@@ -37,7 +50,7 @@ export function Kabuk({menu, kurum, children}: {menu: MenuGrubu[]; kurum?: strin
         </div>
         <nav className="menu" aria-label={t('ui.shell.navigation')}>
           {menu.map((grup, sira) => {
-            const ogeler = grup.ogeler.filter((oge) => !oge.izin || hasPermission(oge.izin));
+            const ogeler = grup.ogeler.filter((oge) => !oge.izin || izinVar(oge.izin));
             if (ogeler.length === 0) return null;
             return (
               <div key={grup.baslik ?? sira} className="menu">
@@ -52,12 +65,8 @@ export function Kabuk({menu, kurum, children}: {menu: MenuGrubu[]; kurum?: strin
           })}
         </nav>
         <div className="kenar-alt">
-          <div>
-            <strong>{user?.username}</strong>
-          </div>
-          <button type="button" onClick={logout}>
-            {t('auth.session.signOut')}
-          </button>
+          <TemaSecici />
+          {alt}
         </div>
       </aside>
       <main className="icerik">{children}</main>
